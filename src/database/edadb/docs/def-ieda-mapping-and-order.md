@@ -79,7 +79,7 @@ This table uses the same `DEF Section` keys as the mapping table above. `DEF Sec
 | `GROUPS` | `IdbGroupList::_group_list` | D | No direct `IdbGroupList::_group_list` point-tool consumer found.<br>`src/operation/iPL` has its own topology `Group` list, not iDB root groups. |
 | `FILLS` | `IdbFillList::_fill_list` | D | No `src/operation` root fill-list consumer found. |
 | `SPECIALNETS` | `IdbSpecialNetList::_net_list` | D | iPDN resolves named PDN nets: `src/operation/iPDN/source/module/pdn_plan/pdn_plan.cpp:49`.<br>iPNP resolves VDD/VSS by name: `src/operation/iPNP/source/data_manager/PNPIdbWrapper.cpp:46`.<br>No point-tool root special-net index/front/order-derived ID found. |
-| `NETS` | `IdbNetList::_net_list`, `_net_map` | A | `IdbNetList::add_net()` assigns `IdbNet::_id` by insertion order: `src/database/data/design/db_design/IdbNet.cpp:291`.<br>iDRC stores shape `net_idx` from `idb_net->get_id()`: `src/operation/iDRC/interface/DRCInterface.cpp:917`.<br>iDRC reports `idb_net_list[net_idx]`: `src/operation/iDRC/interface/DRCInterface.cpp:1021`. |
+| `NETS` | `IdbNetList::_net_list`, `_net_map` | A | `IdbNetList::add_net()` assigns `IdbNet::_id` by insertion order: `src/database/data/design/db_design/IdbNet.cpp:324`.<br>iDRC stores shape `net_idx` from `idb_net->get_id()`: `src/operation/iDRC/interface/DRCInterface.cpp:917`.<br>iDRC reports `idb_net_list[net_idx]`: `src/operation/iDRC/interface/DRCInterface.cpp:1021`. See [ordinary Net identity and reorder regression](../test/net_identity/README.md). |
 
 ## Adapter Policy
 

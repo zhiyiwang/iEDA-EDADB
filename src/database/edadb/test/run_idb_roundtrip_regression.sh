@@ -1516,4 +1516,6 @@ main() {
     echo "All EDADB iDB roundtrip regression tests passed."
 }
 
-main "$@"
+if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then
+    main "$@"
+fi

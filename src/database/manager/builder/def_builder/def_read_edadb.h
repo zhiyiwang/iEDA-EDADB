@@ -52,6 +52,9 @@ protected:
     bool readIdbSpecialNet(void);
     bool readIdbNet(void);
 
+private:
+    bool _ordered_scan = false;
+
 }; // class DefReadEdadb
 
 

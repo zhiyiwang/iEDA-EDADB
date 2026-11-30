@@ -5,7 +5,15 @@
 
 #include "def_read_edadb.h"
 
+#include <algorithm>
+#include <array>
+#include <deque>
+#include <map>
+#include <cstdlib>
+#include <memory>
+#include <vector>
 #include <string>
+#include <string_view>
 #include <utility>
 
 #include "edadb.h"
@@ -31,6 +39,82 @@ auto profileAdapterPhase(std::string_view phase, Function&& function)
     static_cast<void>(phase);
     return std::forward<Function>(function)();
 #endif
+}
+
+template <typename Store, typename KeyOf, typename RestoreRootFn>
+bool readInInsertionOrder(bool ordered, KeyOf keyOf, RestoreRootFn restoreRoot)
+{
+    auto reader = edadb::makeReadAllOp<Store>(
+        ordered ? edadb::ReadMode::OrderedCursor : edadb::ReadMode::Lookup);
+    using Key = std::decay_t<decltype(keyOf(std::declval<Store&>()))>;
+    std::map<Key, std::deque<std::unique_ptr<Store>>> pending;
+    while (true) {
+        auto row = std::make_unique<Store>();
+        const int status = edadb::readNext(reader, row.get());
+        if (status < 0) return false;
+        if (status == 0) break;
+        if (ordered) {
+            pending[keyOf(*row)].push_back(std::move(row));
+        } else if (!restoreRoot(std::move(row))) return false;
+    }
+    if (!ordered || pending.empty()) return true;
+    using Meta = edadb::TypeMetaData<Store>;
+    std::string columns;
+    if constexpr (std::is_same_v<Store, idb::IdbGCellGrid>) {
+        columns = "\"_direction\", \"_start\", \"_num\", \"_space\"";
+    } else {
+        columns = "\"" + std::string(Meta::column_names().front()) + "\"";
+    }
+    edadb::DbStatement keys;
+    if (!edadb::DbManager::i().initStatement(keys) ||
+        !keys.prepare("SELECT " + columns + " FROM \"" + Meta::table_name() + "\" ORDER BY rowid")) return false;
+    while (true) {
+        const auto step = keys.fetchStep();
+        if (step == edadb::DbFetchStepResult::Done) return pending.empty();
+        if (step != edadb::DbFetchStepResult::Row) return false;
+        Key key{};
+        if constexpr (std::is_same_v<Store, idb::IdbGCellGrid>) {
+            for (int column = 0; column < 4; ++column)
+                if (!keys.fetchColumn(column, &key[column])) return false;
+        } else if (!keys.fetchColumn(0, &key)) return false;
+        auto group = pending.find(key);
+        if (group == pending.end() || !restoreRoot(std::move(group->second.front()))) return false;
+        group->second.pop_front();
+        if (group->second.empty()) pending.erase(group);
+    }
+}
+
+template <typename Store, typename RestoreRootFn>
+bool readShadowFamily(bool ordered, RestoreRootFn restoreRoot)
+{
+    if (!ordered) {
+        auto reader = edadb::makeGenericQueryOp<Store>();
+        if (reader.preparePredicate("ORDER BY \"_order_sd\"") < 0) return false;
+        while (true) {
+            Store row;
+            const int status = edadb::readNext(reader, &row);
+            if (status <= 0) return status == 0;
+            if (!restoreRoot(row)) return false;
+        }
+    }
+    auto reader = edadb::makeReadAllOp<Store>(edadb::ReadMode::OrderedCursor);
+    std::vector<std::pair<uint64_t, std::unique_ptr<Store>>> rows;
+    while (true) {
+        auto row = std::make_unique<Store>();
+        const int status = edadb::readNext(reader, row.get());
+        if (status < 0) return false;
+        if (status == 0) break;
+        const auto order = row->_order_sd;
+        rows.emplace_back(order, std::move(row));
+    }
+    std::stable_sort(rows.begin(), rows.end(), [](const auto& left, const auto& right) {
+        return left.first < right.first;
+    });
+    for (auto& entry : rows) {
+        if (!restoreRoot(*entry.second)) return false;
+        entry.second.reset();
+    }
+    return true;
 }
 
 } // namespace
@@ -110,6 +194,13 @@ bool DefReadEdadb::createDbFromEdadb(const char* edadb_path, const char* path)
 
 
 bool DefReadEdadb::createDbByEdadb(const char* edadb_path) {
+    const char* configured = std::getenv("IEDA_EDADB_READ_MODE");
+    const std::string_view mode = configured ? configured : "lookup";
+    if (mode != "lookup" && mode != "ordered") {
+        std::cerr << "Invalid IEDA_EDADB_READ_MODE: expected lookup or ordered\n";
+        return false;
+    }
+    _ordered_scan = mode == "ordered";
     EDADB_IDB_DEBUG_STREAM << "[EDADB-IDB] createDbByEdadb Design/Die/Row/TrackGrid/GCell/Via/Region/Instance/Pin/Blockage/Slot/Group/Fill/SpecialNet/Net enabled path="
               << edadb_path << std::endl;
 
@@ -141,7 +232,8 @@ bool DefReadEdadb::createDbByEdadb(const char* edadb_path) {
 
 
 bool DefReadEdadb::readIdbDesign() {
-    auto design_reader = edadb::makeReadAllOp<idb::IdbDesign>();
+    auto design_reader = edadb::makeReadAllOp<idb::IdbDesign>(
+        _ordered_scan ? edadb::ReadMode::OrderedCursor : edadb::ReadMode::Lookup);
 
     idb::IdbDesign got;
     const int read_count = edadb::readNext<idb::IdbDesign>(design_reader, &got);
@@ -202,7 +294,8 @@ bool DefReadEdadb::readIdbDie(void) {
         return false;
     }
 
-    auto die_reader = edadb::makeReadAllOp<edadb::Shadow<idb::IdbDie>>();
+    auto die_reader = edadb::makeReadAllOp<edadb::Shadow<idb::IdbDie>>(
+        _ordered_scan ? edadb::ReadMode::OrderedCursor : edadb::ReadMode::Lookup);
     edadb::Shadow<idb::IdbDie> die_sd;
     const int read_count = edadb::readNext<edadb::Shadow<idb::IdbDie>>(die_reader, &die_sd);
     if (read_count <= 0) {
@@ -232,24 +325,8 @@ bool DefReadEdadb::readIdbRow(void) {
 
     rows->reset();
 
-    auto row_reader = edadb::makeGenericQueryOp<edadb::Shadow<idb::IdbRow>>();
-    if (row_reader.preparePredicate("ORDER BY \"_order_sd\"") < 0) {
-        std::cerr << "DefReadEdadb::readIdbRow failed to prepare ordered row query!" << std::endl;
-        return false;
-    }
-
     int32_t row_count = 0;
-    while (true) {
-        edadb::Shadow<idb::IdbRow> row_sd;
-        const int read_count = edadb::readNext<edadb::Shadow<idb::IdbRow>>(row_reader, &row_sd);
-        if (read_count == 0) {
-            break;
-        }
-        if (read_count < 0) {
-            std::cout << "DefReadEdadb::readIdbRow failed to read!" << std::endl;
-            return false;
-        }
-
+    if (!readShadowFamily<edadb::Shadow<idb::IdbRow>>(_ordered_scan, [&](auto& row_sd) {
         IdbRow* row = new IdbRow();
         if (!row_sd.fromShadow(row)) {
             delete row;
@@ -260,6 +337,10 @@ bool DefReadEdadb::readIdbRow(void) {
 
         rows->add_row_list(row);
         ++row_count;
+        return true;
+    })) {
+        std::cerr << "DefReadEdadb::readIdbRow failed to restore family" << std::endl;
+        return false;
     }
 
     EDADB_IDB_DEBUG_STREAM << "[EDADB-IDB] readIdbRow restored row_count="
@@ -277,7 +358,8 @@ bool DefReadEdadb::readIdbTrackGrid(void) {
 
     track_grid_list->reset();
 
-    auto track_grid_reader = edadb::makeReadAllOp<edadb::Shadow<idb::IdbTrackGrid>>();
+    auto track_grid_reader = edadb::makeReadAllOp<edadb::Shadow<idb::IdbTrackGrid>>(
+        _ordered_scan ? edadb::ReadMode::OrderedCursor : edadb::ReadMode::Lookup);
 
     int32_t track_grid_count = 0;
     while (true) {
@@ -317,24 +399,15 @@ bool DefReadEdadb::readIdbGCellGrid(void) {
 
     gcell_grid_list->clear();
 
-    auto gcell_grid_reader = edadb::makeReadAllOp<idb::IdbGCellGrid>();
-
     int32_t gcell_grid_count = 0;
-    while (true) {
-        IdbGCellGrid* gcell_grid = new IdbGCellGrid();
-        const int read_count = edadb::readNext<idb::IdbGCellGrid>(gcell_grid_reader, gcell_grid);
-        if (read_count == 0) {
-            delete gcell_grid;
-            break;
-        }
-        if (read_count < 0) {
-            delete gcell_grid;
-            std::cout << "DefReadEdadb::readIdbGCellGrid failed to read!" << std::endl;
-            return false;
-        }
+    if (!readInInsertionOrder<idb::IdbGCellGrid>(_ordered_scan,
+            [](auto& row) { return std::array<int32_t, 4>{static_cast<int32_t>(row.get_direction()), row.get_start(), row.get_num(), row.get_space()}; }, [&](auto owned) {
 
-        gcell_grid_list->add_gcell_grid(gcell_grid);
+        gcell_grid_list->add_gcell_grid(owned.release());
         ++gcell_grid_count;
+        return true;
+    })) {
+        return false;
     }
 
     EDADB_IDB_DEBUG_STREAM << "[EDADB-IDB] readIdbGCellGrid restored gcell_grid_count="
@@ -355,25 +428,14 @@ bool DefReadEdadb::readIdbVia(void) {
         return false;
     }
 
-    auto via_reader = edadb::makeReadAllOp<idb::IdbVia>();
     int32_t via_count = 0;
-    while (true) {
-        IdbVia* via_inst = new IdbVia();
-        const int read_count = edadb::readNext<idb::IdbVia>(via_reader, via_inst);
-        if (read_count == 0) {
-            delete via_inst;
-            break;
-        }
-        if (read_count < 0) {
-            delete via_inst;
-            std::cout << "DefReadEdadb::readIdbVia failed to read!" << std::endl;
-            return false;
-        }
+    if (!readInInsertionOrder<idb::IdbVia>(_ordered_scan,
+            [](auto& row) { return row.get_name(); }, [&](auto owned) {
 
 #if EDADB_OUTPUT_DEBUG
-        IdbViaMaster* via_master = via_inst->get_instance();
+        IdbViaMaster* via_master = owned->get_instance();
         if (via_master->is_fix()) {
-            std::string fixed_geometry = via_inst->get_name();
+            std::string fixed_geometry = owned->get_name();
             uint32_t fixed_idx = 0;
             for (IdbViaMasterFixed* fixed : via_master->get_master_fixed_list()) {
                 fixed_geometry += "|" + std::to_string(fixed_idx++) + ":" + fixed->get_layer()->get_name() + ":";
@@ -394,8 +456,11 @@ bool DefReadEdadb::readIdbVia(void) {
         }
 #endif
 
-        via_list->add_via(via_inst);
+        via_list->add_via(owned.release());
         ++via_count;
+        return true;
+    })) {
+        return false;
     }
 
     EDADB_IDB_DEBUG_STREAM << "[EDADB-IDB] readIdbVia restored via_count="
@@ -418,25 +483,16 @@ bool DefReadEdadb::readIdbRegion(void) {
 
     region_list->reset();
 
-    auto region_reader = edadb::makeReadAllOp<idb::IdbRegion>();
-
     int32_t region_count = 0;
-    while (true) {
-        IdbRegion* region = new IdbRegion();
-        const int read_count = edadb::readNext<idb::IdbRegion>(region_reader, region);
-        if (read_count == 0) {
-            delete region;
-            break;
-        }
-        if (read_count < 0) {
-            delete region;
-            region_list->reset();
-            std::cout << "DefReadEdadb::readIdbRegion failed to read!" << std::endl;
-            return false;
-        }
+    if (!readInInsertionOrder<idb::IdbRegion>(_ordered_scan,
+            [](auto& row) { return row.get_name(); }, [&](auto owned) {
 
-        region_list->add_region(region);
+        region_list->add_region(owned.release());
         ++region_count;
+        return true;
+    })) {
+        region_list->reset();
+        return false;
     }
 
     EDADB_IDB_DEBUG_STREAM << "[EDADB-IDB] readIdbRegion restored region_count="
@@ -459,25 +515,8 @@ bool DefReadEdadb::readIdbSlot(void) {
 
     slot_list->reset();
 
-    auto slot_reader = edadb::makeGenericQueryOp<edadb::Shadow<idb::IdbSlot>>();
-    if (slot_reader.preparePredicate("ORDER BY \"_order_sd\"") < 0) {
-        std::cerr << "DefReadEdadb::readIdbSlot failed to prepare ordered slot query!" << std::endl;
-        return false;
-    }
-
     int32_t slot_count = 0;
-    while (true) {
-        edadb::Shadow<idb::IdbSlot> slot_sd;
-        const int read_count = edadb::readNext<edadb::Shadow<idb::IdbSlot>>(slot_reader, &slot_sd);
-        if (read_count == 0) {
-            break;
-        }
-        if (read_count < 0) {
-            slot_list->reset();
-            std::cout << "DefReadEdadb::readIdbSlot failed to read!" << std::endl;
-            return false;
-        }
-
+    if (!readShadowFamily<edadb::Shadow<idb::IdbSlot>>(_ordered_scan, [&](auto& slot_sd) {
         IdbSlot* slot = slot_list->add_slot();
         if (!slot_sd.fromShadow(slot)) {
             slot_list->reset();
@@ -485,6 +524,11 @@ bool DefReadEdadb::readIdbSlot(void) {
             return false;
         }
         ++slot_count;
+        return true;
+    })) {
+        slot_list->reset();
+        std::cerr << "DefReadEdadb::readIdbSlot failed to restore family" << std::endl;
+        return false;
     }
 
     EDADB_IDB_DEBUG_STREAM << "[EDADB-IDB] readIdbSlot restored slot_count="
@@ -507,28 +551,21 @@ bool DefReadEdadb::readIdbGroup(void) {
 
     group_list->reset();
 
-    auto group_reader = edadb::makeReadAllOp<edadb::Shadow<idb::IdbGroup>>();
-
     int32_t group_count = 0;
-    while (true) {
-        edadb::Shadow<idb::IdbGroup> group_sd;
-        const int read_count = edadb::readNext<edadb::Shadow<idb::IdbGroup>>(group_reader, &group_sd);
-        if (read_count == 0) {
-            break;
-        }
-        if (read_count < 0) {
-            group_list->reset();
-            std::cout << "DefReadEdadb::readIdbGroup failed to read!" << std::endl;
-            return false;
-        }
+    if (!readInInsertionOrder<edadb::Shadow<idb::IdbGroup>>(_ordered_scan,
+            [](auto& row) { return row._group_name_sd; }, [&](auto owned) {
 
-        IdbGroup* group = group_list->add_group(group_sd._group_name_sd);
-        if (!group_sd.fromShadow(group)) {
+        IdbGroup* group = group_list->add_group(owned->_group_name_sd);
+        if (!owned->fromShadow(group)) {
             group_list->reset();
             std::cerr << "DefReadEdadb::readIdbGroup failed to restore group shadow" << std::endl;
             return false;
         }
         ++group_count;
+        return true;
+    })) {
+        group_list->reset();
+        return false;
     }
 
     EDADB_IDB_DEBUG_STREAM << "[EDADB-IDB] readIdbGroup restored group_count="
@@ -551,7 +588,8 @@ bool DefReadEdadb::readIdbFill(void) {
 
     fill_list->reset();
 
-    auto fill_reader = edadb::makeReadAllOp<edadb::Shadow<idb::IdbFill>>();
+    auto fill_reader = edadb::makeReadAllOp<edadb::Shadow<idb::IdbFill>>(
+        _ordered_scan ? edadb::ReadMode::OrderedCursor : edadb::ReadMode::Lookup);
     int32_t fill_count = 0;
     while (true) {
         edadb::Shadow<idb::IdbFill> fill_sd;
@@ -596,24 +634,8 @@ bool DefReadEdadb::readIdbInstance(void) {
 
     instance_list->reset();
 
-    auto inst_reader = edadb::makeGenericQueryOp<edadb::Shadow<idb::IdbInstance>>();
-    if (inst_reader.preparePredicate("ORDER BY \"_order_sd\"") < 0) {
-        std::cerr << "DefReadEdadb::readIdbInstance failed to prepare ordered instance query!" << std::endl;
-        return false;
-    }
-
     int32_t instance_count = 0;
-    while (true) {
-        edadb::Shadow<idb::IdbInstance> inst_sd;
-        const int read_count = edadb::readNext<edadb::Shadow<idb::IdbInstance>>(inst_reader, &inst_sd);
-        if (read_count == 0) {
-            break;
-        }
-        if (read_count < 0) {
-            std::cout << "DefReadEdadb::readIdbInstance failed to read!" << std::endl;
-            return false;
-        }
-
+    if (!readShadowFamily<edadb::Shadow<idb::IdbInstance>>(_ordered_scan, [&](auto& inst_sd) {
         IdbInstance* inst = new IdbInstance();
         if (!inst_sd.fromShadow(inst)) {
             delete inst;
@@ -630,6 +652,10 @@ bool DefReadEdadb::readIdbInstance(void) {
                 std::cout << std::endl;
             }
         }
+        return true;
+    })) {
+        std::cerr << "DefReadEdadb::readIdbInstance failed to restore family" << std::endl;
+        return false;
     }
 
     if (instance_count >= 1000) {
@@ -655,25 +681,8 @@ bool DefReadEdadb::readIdbPin(void) {
 
     pin_list->reset();
 
-    auto pin_reader = edadb::makeGenericQueryOp<edadb::Shadow<idb::IdbPin>>();
-    if (pin_reader.preparePredicate("ORDER BY \"_order_sd\"") < 0) {
-        std::cerr << "DefReadEdadb::readIdbPin failed to prepare ordered pin query!" << std::endl;
-        return false;
-    }
-
     int32_t pin_count = 0;
-    while (true) {
-        edadb::Shadow<idb::IdbPin> pin_sd;
-        const int read_count = edadb::readNext<edadb::Shadow<idb::IdbPin>>(pin_reader, &pin_sd);
-        if (read_count == 0) {
-            break;
-        }
-        if (read_count < 0) {
-            pin_list->reset();
-            std::cout << "DefReadEdadb::readIdbPin failed to read!" << std::endl;
-            return false;
-        }
-
+    if (!readShadowFamily<edadb::Shadow<idb::IdbPin>>(_ordered_scan, [&](auto& pin_sd) {
         IdbPin* pin = new IdbPin();
         if (!pin_sd.fromShadow(pin)) {
             delete pin;
@@ -684,6 +693,11 @@ bool DefReadEdadb::readIdbPin(void) {
         pin_list->add_pin_list(pin);
 
         ++pin_count;
+        return true;
+    })) {
+        pin_list->reset();
+        std::cerr << "DefReadEdadb::readIdbPin failed to restore family" << std::endl;
+        return false;
     }
 
     EDADB_IDB_DEBUG_STREAM << "[EDADB-IDB] readIdbPin restored pin_count="
@@ -706,7 +720,8 @@ bool DefReadEdadb::readIdbBlockage(void) {
 
     blockage_list->reset();
 
-    auto blockage_reader = edadb::makeReadAllOp<edadb::Shadow<idb::IdbBlockage>>();
+    auto blockage_reader = edadb::makeReadAllOp<edadb::Shadow<idb::IdbBlockage>>(
+        _ordered_scan ? edadb::ReadMode::OrderedCursor : edadb::ReadMode::Lookup);
     int32_t blockage_count = 0;
     while (true) {
         edadb::Shadow<idb::IdbBlockage> blockage_sd;
@@ -780,42 +795,28 @@ bool DefReadEdadb::readIdbSpecialNet(void) {
 
     net_list->reset();
 
-    auto special_net_reader = edadb::makeReadAllOp<edadb::Shadow<idb::IdbSpecialNet>>();
 #if EDADB_OUTPUT_DEBUG
     int32_t special_net_count = 0;
     int32_t segment_count = 0;
     int32_t styled_segment_count = 0;
     int32_t shield_wire_count = 0;
 #endif
-    while (true) {
-        auto* special_net_sd = new edadb::Shadow<idb::IdbSpecialNet>();
-        const int read_count = edadb::readNext<edadb::Shadow<idb::IdbSpecialNet>>(special_net_reader, special_net_sd);
-        if (read_count == 0) {
-            delete special_net_sd;
-            break;
-        }
-        if (read_count < 0) {
-            delete special_net_sd;
-            net_list->reset();
-            std::cout << "DefReadEdadb::readIdbSpecialNet failed to read!" << std::endl;
-            return false;
-        }
-
-        IdbSpecialNet* special_net = net_list->add_net(special_net_sd->_net_name_sd);
+    if (!readInInsertionOrder<edadb::Shadow<idb::IdbSpecialNet>>(_ordered_scan,
+            [](const auto& row) { return row._net_name_sd; }, [&](auto owned) {
+        auto& special_net_sd = *owned;
+        IdbSpecialNet* special_net = net_list->add_net(special_net_sd._net_name_sd);
         if (special_net == nullptr) {
             std::cerr << "DefReadEdadb::readIdbSpecialNet failed to create special net: "
-                      << special_net_sd->_net_name_sd << std::endl;
-            delete special_net_sd;
+                      << special_net_sd._net_name_sd << std::endl;
             net_list->reset();
             return false;
         }
-        if (!special_net_sd->fromShadow(special_net)) {
-            delete special_net_sd;
+        if (!special_net_sd.fromShadow(special_net)) {
             net_list->reset();
             return false;
         }
 #if EDADB_OUTPUT_DEBUG
-        segment_count += special_net_sd->getSegmentCount();
+        segment_count += special_net_sd.getSegmentCount();
         for (IdbSpecialWire* wire : special_net->get_wire_list()->get_wire_list()) {
             if (wire->get_wire_state() == IdbWiringStatement::kShield) {
                 ++shield_wire_count;
@@ -828,10 +829,14 @@ bool DefReadEdadb::readIdbSpecialNet(void) {
         }
 #endif
 
-        delete special_net_sd;
 #if EDADB_OUTPUT_DEBUG
         ++special_net_count;
 #endif
+        return true;
+    })) {
+        net_list->reset();
+        std::cerr << "DefReadEdadb::readIdbSpecialNet failed to restore family" << std::endl;
+        return false;
     }
 
 #if EDADB_OUTPUT_DEBUG
@@ -858,11 +863,6 @@ bool DefReadEdadb::readIdbNet(void) {
 
     net_list->reset();
 
-    auto net_reader = edadb::makeGenericQueryOp<edadb::Shadow<idb::IdbNet>>();
-    if (net_reader.preparePredicate("ORDER BY \"_order_sd\"") < 0) {
-        std::cerr << "DefReadEdadb::readIdbNet failed to prepare ordered query!" << std::endl;
-        return false;
-    }
 #if EDADB_OUTPUT_DEBUG
     int32_t net_count = 0;
     int32_t segment_count = 0;
@@ -870,35 +870,20 @@ bool DefReadEdadb::readIdbNet(void) {
     int32_t virtual_point_count = 0;
     int32_t multi_via_segment_count = 0;
 #endif
-    while (true) {
-        auto* net_sd = new edadb::Shadow<idb::IdbNet>();
-        const int read_count = edadb::readNext<edadb::Shadow<idb::IdbNet>>(net_reader, net_sd);
-        if (read_count == 0) {
-            delete net_sd;
-            break;
-        }
-        if (read_count < 0) {
-            delete net_sd;
-            net_list->reset();
-            std::cout << "DefReadEdadb::readIdbNet failed to read!" << std::endl;
-            return false;
-        }
-
-        IdbNet* net = net_list->add_net(net_sd->_net_name_sd);
+    if (!readShadowFamily<edadb::Shadow<idb::IdbNet>>(_ordered_scan, [&](auto& net_sd) {
+        IdbNet* net = net_list->add_net(net_sd._net_name_sd);
         if (net == nullptr) {
             std::cout << "Create Net Error..." << std::endl;
-            delete net_sd;
             net_list->reset();
             return false;
         }
 
-        if (!net_sd->fromShadow(net)) {
-            delete net_sd;
+        if (!net_sd.fromShadow(net)) {
             net_list->reset();
             return false;
         }
 #if EDADB_OUTPUT_DEBUG
-        segment_count += net_sd->getSegmentCount();
+        segment_count += net_sd.getSegmentCount();
         for (IdbRegularWire* wire : net->get_wire_list()->get_wire_list()) {
             for (IdbRegularWireSegment* segment : wire->get_segment_list()) {
                 std::vector<IdbVia*> via_list = segment->get_via_list();
@@ -915,10 +900,14 @@ bool DefReadEdadb::readIdbNet(void) {
         }
 #endif
 
-        delete net_sd;
 #if EDADB_OUTPUT_DEBUG
         ++net_count;
 #endif
+        return true;
+    })) {
+        net_list->reset();
+        std::cerr << "DefReadEdadb::readIdbNet failed to restore family" << std::endl;
+        return false;
     }
 
 #if EDADB_OUTPUT_DEBUG
