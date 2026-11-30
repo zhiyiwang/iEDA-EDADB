@@ -1,0 +1,49 @@
+scope	backend	round	mode	read_ms	process_peak_kib
+all_roots	sqlite	0	lookup	136.762	273852
+core_net	sqlite	0	lookup	95.6802	
+all_roots	sqlite	0	ordered	125.168	273496
+core_net	sqlite	0	ordered	82.389	
+all_roots	sqlite	1	ordered	128.711	273548
+core_net	sqlite	1	ordered	82.3445	
+all_roots	sqlite	1	lookup	136.634	273708
+core_net	sqlite	1	lookup	90.6258	
+all_roots	sqlite	2	lookup	139.307	273656
+core_net	sqlite	2	lookup	90.8219	
+all_roots	sqlite	2	ordered	128.095	273652
+core_net	sqlite	2	ordered	82.2931	
+all_roots	sqlite	3	ordered	126.65	273408
+core_net	sqlite	3	ordered	82.2073	
+all_roots	sqlite	3	lookup	138.285	273816
+core_net	sqlite	3	lookup	90.5568	
+all_roots	sqlite	4	lookup	136.549	273616
+core_net	sqlite	4	lookup	91.8644	
+all_roots	sqlite	4	ordered	126.345	273496
+core_net	sqlite	4	ordered	81.8703	
+all_roots	sqlite	5	ordered	125.122	273812
+core_net	sqlite	5	ordered	82.6687	
+all_roots	sqlite	5	lookup	137.47	273712
+core_net	sqlite	5	lookup	92.285	
+all_roots	duckdb	0	lookup	21558.77	284860
+core_net	duckdb	0	lookup	20705.3	
+all_roots	duckdb	0	ordered	269.929	284852
+core_net	duckdb	0	ordered	117.275	
+all_roots	duckdb	1	ordered	268.647	285576
+core_net	duckdb	1	ordered	116.585	
+all_roots	duckdb	1	lookup	21457.968	285336
+core_net	duckdb	1	lookup	20494.5	
+all_roots	duckdb	2	lookup	21440.006	285200
+core_net	duckdb	2	lookup	20571.2	
+all_roots	duckdb	2	ordered	272.237	284788
+core_net	duckdb	2	ordered	118.147	
+all_roots	duckdb	3	ordered	270.795	285320
+core_net	duckdb	3	ordered	116.565	
+all_roots	duckdb	3	lookup	21455.746	285172
+core_net	duckdb	3	lookup	20543.2	
+all_roots	duckdb	4	lookup	21420.268	284964
+core_net	duckdb	4	lookup	20646.6	
+all_roots	duckdb	4	ordered	271.885	285340
+core_net	duckdb	4	ordered	117.546	
+all_roots	duckdb	5	ordered	270.478	285164
+core_net	duckdb	5	ordered	116.308	
+all_roots	duckdb	5	lookup	21746.39	285516
+core_net	duckdb	5	lookup	20653.0

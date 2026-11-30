@@ -2,7 +2,7 @@
 
 ## DuckDB集成实验
 
-- [Sky130 GCD filler：版本、复现、历史对照与本轮状态](duckdb-filler-results.md)。与下列SQLite历史批次分开记录。
+- [Sky130 GCD filler 最终结果：原生 DEF、SQLite、DuckDB 读写对比](sky130-filler-results.md)；[完整实验记录与复现命令](duckdb-filler-results.md#full-comparison)。
 
 ## 已交付milestone：P1/P3/P4/P5
 

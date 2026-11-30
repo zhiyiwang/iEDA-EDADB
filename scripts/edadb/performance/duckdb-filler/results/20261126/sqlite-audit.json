@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "backend": "sqlite",
+  "core": "03b43ee471467e8318510500d980721cddb8596b",
+  "binary_sha256": "09d6e51ad54e629e46e09da48f2bf8a2fbc62fa2ab0ad499212c80429fae8623",
+  "parent_base": "2df29f4bd6f8cd63d0425bc60ff5993ab4435896",
+  "adapter_sha256": "8ceef27f91c65fcfde8f124045832d061db123b6b03c23655b0f26bbb1409ad4",
+  "benchmark_sha256": "3c980c473568778644cb2b0b1c47aa8d1fd2e466b1d933a579157075b2039b7f",
+  "runner_sha256": "2be684ea4e060dbec7b795989a36e719603f6ed537de939ec306961d3e2b503b",
+  "canonical_sha256": "b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e",
+  "input_sha256": "b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e",
+  "cpu": 2,
+  "warmup_pairs": 1,
+  "formal_pairs": 5,
+  "diagnostic_root_ms": {
+    "lookup": {
+      "TrackGrid": 0.123531,
+      "SpecialNet": 6.920381,
+      "Net": 101.150723
+    },
+    "ordered": {
+      "TrackGrid": 0.137448,
+      "SpecialNet": 7.164401,
+      "Net": 99.427951
+    }
+  },
+  "write_setup_ms": 465.956,
+  "reversed_special_net_fallback": "PASS"
+}

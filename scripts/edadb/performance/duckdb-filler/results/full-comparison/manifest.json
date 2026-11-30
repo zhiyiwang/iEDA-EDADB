@@ -1,0 +1,53 @@
+{
+  "host": "cherry13",
+  "cpu": 2,
+  "warmup": 1,
+  "formal": 5,
+  "input_sha256": "b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e",
+  "input_bytes": 726155,
+  "benchmark_sha256": "3c980c473568778644cb2b0b1c47aa8d1fd2e466b1d933a579157075b2039b7f",
+  "runner_sha256": "cc15ce49972a9044a7abaa24344e2b01ca0fd607152aeb110ef4a10eb4a670ba",
+  "raw_logs": "/tmp/ieda-compare.LaZAQ4aa/run",
+  "binaries": {
+    "native": {
+      "path": "/tmp/ieda-compare.LaZAQ4aa/bin-native/iEDA",
+      "sha256": "de00f3c2306292c1a7c557948dcce302d4911c042b5bbb267ffa32683f80edf3"
+    },
+    "sqlite_before": {
+      "path": "/tmp/ieda-compare.LaZAQ4aa/bin-unopt/iEDA",
+      "sha256": "25b8f4cb66ccbf7e2ce973f110832755ed86ff16a4681fa67a4e0f85685e2b60"
+    },
+    "sqlite": {
+      "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/bin-release/iEDA",
+      "sha256": "7cb13938db7fb70ef7691f950b865c2aaf2453a4327002eff82d5d6463349a88"
+    },
+    "duckdb_before": {
+      "path": "/tmp/ieda-compare.LaZAQ4aa/bin-duck-old/iEDA",
+      "sha256": "b2bb7e94fed340780895f1a03110dd6d4ef563d164312a1ad3f51d39084366a0"
+    },
+    "duckdb": {
+      "path": "/tmp/edadb-sky130-duckdb-20261117/bin/iEDA",
+      "sha256": "a6edf634785e8a2ceddcc5a2732cb3653836dd6866723d05fc223b0cbfcd9859"
+    }
+  },
+  "default_duckdb_threads": 40,
+  "status": "PASS",
+  "canonical_sha256": "b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e",
+  "parent_index_ddl": [
+    "CREATE INDEX \"iBlockageSD__rect_list_sd_IdbRectSD__edadb_parent_fk_idx\" ON \"iBlockageSD__rect_list_sd_IdbRectSD\" (\"iBlockageSD_primary_key\")",
+    "CREATE INDEX \"iDieSD_points_sd_iCoordSD__edadb_parent_fk_idx\" ON \"iDieSD_points_sd_iCoordSD\" (\"iDieSD_primary_key\")",
+    "CREATE INDEX \"iFillSD__coordinate_list_sd_iCoordSD__edadb_parent_fk_idx\" ON \"iFillSD__coordinate_list_sd_iCoordSD\" (\"iFillSD_primary_key\")",
+    "CREATE INDEX \"iFillSD__rect_list_sd_IdbRectSD__edadb_parent_fk_idx\" ON \"iFillSD__rect_list_sd_IdbRectSD\" (\"iFillSD_primary_key\")",
+    "CREATE INDEX \"iNetSD__instance_pin_list_sd_iNetPinRef__edadb_parent_fk_idx\" ON \"iNetSD__instance_pin_list_sd_iNetPinRef\" (\"iNetSD__net_name_sd\")",
+    "CREATE INDEX \"iNetSD__wire_list_sd_iRegWireSD__segment_list_sd_iRegWireSegSD__point_list_sd_iCoordSD__edadb_parent_fk_idx\" ON \"iNetSD__wire_list_sd_iRegWireSD__segment_list_sd_iRegWireSegSD__point_list_sd_iCoordSD\" (\"iNetSD__net_name_sd\", \"iNetSD__wire_list_sd_iRegWireSD_primary_key\", \"iNetSD__wire_list_sd_iRegWireSD__segment_list_sd_iRegWireSegSD_primary_key\")",
+    "CREATE INDEX \"iNetSD__wire_list_sd_iRegWireSD__segment_list_sd_iRegWireSegSD__via_ref_list_sd_iRegViaRef__edadb_parent_fk_idx\" ON \"iNetSD__wire_list_sd_iRegWireSD__segment_list_sd_iRegWireSegSD__via_ref_list_sd_iRegViaRef\" (\"iNetSD__net_name_sd\", \"iNetSD__wire_list_sd_iRegWireSD_primary_key\", \"iNetSD__wire_list_sd_iRegWireSD__segment_list_sd_iRegWireSegSD_primary_key\")",
+    "CREATE INDEX \"iPinSD__io_term_sd_iTermSD__port_list_sd_iPortSD__layer_shape_list_sd_iLayerShapeSD__rect_list_sd_IdbRectSD__edadb_parent_fk_idx\" ON \"iPinSD__io_term_sd_iTermSD__port_list_sd_iPortSD__layer_shape_list_sd_iLayerShapeSD__rect_list_sd_IdbRectSD\" (\"iPinSD__pin_name_sd\", \"iPinSD__io_term_sd_iTermSD__port_list_sd_iPortSD_primary_key\", \"iPinSD__io_term_sd_iTermSD__port_list_sd_iPortSD__layer_shape_list_sd_iLayerShapeSD_primary_key\")",
+    "CREATE INDEX \"iRegion__boudary_list_IdbRectSD__edadb_parent_fk_idx\" ON \"iRegion__boudary_list_IdbRectSD\" (\"iRegion__name\")",
+    "CREATE INDEX \"iSlotSD__rect_list_sd_IdbRectSD__edadb_parent_fk_idx\" ON \"iSlotSD__rect_list_sd_IdbRectSD\" (\"iSlotSD_primary_key\")",
+    "CREATE INDEX \"iSpecNetSD__instance_pin_list_sd_iSpecPinRef__edadb_parent_fk_idx\" ON \"iSpecNetSD__instance_pin_list_sd_iSpecPinRef\" (\"iSpecNetSD__net_name_sd\")",
+    "CREATE INDEX \"iSpecNetSD__wire_list_sd_iSpecWireSD__segment_list_sd_iSpecWireSegSD__point_list_sd_iCoordSD__edadb_parent_fk_idx\" ON \"iSpecNetSD__wire_list_sd_iSpecWireSD__segment_list_sd_iSpecWireSegSD__point_list_sd_iCoordSD\" (\"iSpecNetSD__net_name_sd\", \"iSpecNetSD__wire_list_sd_iSpecWireSD_primary_key\", \"iSpecNetSD__wire_list_sd_iSpecWireSD__segment_list_sd_iSpecWireSegSD_primary_key\")",
+    "CREATE INDEX \"iVia__master_instance_iViaMasterSD_fixed_layer_shape_list_sd_iLayerShapeSD__rect_list_sd_IdbRectSD__edadb_parent_fk_idx\" ON \"iVia__master_instance_iViaMasterSD_fixed_layer_shape_list_sd_iLayerShapeSD__rect_list_sd_IdbRectSD\" (\"iVia__name\", \"iVia__master_instance_iViaMasterSD_fixed_layer_shape_list_sd_iLayerShapeSD_primary_key\")"
+  ],
+  "samples_sha256": "b27ae7242f0ac2ddae755d8d52f8199efdfbfe4989712bfd172d25f751798e6f",
+  "duck_sql_sha256": "a6647b32062527b5ae3c4c1730a493215fefeecee2943917f343a0f3135acdf6"
+}
