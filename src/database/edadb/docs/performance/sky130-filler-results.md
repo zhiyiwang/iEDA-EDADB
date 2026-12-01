@@ -706,3 +706,21 @@ SQLite 分开提交建表和数据；DuckDB 只在最后提交一次，不能把
 10 GB、20 GB 在两机上均因原生恢复进程触发 swap 保护而停止。四次原生尝试均无完整参照，另外十二组数据库路线未运行；缺少这十六组完整耗时，并非数据库读写失败或仍在排队。按本轮约定，只报告该保护条件下的单设计容量边界，不用若干小设计的累计吞吐代替。[最终容量矩阵](../../test/all_nested/commit_replay/evidence/gb-routed/capacity-matrix.tsv)
 
 **逐档汇报：** [已完成规模](../../test/all_nested/commit_replay/evidence/gb-routed/completed.md) 按完成顺序追加。只有 cherry13 和 pomelo 各自四条路线全部验证通过，才发布该档的读写对照；排队、运行中和容量中止只出现在状态表。
+
+### 相对原生 DEF 的加速比（读 / 写）
+
+每格为**同机同输入的 DEF 命令耗时 ÷ 该路线对象操作耗时**，分别算读和写；大于 1 才比文本快，文本自身为 1 / 1。数据库不含初始化、建表及提交。这是[原始 TSV](../../test/all_nested/commit_replay/evidence/gb-routed/results.tsv)中“相对文本耗时比”的反方向，用未截断到毫秒的操作时间计算。
+
+| 机器 | 单设计 DEF | SQLite PK/FK | DuckDB 嵌套（自动） | DuckDB 嵌套（排除 FSST） |
+| --- | ---: | ---: | ---: | ---: |
+| cherry13 | 10 MB | 0.604 / 0.056 | 1.221 / 0.241 | 1.224 / 0.239 |
+| cherry13 | 100 MB | 0.646 / 0.091 | 1.236 / 0.425 | 1.232 / 0.425 |
+| cherry13 | 1 GB | 0.878 / 0.108 | 1.123 / 0.422 | 1.142 / 0.449 |
+| pomelo | 10 MB | 0.548 / 0.063 | 0.985 / 0.269 | 0.980 / 0.270 |
+| pomelo | 100 MB | 0.621 / 0.060 | 1.066 / 0.287 | 1.059 / 0.290 |
+| pomelo | 1 GB | 0.707 / 0.057 | 0.939 / 0.247 | 0.938 / 0.251 |
+| 两机分别 | 10 GB | — | — | — |
+
+**10 GB 独立重试（pomelo）：** 使用同一份 10,000,656,315 字节的单设计、同版程序及相同保护，固定 CPU 2，新增进程级 NUMA 节点 0/1 交错分配。原生 DEF 启动准入时有 147.4 GiB 可用，随后检测到本进程换页 317 MiB，中止；其余三路在重新评估可用内存时均未获准入。没有校验通过的原生整库读写时间，不计算数据库加速比。这是新增的容量尝试，不覆盖原五档矩阵，不是实测最大容量。[运行配置](../../test/all_nested/commit_replay/evidence/retry10g/pomelo/capacity-config.json) · [四路原始回执](../../test/all_nested/commit_replay/evidence/retry10g/pomelo/capacity.jsonl)
+
+**bean4 单列。** 四路小设计冒烟已通过，正式 10 GB 输入与前两机的整文件 SHA-256 一致。验收使用 bean4 自己的文本参考，结果以运行目录 `formal/speedups.tsv` 中的 `verified` 行为准，不纳入前两机表格。查看[配置、心跳与复算入口](../../test/all_nested/commit_replay/README.md#bean4单一运行目录)。

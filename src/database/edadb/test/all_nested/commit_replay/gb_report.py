@@ -4,7 +4,9 @@ import contextlib
 import csv
 import fcntl
 import json
+import math
 import os
+import sys
 import time
 from pathlib import Path
 from statistics import median
@@ -163,12 +165,54 @@ def report(folders, sheet=None, matrix=None):
             print(f"- {host} / {scale} GB / {name}：{status} {reason}".rstrip())
 
 
+def capacity_speedups(folder, size):
+    config = json.loads((folder / "capacity-config.json").read_text())
+    fixture = config["fixtures"][str(size)]
+    counts = dict(COMPONENTS=fixture["instances"], NETS=fixture["nets"], PINS=fixture["pins"], SPECIALNETS=2)
+    path = folder / "capacity.jsonl"
+    records = {}
+    if path.is_file():
+        for line in path.read_text().splitlines(keepends=True):
+            if not line.endswith("\n"):
+                continue
+            row = json.loads(line)
+            if row["scale"] == size:
+                if row["host"] != config["host"] or row["role"] in records:
+                    raise ValueError("mixed or duplicate capacity receipt")
+                records[row["role"]] = row
+    native = records.get("native", {})
+    writer = csv.writer(sys.stdout, delimiter="\t", lineterminator="\n")
+    writer.writerow(("机器", "输入GB", "路线", "回执", "读秒", "写秒", "读加速比_文本除以本路线", "写加速比_文本除以本路线"))
+    for role, label in ROLES.items():
+        row = records.get(role, {})
+        fields = (config["host"], size, label, row.get("status", "无回执"))
+        if row.get("status") != "verified":
+            writer.writerow((*fields, None, None, None, None))
+            continue
+        if (native.get("status") != "verified" or not native["export_sha"] or
+                row["export_sha"] != native["export_sha"] or row["counts"] != counts):
+            raise ValueError(f"missing or mismatched native oracle: {role}")
+        metric = "command_ms" if role == "native" else "data_ms"
+        elapsed = [row["metrics"][op][metric] for op in ("read", "write")]
+        baseline = [native["metrics"][op]["command_ms"] for op in ("read", "write")]
+        if not all(value > 0 and math.isfinite(value) for value in elapsed + baseline):
+            raise ValueError(f"invalid timing: {role}")
+        writer.writerow((*fields, *(f"{value/1000:.3f}" for value in elapsed),
+                         *(f"{ref/value:.4f}" for ref, value in zip(baseline, elapsed))))
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folders", nargs="+", type=Path)
-    parser.add_argument("--archive", type=Path, help="Archive only small receipts and the table; never copy generated designs")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--archive", type=Path, help="Archive only small receipts and the table; never copy generated designs")
+    modes.add_argument("--capacity-speedups", type=int, metavar="GB", help="Compare verified rows from one isolated capacity run against its own native DEF")
     args = parser.parse_args()
-    if args.archive is None:
+    if args.capacity_speedups is not None:
+        if len(args.folders) != 1:
+            parser.error("capacity speedups require exactly one run directory")
+        capacity_speedups(args.folders[0], args.capacity_speedups)
+    elif args.archive is None:
         report(args.folders)
     else:
         args.archive.mkdir(parents=True, exist_ok=True)

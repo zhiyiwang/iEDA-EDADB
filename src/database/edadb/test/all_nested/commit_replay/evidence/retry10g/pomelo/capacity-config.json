@@ -1,0 +1,42 @@
+{
+  "host": "pomelo",
+  "cpu": 2,
+  "binaries": [
+    "de00f3c2306292c1a7c557948dcce302d4911c042b5bbb267ffa32683f80edf3",
+    "7cb13938db7fb70ef7691f950b865c2aaf2453a4327002eff82d5d6463349a88",
+    "9ba41d0dc66b5c8b6eae20a76f0f778d2db771dcea1561cabf3c670bb4bb59f3"
+  ],
+  "library": "3f4962cdd266eab2b479a5b5a4a6d063d279b2954ae814ed00385d553b747633",
+  "memory_guard": "max(16 GiB, 10% available) during probe",
+  "codec": "bf4313b470ad7bec4ddbe6cd41021b45ec67858e67f4bf6245d182c1dead766c",
+  "driver": "3c980c473568778644cb2b0b1c47aa8d1fd2e466b1d933a579157075b2039b7f",
+  "setup": "one process at a time; stage counters enabled for DB",
+  "fixtures": {
+    "1": {
+      "target_bytes": 1000000000,
+      "bytes": 1000377896,
+      "sha256": "4b0a8a0e129ff6a2fc22c23b4537c550d2a135e902a42453b2f2b49213ca183c",
+      "seed": "f9eb71174bcb296eec2d83b1152c5bb975816432ddf828b1f9a16cfb87085143",
+      "tiles": 1490,
+      "width": 39,
+      "instances": 2175400,
+      "pins": 80462,
+      "nets": 1008730,
+      "segments": 13405530,
+      "points": 21241440
+    },
+    "10": {
+      "target_bytes": 10000000000,
+      "bytes": 10000656315,
+      "sha256": "850fc01b57f1a0f456e127c5091642833194a28e1a1031184c328cc583abcda9",
+      "seed": "f9eb71174bcb296eec2d83b1152c5bb975816432ddf828b1f9a16cfb87085143",
+      "tiles": 14531,
+      "width": 125,
+      "instances": 21215260,
+      "pins": 784676,
+      "nets": 9837487,
+      "segments": 130735407,
+      "points": 207153936
+    }
+  }
+}

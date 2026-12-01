@@ -133,3 +133,14 @@ python3 -B "$D/gb_followup.py" "$WORK" "$P" "$ADD" "$CODEC_SO" "$SEED" --workers
 ```
 
 10 MB 使用 `evidence/scaled-routed` 的三个诊断轮次。后续脚本等待在跑的 1/10 GB 测试和容量复测交回机器，依次做 100 MB、仅补未实跑的 10 GB、20 GB。每个新增输入独立生成并散列，再逐路写库、另一进程重开、与同机原生参考对比。两机并行、机内串行。状态见 `followup-state.json`，追加回执见 `followup.jsonl`。没有通过校验的操作不报耗时；内存保护中止不是性能样本。运行 `gb_report.py <cherry13结果目录> <pomelo结果目录> --archive <输出目录>` 生成五档矩阵和可直接导入 Excel 的数据。当前上限是 20 GB。
+
+对单独一次容量重试，执行 `python3 gb_report.py evidence/retry10g/pomelo --capacity-speedups 10`（从本目录运行）。输出 TSV；只读取该目录的容量配置与回执，不拿旧批次或其他主机的文本时间当分母。读、写加速比分别为原生 DEF 命令时间除以数据库对象操作时间；无完整校验的路线保留状态、数值留空。
+
+<a id="bean4单一运行目录"></a>
+
+### bean4：同一 10 GB 输入，单独作同机对照
+
+- 工作目录：`/usr3/zhiyiwang/edadb-bench/sky130-10g.eOuBHtki`，本地 NVMe。系统 glibc 2.31，冻结的 iEDA 二进制需要 2.35；不重编、不改系统。独立目录包含原 `product/`、`add/`、选择性编码探针 `codec.so`、匹配的 `tcl8.6/` 及 `runtime/`。后者含 ELF loader 和在构建机上对这三种二进制与探针运行 `ldd` 解析出的系统共享库（按 SONAME 复制）。用私有 loader 的 `--list` 核实三个二进制的依赖均在实验目录解析。只有 iEDA 子进程使用这个运行时。
+- 将旧批的 `config.json`、`trials.jsonl` 分别置为 `reference-config.json`、`reference-trials.jsonl`。只借用程序/输入哈希及 1 GB 峰值作大内存准入估计，**不借用其他机器的耗时**。新目录中执行 `numactl --interleave=0,1 python3 -B -u gb_single_host.py . --workers 24`。24 个 worker 仅生成输入，不并行跑正式对照；计时进程固定 CPU 2，DuckDB 1 线程、1 MiB checkpoint 阈值。
+- 先在 `smoke/` 验证四条路线。全通过后在 `formal/` 生成目标 DEF，要求与原 10 GB 输入的字节数、SHA 和对象数完全一致；随后串行运行原生 DEF、DuckDB 自动、DuckDB 排除 FSST、SQLite。每秒检查换页与含 cgroup 上限的内存余量。每个数据库样本须重开并匹配本机原生 DEF 的导出哈希和对象计数。
+- `tail -f run.log` 看阶段；`formal/<role>/monitor.jsonl` 是运行中心跳，不是正式耗时；每完成一条路线，`formal/speedups.tsv` 自动原子更新。只引用其中标为 `verified` 的行，不把 `smoke/speedups.tsv` 当成 10 GB 数据。

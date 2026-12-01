@@ -13,15 +13,20 @@ def active(work):
         if not proc.name.isdigit():
             continue
         try:
-            folder = (proc / "cwd").readlink()
-            if folder.parent != work or not folder.name.startswith(("100mb-", "1gb-", "10gb-", "20gb-")):
+            folder = Path(os.readlink(proc / "cwd"))
+            if folder.parent != work:
+                continue
+            if folder.name in ("native", "auto", "no_fsst", "sqlite"):
+                design = work / "design.def"
+            elif folder.name.startswith(("100mb-", "1gb-", "10gb-", "20gb-")):
+                scale = folder.name.split("-")[0]
+                design = (work / f"gcd-{scale}.def").resolve()
+            else:
                 continue
             if b"-script" not in (proc / "cmdline").read_bytes().split(b"\0"):
                 continue
-            scale = folder.name.split("-")[0]
-            design = work / f"gcd-{scale}.def"
             for handle in (proc / "fd").iterdir():
-                if handle.readlink() == design:
+                if os.readlink(handle) == str(design):
                     offset = int(next(line.split()[1] for line in (proc / "fdinfo" / handle.name).read_text().splitlines()
                                       if line.startswith("pos:")))
                     return proc.name, folder.name, offset, design.stat().st_size
@@ -31,7 +36,7 @@ def active(work):
     return None, None, None, None
 
 
-def watch(work):
+def watch(work, owner_pid=None):
     window = collections.deque(maxlen=5)
     previous = None
     output = work / "eta.tsv"
@@ -40,7 +45,10 @@ def watch(work):
         if output.stat().st_size == 0:
             writer.writerow(("北京时间", "运行目录或状态", "DEF输入偏移B", "输入B", "按近期速度至EOF分钟_不含导出和校验"))
         while True:
-            status = json.loads((work / "followup-state.json").read_text())["phase"]
+            if owner_pid is None:
+                status = json.loads((work / "followup-state.json").read_text())["phase"]
+            else:
+                status = "active" if Path(f"/proc/{owner_pid}").exists() else "complete"
             pid, route, offset, size = active(work)
             now = time.monotonic()
             if pid != previous or offset is None or (window and offset < window[-1][1]):
@@ -62,4 +70,4 @@ def watch(work):
 if __name__ == "__main__":
     os.environ["TZ"] = "Asia/Shanghai"
     time.tzset()
-    watch(Path(sys.argv[1]).resolve())
+    watch(Path(sys.argv[1]).resolve(), int(sys.argv[2]) if len(sys.argv)>2 else None)

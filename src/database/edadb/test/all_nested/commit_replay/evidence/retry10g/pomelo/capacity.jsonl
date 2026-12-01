@@ -1,0 +1,4 @@
+{"capacity_probe": true, "host": "pomelo", "reason": "RuntimeError('resource guard: available=79608320000, reserved=17179869184, process_swap=332386304')", "role": "native", "scale": 10, "status": "failed"}
+{"available": 123033235456, "capacity_probe": true, "estimated_peak": 168360328770, "host": "pomelo", "reason": "projected from 1 GB; exceeds admission budget", "role": "auto", "scale": 10, "status": "not_run"}
+{"available": 123028189184, "capacity_probe": true, "estimated_peak": 168784830890, "host": "pomelo", "reason": "projected from 1 GB; exceeds admission budget", "role": "no_fsst", "scale": 10, "status": "not_run"}
+{"available": 123029221376, "capacity_probe": true, "estimated_peak": 152340297059, "host": "pomelo", "reason": "projected from 1 GB; exceeds admission budget", "role": "sqlite", "scale": 10, "status": "not_run"}

@@ -18,7 +18,8 @@ GIB=1<<30
 def memory():
     values=dict(re.findall(r"^(MemAvailable|MemTotal):\s+(\d+)",Path("/proc/meminfo").read_text(),re.M))
     available=int(values["MemAvailable"])*1024
-    unified=next((line[3:] for line in Path("/proc/self/cgroup").read_text().splitlines() if line.startswith("0::")),None)
+    memberships=Path("/proc/self/cgroup").read_text().splitlines()
+    unified=next((line[3:] for line in memberships if line.startswith("0::")),None)
     if unified:
         root=Path("/sys/fs/cgroup")
         group=root/unified.lstrip("/")
@@ -29,6 +30,17 @@ def memory():
                 limit=(path/"memory.max").read_text().strip()
                 if limit!="max":
                     available=min(available,int(limit)-int((path/"memory.current").read_text()))
+    for line in memberships:
+        _,controllers,group=line.split(":",2)
+        if "memory" not in controllers.split(","):
+            continue
+        root=Path("/sys/fs/cgroup/memory")
+        leaf=root/group.lstrip("/")
+        for path in [leaf,*leaf.parents]:
+            if path!=root and root not in path.parents:
+                break
+            if (path/"memory.limit_in_bytes").is_file():
+                available=min(available,int((path/"memory.limit_in_bytes").read_text())-int((path/"memory.usage_in_bytes").read_text()))
     return available
 
 
@@ -41,7 +53,7 @@ def reserve_bytes(available,capacity):
     return max(16*GIB,available//10) if capacity else max(12*GIB,available//6)
 
 
-def command(binary,driver,env,folder,phase,capacity):
+def command(binary,driver,env,folder,phase,capacity,runtime=None):
     log=folder/(phase+".log")
     initial=memory()
     reserve=reserve_bytes(initial,capacity)
@@ -51,7 +63,15 @@ def command(binary,driver,env,folder,phase,capacity):
     reason=""
     start=time.monotonic()
     with log.open("xb",buffering=0) as sink:
-        child=subprocess.Popen(["taskset","-c","2",binary,"-script",driver],env=env,cwd=folder,
+        prefix=["taskset","-c","2"]
+        if runtime is not None:
+            env=env.copy()
+            prefix.extend([runtime/"ld-linux-x86-64.so.2","--inhibit-cache","--library-path",
+                           env.pop("LD_LIBRARY_PATH")+":"+str(runtime)])
+            preload=env.pop("LD_PRELOAD",None)
+            if preload:
+                prefix.extend(["--preload",preload])
+        child=subprocess.Popen([*prefix,binary,"-script",driver],env=env,cwd=folder,
                                stdout=sink,stderr=subprocess.STDOUT,start_new_session=True)
         try:
             tick=0
@@ -106,7 +126,7 @@ def native_or_db(args,scale,role,design,folder):
             env["LD_PRELOAD"]=str(args.codec if op=="write" else pack/"lib/checkpoint.so")
             if op=="write":
                 env["BENCH_FORCE_COMPRESSION"]=role
-        peaks.append(command(binary,driver,env,folder,op,args.capacity))
+        peaks.append(command(binary,driver,env,folder,op,args.capacity,getattr(args,"runtime",None)))
         log=folder/(op+".log")
         if route=="duckdb" and op=="write":
             assert log.read_text().splitlines().count("BENCH_CODEC\t"+role)==1
