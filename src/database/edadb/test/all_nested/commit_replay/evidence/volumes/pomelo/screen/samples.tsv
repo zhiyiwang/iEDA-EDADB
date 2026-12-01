@@ -1,0 +1,15 @@
+round	case	drive	directory	first_sync_ms	header_sync_ms	sync_ms	replay_commit_ms
+0	routed_irt	0	/home/zhiyiwang/edadb-bench/commit-screen.GewSSsE8	2.19271	0.156594	2.349304	5.450988
+0	filler	0	/home/zhiyiwang/edadb-bench/commit-screen.GewSSsE8	2.254673	0.140441	2.395114	5.447995
+1	filler	0	/home/zhiyiwang/edadb-bench/commit-screen.GewSSsE8	2.361444	0.144497	2.505941	5.568936
+1	routed_irt	0	/home/zhiyiwang/edadb-bench/commit-screen.GewSSsE8	2.290396	0.158558	2.448954	5.503848
+2	routed_irt	0	/home/zhiyiwang/edadb-bench/commit-screen.GewSSsE8	2.203576	0.152509	2.356085	5.430068
+2	filler	0	/home/zhiyiwang/edadb-bench/commit-screen.GewSSsE8	2.312209	0.128132	2.440341	5.484248
+3	filler	0	/home/zhiyiwang/edadb-bench/commit-screen.GewSSsE8	2.137277	0.148322	2.285599	4.376346
+3	routed_irt	0	/home/zhiyiwang/edadb-bench/commit-screen.GewSSsE8	2.310587	0.149945	2.4605319999999997	5.502917
+4	routed_irt	0	/home/zhiyiwang/edadb-bench/commit-screen.GewSSsE8	2.130647	0.153981	2.284628	5.314925
+4	filler	0	/home/zhiyiwang/edadb-bench/commit-screen.GewSSsE8	2.188374	0.142173	2.330547	5.407553
+5	filler	0	/home/zhiyiwang/edadb-bench/commit-screen.GewSSsE8	2.236005	0.154492	2.390497	5.423097
+5	routed_irt	0	/home/zhiyiwang/edadb-bench/commit-screen.GewSSsE8	2.155274	0.201953	2.357227	5.406042
+6	routed_irt	0	/home/zhiyiwang/edadb-bench/commit-screen.GewSSsE8	2.116315	0.156525	2.27284	5.3185
+6	filler	0	/home/zhiyiwang/edadb-bench/commit-screen.GewSSsE8	2.226932	0.157406	2.384338	5.485731

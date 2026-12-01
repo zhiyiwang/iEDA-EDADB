@@ -1,0 +1,24 @@
+{
+  "cpu": 2,
+  "threads": 1,
+  "checkpoint_mib": 1,
+  "warmups": 1,
+  "rounds": 6,
+  "binary_sha256": {
+    "late": "9ba41d0dc66b5c8b6eae20a76f0f778d2db771dcea1561cabf3c670bb4bb59f3",
+    "early": "e271692774cfcf12d233c499931deb8e264404d677ec50fae7ee2eb22e5471ef"
+  },
+  "inputs": {
+    "filler": "b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e",
+    "routed_irt": "f9eb71174bcb296eec2d83b1152c5bb975816432ddf828b1f9a16cfb87085143"
+  },
+  "header_sha256": {
+    "late": "a76c4b2c9b194682b52fcc5a0feed06c7c3d78de6c630f859b0a290cc7862f11",
+    "early": "b24561d5db5b0e6a0e0b3cf354c26a2beb4be5f886f48107bddcdae26f94f398"
+  },
+  "driver_sha256": "47b8f3634f944b7c2d10a942c8b0e32c9ec247045fb694cbe4918a0853caee49",
+  "probe_sha256": {
+    "checkpoint.so": "ba4b0a210c429c62cbf45186194355f78d2de6aa45fa59abcd1bba0e88dc97aa"
+  },
+  "filesystem": "ext2/ext3"
+}

@@ -1,0 +1,204 @@
+{
+  "filler": {
+    "old": {
+      "failure_rolled_back_and_retried": false,
+      "schedules": {
+        "iInstSD": [
+          128,
+          128,
+          128,
+          128,
+          128,
+          128,
+          128,
+          128,
+          128,
+          128,
+          128,
+          128,
+          128,
+          128,
+          128,
+          128,
+          128,
+          128,
+          128,
+          128,
+          44
+        ],
+        "iNetSD": [
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          37
+        ],
+        "iPinSD": [
+          56
+        ]
+      }
+    },
+    "new": {
+      "failure_rolled_back_and_retried": false,
+      "schedules": {
+        "iInstSD": [
+          512,
+          512,
+          512,
+          512,
+          512,
+          44
+        ],
+        "iNetSD": [
+          512,
+          165
+        ],
+        "iPinSD": [
+          56
+        ]
+      }
+    },
+    "cache": {
+      "graph": 1784,
+      "def_sha": "b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e"
+    },
+    "iInstSD": {
+      "failure_rolled_back_and_retried": true,
+      "schedules": {
+        "iInstSD": [
+          512,
+          512,
+          512,
+          512,
+          512,
+          44
+        ],
+        "iNetSD": [
+          512,
+          165
+        ],
+        "iPinSD": [
+          56
+        ]
+      }
+    },
+    "iNetSD": {
+      "failure_rolled_back_and_retried": true,
+      "schedules": {
+        "iInstSD": [
+          512,
+          512,
+          512,
+          512,
+          512,
+          44
+        ],
+        "iNetSD": [
+          512,
+          165
+        ],
+        "iPinSD": [
+          56
+        ]
+      }
+    }
+  },
+  "routed_irt": {
+    "old": {
+      "failure_rolled_back_and_retried": false,
+      "schedules": {
+        "iInstSD": [
+          128,
+          128,
+          128,
+          128,
+          128,
+          128,
+          128,
+          128,
+          128,
+          128,
+          128,
+          52
+        ],
+        "iNetSD": [
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          37
+        ],
+        "iPinSD": [
+          56
+        ]
+      }
+    },
+    "new": {
+      "failure_rolled_back_and_retried": false,
+      "schedules": {
+        "iInstSD": [
+          512,
+          512,
+          436
+        ],
+        "iNetSD": [
+          512,
+          165
+        ],
+        "iPinSD": [
+          56
+        ]
+      }
+    },
+    "cache": {
+      "graph": 1784,
+      "def_sha": "25b0c2d5ec93463ef0c2b935ee86086a2602bd97a666c71843bc6f373dab8960"
+    },
+    "iInstSD": {
+      "failure_rolled_back_and_retried": true,
+      "schedules": {
+        "iInstSD": [
+          512,
+          512,
+          436
+        ],
+        "iNetSD": [
+          512,
+          165
+        ],
+        "iPinSD": [
+          56
+        ]
+      }
+    },
+    "iNetSD": {
+      "failure_rolled_back_and_retried": true,
+      "schedules": {
+        "iInstSD": [
+          512,
+          512,
+          436
+        ],
+        "iNetSD": [
+          512,
+          165
+        ],
+        "iPinSD": [
+          56
+        ]
+      }
+    }
+  }
+}

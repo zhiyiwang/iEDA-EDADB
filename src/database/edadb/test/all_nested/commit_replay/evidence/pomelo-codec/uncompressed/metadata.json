@@ -1,0 +1,17 @@
+{
+  "files": {
+    "/home/zhiyiwang/edadb-bench/commit-screen.GewSSsE8/product/bin/iEDA": "9ba41d0dc66b5c8b6eae20a76f0f778d2db771dcea1561cabf3c670bb4bb59f3",
+    "/home/zhiyiwang/edadb-bench/commit-screen.GewSSsE8/product/lib/libduckdb.so": "3f4962cdd266eab2b479a5b5a4a6d063d279b2954ae814ed00385d553b747633",
+    "/home/zhiyiwang/edadb-bench/checkpoint-columns.zEKlNz1T/trial/codec.so": "e1639bcb8d935a69fd75a430f04e7154ae89a2e369061f9ad62f0ea19b919791",
+    "/home/zhiyiwang/edadb-bench/checkpoint-columns.zEKlNz1T/trial/columns.so": "f2718864349cb66bbe5a83d1880435b2483975d6280e458f7cf8d191bc5660bb",
+    "/home/zhiyiwang/edadb-bench/checkpoint-columns.zEKlNz1T/trial/fields.so": "8a349c4fa912df13afac633e5be31c99ea3d42887ec90d859f7130a93d8a120b",
+    "/home/zhiyiwang/edadb-bench/sky130-baselines.HfEbHGVD/run/database.tcl": "e5246a0e72a1555ac6b53a203ee9fbcd948f44e86268999442b73fb24971f7a3"
+  },
+  "mount": "/dev/nvme0n1p2 ext4",
+  "host": "pomelo",
+  "cpu": 2,
+  "oracle": {
+    "filler": "b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e",
+    "routed_irt": "25b0c2d5ec93463ef0c2b935ee86086a2602bd97a666c71843bc6f373dab8960"
+  }
+}

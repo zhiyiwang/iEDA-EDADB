@@ -1,0 +1,13 @@
+{
+  "host": "pomelo",
+  "kernel": "6.17.0-23-generic",
+  "python": "3.12.3 (main, Mar 23 2026, 19:04:32) [GCC 13.3.0]",
+  "load": [
+    32.5986328125,
+    32.15234375,
+    31.13232421875
+  ],
+  "mounts": {
+    "/home/zhiyiwang/edadb-bench/commit-screen.GewSSsE8": "/dev/nvme0n1p2 ext4"
+  }
+}

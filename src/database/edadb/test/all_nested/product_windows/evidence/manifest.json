@@ -1,0 +1,31 @@
+{
+  "cpu": 2,
+  "warmup": 1,
+  "rounds": 6,
+  "checkpoint_mib": 1,
+  "threads": 1,
+  "builds": {
+    "trial": "abb47bb6b0965c1c6772ef917689a8052c5df4f72ce1e600fc3332568677ac99",
+    "release": "9ba41d0dc66b5c8b6eae20a76f0f778d2db771dcea1561cabf3c670bb4bb59f3",
+    "milestone": "5efe0a2695f8fdadd0cd47eb0c4de7b09aaf56d2455c61439eeacda5d9edd79d"
+  },
+  "files": {
+    "net_clock.h": "df0ce6b6507f47a1752f37df568bf8a10ab55631c0d478a1fb30e0a24e24f23a",
+    "pairs.py": "e6b60cb9de0ba97e64a62e56cb79724948e9ef36a63209f24ad18e694191c770",
+    "build.py": "628259c91bef31fd6739e6201e89d8f8ba40c36b3a4e61897bcd1e8b57ab01dc"
+  },
+  "snapshots": {
+    "filler": {
+      "def_sha": "b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e",
+      "db_sha": "c8900474aeaae4e762ff8333b49081c0c806eeeadd3b9118d1f1dee2f20f9bec",
+      "oracle": "b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e"
+    },
+    "routed_irt": {
+      "def_sha": "f9eb71174bcb296eec2d83b1152c5bb975816432ddf828b1f9a16cfb87085143",
+      "db_sha": "2c0e0af3babf1a5c29e587ab8ded84d55c19e12b74431392cea108687470a664",
+      "oracle": "25b0c2d5ec93463ef0c2b935ee86086a2602bd97a666c71843bc6f373dab8960"
+    }
+  },
+  "driver_sha256": "7e79fca0cd82a42969e259994cec538784a5195f14a22923b0234f2823d3dfba",
+  "verified_outputs": 98
+}

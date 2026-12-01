@@ -1,0 +1,7 @@
+{"round": 0, "load": [32.5986328125, 32.15234375, 31.13232421875], "devices": {"nvme0n1": {"seconds": 2.0, "write_MiB_s": 0.039, "busy_pct": 0.05}}}
+{"round": 1, "load": [32.55029296875, 32.1494140625, 31.13720703125], "devices": {"nvme0n1": {"seconds": 2.0, "write_MiB_s": 0.086, "busy_pct": 0.05}}}
+{"round": 2, "load": [32.55029296875, 32.1494140625, 31.13720703125], "devices": {"nvme0n1": {"seconds": 2.0, "write_MiB_s": 0.055, "busy_pct": 0.05}}}
+{"round": 3, "load": [32.58642578125, 32.16357421875, 31.1474609375], "devices": {"nvme0n1": {"seconds": 2.0, "write_MiB_s": 0.879, "busy_pct": 0.05}}}
+{"round": 4, "load": [32.58642578125, 32.16357421875, 31.1474609375], "devices": {"nvme0n1": {"seconds": 2.0, "write_MiB_s": 0.053, "busy_pct": 0.0}}}
+{"round": 5, "load": [32.5390625, 32.16064453125, 31.15234375], "devices": {"nvme0n1": {"seconds": 2.0, "write_MiB_s": 0.045, "busy_pct": 0.0}}}
+{"round": 6, "load": [32.5390625, 32.16064453125, 31.15234375], "devices": {"nvme0n1": {"seconds": 2.0, "write_MiB_s": 0.039, "busy_pct": 0.1}}}

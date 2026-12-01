@@ -1,0 +1,7 @@
+{"round": 0, "load": [0.05, 0.01, 0.0], "devices": {"sda": {"seconds": 2.002, "write_MiB_s": 0.704, "busy_pct": 0.2}, "nvme1n1": {"seconds": 2.002, "write_MiB_s": 0.0, "busy_pct": 0.0}}}
+{"round": 1, "load": [0.05, 0.01, 0.0], "devices": {"sda": {"seconds": 2.002, "write_MiB_s": 0.0, "busy_pct": 0.0}, "nvme1n1": {"seconds": 2.002, "write_MiB_s": 0.0, "busy_pct": 0.0}}}
+{"round": 2, "load": [0.05, 0.01, 0.0], "devices": {"sda": {"seconds": 2.002, "write_MiB_s": 0.086, "busy_pct": 0.4}, "nvme1n1": {"seconds": 2.002, "write_MiB_s": 0.0, "busy_pct": 0.0}}}
+{"round": 3, "load": [0.05, 0.01, 0.0], "devices": {"sda": {"seconds": 2.002, "write_MiB_s": 0.0, "busy_pct": 0.0}, "nvme1n1": {"seconds": 2.002, "write_MiB_s": 0.0, "busy_pct": 0.0}}}
+{"round": 4, "load": [0.04, 0.01, 0.0], "devices": {"sda": {"seconds": 2.002, "write_MiB_s": 0.01, "busy_pct": 0.2}, "nvme1n1": {"seconds": 2.002, "write_MiB_s": 0.0, "busy_pct": 0.0}}}
+{"round": 5, "load": [0.04, 0.01, 0.0], "devices": {"sda": {"seconds": 2.002, "write_MiB_s": 0.0, "busy_pct": 0.0}, "nvme1n1": {"seconds": 2.002, "write_MiB_s": 0.0, "busy_pct": 0.0}}}
+{"round": 6, "load": [0.04, 0.01, 0.0], "devices": {"sda": {"seconds": 2.001, "write_MiB_s": 0.0, "busy_pct": 0.0}, "nvme1n1": {"seconds": 2.001, "write_MiB_s": 0.0, "busy_pct": 0.0}}}

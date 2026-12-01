@@ -1,0 +1,4 @@
+{"capacity_probe": true, "host": "pomelo", "reason": "RuntimeError('resource guard: available=67289174016, reserved=17916389785, process_swap=12337152')", "role": "native", "scale": 10, "status": "failed"}
+{"capacity_probe": true, "host": "pomelo", "reason": "native oracle unavailable", "role": "auto", "scale": 10, "status": "not_run"}
+{"capacity_probe": true, "host": "pomelo", "reason": "native oracle unavailable", "role": "no_fsst", "scale": 10, "status": "not_run"}
+{"capacity_probe": true, "host": "pomelo", "reason": "native oracle unavailable", "role": "sqlite", "scale": 10, "status": "not_run"}

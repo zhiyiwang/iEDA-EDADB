@@ -1,0 +1,7 @@
+{"round": 0, "load": [1.3056640625, 0.56298828125, 0.26708984375], "devices": {"sdb": {"seconds": 2.001, "write_MiB_s": 0.037, "busy_pct": 6.0}}}
+{"round": 1, "load": [1.3056640625, 0.56298828125, 0.26708984375], "devices": {"sdb": {"seconds": 2.002, "write_MiB_s": 0.02, "busy_pct": 1.6}}}
+{"round": 2, "load": [1.20068359375, 0.55322265625, 0.265625], "devices": {"sdb": {"seconds": 2.002, "write_MiB_s": 0.222, "busy_pct": 9.19}}}
+{"round": 3, "load": [1.20068359375, 0.55322265625, 0.265625], "devices": {"sdb": {"seconds": 2.002, "write_MiB_s": 0.0, "busy_pct": 0.0}}}
+{"round": 4, "load": [1.1044921875, 0.5439453125, 0.26416015625], "devices": {"sdb": {"seconds": 2.002, "write_MiB_s": 0.406, "busy_pct": 11.99}}}
+{"round": 5, "load": [1.1044921875, 0.5439453125, 0.26416015625], "devices": {"sdb": {"seconds": 2.002, "write_MiB_s": 0.16, "busy_pct": 1.2}}}
+{"round": 6, "load": [1.015625, 0.53466796875, 0.2626953125], "devices": {"sdb": {"seconds": 2.002, "write_MiB_s": 0.32, "busy_pct": 4.4}}}

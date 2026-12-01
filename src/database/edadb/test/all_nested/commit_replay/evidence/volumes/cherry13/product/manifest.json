@@ -1,0 +1,13 @@
+{
+  "host": "cherry13",
+  "kernel": "5.15.0-202-generic",
+  "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+  "load": [
+    0.3837890625,
+    0.142578125,
+    0.1083984375
+  ],
+  "mounts": {
+    "/tmp/ieda-vol-local.yY14YUbP": "/dev/sdb3[/tmp] ext4"
+  }
+}

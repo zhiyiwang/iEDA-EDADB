@@ -1,0 +1,11 @@
+机器	单设计GB	已验收路线	物理内存GiB	输入字节_实际或规划	状态	输入SHA256_生成后
+cherry13	0.01	4/4	125.66	10229331	完整通过	e740c9cd5f7b43ab663fa683bf40f5cc35d2c9ecd36f53b7b54fb9c11f6367d5
+cherry13	0.1	4/4	125.66	100396389	完整通过	9b182e5b317f4c12f750178c14939b7b1e2b2d7bd7f230721f8db3543b82f286
+cherry13	1	4/4	125.66	1000377896	完整通过	4b0a8a0e129ff6a2fc22c23b4537c550d2a135e902a42453b2f2b49213ca183c
+cherry13	10	0/4	125.66	10000656315	原生 DEF：RuntimeError('resource guard: available=58848456704, reserved=17179869184, process_swap=90112')；DuckDB 嵌套/自动：10gb native reference unavailable after actual trial；DuckDB 嵌套/排除 FSST：10gb native reference unavailable after actual trial；SQLite PK/FK：10gb native reference unavailable after actual trial	850fc01b57f1a0f456e127c5091642833194a28e1a1031184c328cc583abcda9
+cherry13	20	0/4	125.66	20000414939	原生 DEF：RuntimeError('resource guard: available=64617541632, reserved=17179869184, process_swap=2195456')；DuckDB 嵌套/自动：20gb native reference unavailable after actual trial；DuckDB 嵌套/排除 FSST：20gb native reference unavailable after actual trial；SQLite PK/FK：20gb native reference unavailable after actual trial	4425f93b85a570b36e10d3f8ff3f33af1e70ec4a6c57362226e685b5bddc7936
+pomelo	0.01	4/4	247.35	10229331	完整通过	e740c9cd5f7b43ab663fa683bf40f5cc35d2c9ecd36f53b7b54fb9c11f6367d5
+pomelo	0.1	4/4	247.35	100396389	完整通过	9b182e5b317f4c12f750178c14939b7b1e2b2d7bd7f230721f8db3543b82f286
+pomelo	1	4/4	247.35	1000377896	完整通过	4b0a8a0e129ff6a2fc22c23b4537c550d2a135e902a42453b2f2b49213ca183c
+pomelo	10	0/4	247.35	10000656315	原生 DEF：RuntimeError('resource guard: available=67289174016, reserved=17916389785, process_swap=12337152')；DuckDB 嵌套/自动：10gb native reference unavailable after actual trial；DuckDB 嵌套/排除 FSST：10gb native reference unavailable after actual trial；SQLite PK/FK：10gb native reference unavailable after actual trial	850fc01b57f1a0f456e127c5091642833194a28e1a1031184c328cc583abcda9
+pomelo	20	0/4	247.35	20000414939	原生 DEF：RuntimeError('resource guard: available=55070453760, reserved=18855932313, process_swap=80465920')；DuckDB 嵌套/自动：20gb native reference unavailable after actual trial；DuckDB 嵌套/排除 FSST：20gb native reference unavailable after actual trial；SQLite PK/FK：20gb native reference unavailable after actual trial	4425f93b85a570b36e10d3f8ff3f33af1e70ec4a6c57362226e685b5bddc7936

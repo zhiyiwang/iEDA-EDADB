@@ -1,0 +1,303 @@
+{
+  "host": "cherry13",
+  "cpu": 2,
+  "threads": 1,
+  "warmups": 1,
+  "rounds": 5,
+  "commits": {
+    "ieda": "29fc39f93c83bbbf77f26c94d5aa231ff947cd2e",
+    "core": "3d0f7dcc2da82dd7a10f19167b925ea8effc467f"
+  },
+  "binaries": {
+    "families": "1bb69a6c575f7d4995ee0c48c68ccd078a742e099b051b05261cb13f5a776b84",
+    "chunks": "571efc415e8f65e85e83bcb1234dec2c8505584e07f3733c5b917937a3c37050",
+    "graph": "ed0df86b6b2f4bc5338b2b3ec5f6d34644c101e8ae29465e75529f538cababb8",
+    "product": "5efe0a2695f8fdadd0cd47eb0c4de7b09aaf56d2455c61439eeacda5d9edd79d",
+    "sql": "a6647b32062527b5ae3c4c1730a493215fefeecee2943917f343a0f3135acdf6",
+    "flush": "734b45969f01d7d3d1e1ba217c98eb4aa80cb1d3643a008ad6bbbeef0b383b3f"
+  },
+  "probes": {
+    "families.cpp": "28bbccd475cca22bb61ff5d4f72ba0854b5223f6ac639589e218e88ee7924ade",
+    "chunks.cpp": "3d0ecb0a13ba0b9f34bb4db24469484c4c3164f2603466287ba1ac988612f1af",
+    "run.py": "d8c8e545a8e4791391bd7085bb2e8417e942786218c39621f105b374fe66d6ed"
+  },
+  "lefs": {
+    "sky130_fd_sc_hs.tlef": "d7009fddb01fa25da59518d2f9faae3a370b22765ddcdec740e7f1f1d7565f2d",
+    "sky130_fd_sc_hs_merged.lef": "bcf8e2f0c90417b4002d2b96b348e63c806d69f6d44b9a465e0c830215b67a5a",
+    "sky130_ef_io__com_bus_slice_10um.lef": "c065383d90d03b51ef668b7365d22d6f21ae166e48b9edf9e3fb84dcceb270aa",
+    "sky130_ef_io__com_bus_slice_1um.lef": "9ac6a3eb359dd01736c8b61e9cce85916b6b98f019b1e5a70afd233a4544dc02",
+    "sky130_ef_io__com_bus_slice_20um.lef": "73ef9cd0bc842387651cd23f2fdcf67a5d02cd54dafc4e0a68149aa845b9c9e3",
+    "sky130_ef_io__com_bus_slice_5um.lef": "f9a57aa9d08c810aa00210d83a2b6f1af4399066bb913ed8f97ee94775b4aae3",
+    "sky130_ef_io__connect_vcchib_vccd_and_vswitch_vddio_slice_20um.lef": "a3ee8e1a7ffc85fdc66e746be38c504d48cfe56494d9df5033723250f4e0d75c",
+    "sky130_ef_io__corner_pad.lef": "1b9662f541e766c11c8b49a433a8323d58520a5e0f7e79dfe17adf8db09d2c9a",
+    "sky130_ef_io__disconnect_vccd_slice_5um.lef": "30285b1654c3979da37a4f91464b297004695aa895892facd0a9ee7d476543f0",
+    "sky130_ef_io__disconnect_vdda_slice_5um.lef": "1653a1cee8113a1d1d9714675afd6ea655bd833daba3c5ae3cdde061e28fd63e",
+    "sky130_ef_io__gpiov2_pad_wrapped.lef": "3f8d9d1ffcebc30905b097f04bf15f4f639bda87bc01acf5c6ace07067f8ae86",
+    "sky130_ef_io__vccd_hvc_pad.lef": "461a54b32e681c19b07858d747fea8a5671c7d1a2f7e786adcd16452d0bdf041",
+    "sky130_ef_io__vccd_lvc_pad.lef": "83c327e195be7f3231cde50401fb88e67aa7f74649ce0196b9be390988251368",
+    "sky130_ef_io__vdda_hvc_pad.lef": "dc028ce17aa6c6f7c4f777349d53ed73a7e152a0ba240ae87f8de8dbafbf147a",
+    "sky130_ef_io__vdda_lvc_pad.lef": "133fde41c2246ab14830e4f503403b0c7bd472ccadeafca950b700181ea4025b",
+    "sky130_ef_io__vddio_hvc_pad.lef": "37810952fe28c0a032157f6f3724a9d6b833177c99efc2258529a5597b664dc1",
+    "sky130_ef_io__vddio_lvc_pad.lef": "b8173aa10f3e8865c6969b32f5b401250bcd84f2d337680a34ffa3afdc2e40fc",
+    "sky130_ef_io__vssa_hvc_pad.lef": "5315bf0b16ef2de1ac1f2289c1cab7a8064c871875c6a393c38d72ecd59040c4",
+    "sky130_ef_io__vssa_lvc_pad.lef": "3eae3394979f79194b117913693a2bafe1688bf016df38935b7be28e34e4f0a9",
+    "sky130_ef_io__vssd_hvc_pad.lef": "14ee0e64390b7adf42c92becb3b33491dc74b2ce43a0382b926a7c2d65b6aa40",
+    "sky130_ef_io__vssd_lvc_pad.lef": "609570f315a358cf06e81ae8d77dfa54be1d1e7b9453b8eb7f710e0f5e2c2b9f",
+    "sky130_ef_io__vssio_hvc_pad.lef": "b2443f861b604a78f47ca73bc0baeddcdbc134ec1fefa5db76a1b58839a17452",
+    "sky130_ef_io__vssio_lvc_pad.lef": "bcffae369c900b7f8d5e222163feffc59b30da24561dd2d3f9753558a41a334e",
+    "sky130_fd_io__top_xres4v2.lef": "796daa30ea00d37ca9a4b72ff927e6efa4ff3c10af5abe6c83bece4b551deb1a",
+    "sky130io_fill.lef": "8c398d048875934de75cd3c0054b8049390c4d33afee84b9ca72b4acac58df83",
+    "sky130_sram_1rw1r_128x256_8.lef": "42f81fdaaf205a3f8c7f0584baafbe14e1476e9cc57ec64d5ee6876b52c6e0f9",
+    "sky130_sram_1rw1r_44x64_8.lef": "d7b002a00fb84d9b141740265e58daa9f2b235763585b104746fc9230c4de706",
+    "sky130_sram_1rw1r_64x256_8.lef": "c9595eb37f760421fb3854d199ded5e8ae484f8e9cf71242e90212f9bbc3ccd9",
+    "sky130_sram_1rw1r_80x64_8.lef": "04be2587d50423b211e1472bf7ca3f1e86431a75c11bb0f1b89a92071b55e2aa"
+  },
+  "designs": {
+    "filler": {
+      "seed_sha256": "c8900474aeaae4e762ff8333b49081c0c806eeeadd3b9118d1f1dee2f20f9bec",
+      "input_sha256": "b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e",
+      "native_def_sha256": "b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e",
+      "graph_records": 1784,
+      "rows": {
+        "iInstSD": 2604,
+        "iNetSD": 677
+      },
+      "flushes": [
+        [
+          "iInstSD",
+          "128"
+        ],
+        [
+          "iInstSD",
+          "128"
+        ],
+        [
+          "iInstSD",
+          "128"
+        ],
+        [
+          "iInstSD",
+          "128"
+        ],
+        [
+          "iInstSD",
+          "128"
+        ],
+        [
+          "iInstSD",
+          "128"
+        ],
+        [
+          "iInstSD",
+          "128"
+        ],
+        [
+          "iInstSD",
+          "128"
+        ],
+        [
+          "iInstSD",
+          "128"
+        ],
+        [
+          "iInstSD",
+          "128"
+        ],
+        [
+          "iInstSD",
+          "128"
+        ],
+        [
+          "iInstSD",
+          "128"
+        ],
+        [
+          "iInstSD",
+          "128"
+        ],
+        [
+          "iInstSD",
+          "128"
+        ],
+        [
+          "iInstSD",
+          "128"
+        ],
+        [
+          "iInstSD",
+          "128"
+        ],
+        [
+          "iInstSD",
+          "128"
+        ],
+        [
+          "iInstSD",
+          "128"
+        ],
+        [
+          "iInstSD",
+          "128"
+        ],
+        [
+          "iInstSD",
+          "128"
+        ],
+        [
+          "iInstSD",
+          "44"
+        ],
+        [
+          "iNetSD",
+          "64"
+        ],
+        [
+          "iNetSD",
+          "64"
+        ],
+        [
+          "iNetSD",
+          "64"
+        ],
+        [
+          "iNetSD",
+          "64"
+        ],
+        [
+          "iNetSD",
+          "64"
+        ],
+        [
+          "iNetSD",
+          "64"
+        ],
+        [
+          "iNetSD",
+          "64"
+        ],
+        [
+          "iNetSD",
+          "64"
+        ],
+        [
+          "iNetSD",
+          "64"
+        ],
+        [
+          "iNetSD",
+          "64"
+        ],
+        [
+          "iNetSD",
+          "37"
+        ]
+      ],
+      "checked_runs": 30
+    },
+    "routed_irt": {
+      "seed_sha256": "2c0e0af3babf1a5c29e587ab8ded84d55c19e12b74431392cea108687470a664",
+      "input_sha256": "f9eb71174bcb296eec2d83b1152c5bb975816432ddf828b1f9a16cfb87085143",
+      "native_def_sha256": "25b0c2d5ec93463ef0c2b935ee86086a2602bd97a666c71843bc6f373dab8960",
+      "graph_records": 1784,
+      "rows": {
+        "iInstSD": 1460,
+        "iNetSD": 677
+      },
+      "flushes": [
+        [
+          "iInstSD",
+          "128"
+        ],
+        [
+          "iInstSD",
+          "128"
+        ],
+        [
+          "iInstSD",
+          "128"
+        ],
+        [
+          "iInstSD",
+          "128"
+        ],
+        [
+          "iInstSD",
+          "128"
+        ],
+        [
+          "iInstSD",
+          "128"
+        ],
+        [
+          "iInstSD",
+          "128"
+        ],
+        [
+          "iInstSD",
+          "128"
+        ],
+        [
+          "iInstSD",
+          "128"
+        ],
+        [
+          "iInstSD",
+          "128"
+        ],
+        [
+          "iInstSD",
+          "128"
+        ],
+        [
+          "iInstSD",
+          "52"
+        ],
+        [
+          "iNetSD",
+          "64"
+        ],
+        [
+          "iNetSD",
+          "64"
+        ],
+        [
+          "iNetSD",
+          "64"
+        ],
+        [
+          "iNetSD",
+          "64"
+        ],
+        [
+          "iNetSD",
+          "64"
+        ],
+        [
+          "iNetSD",
+          "64"
+        ],
+        [
+          "iNetSD",
+          "64"
+        ],
+        [
+          "iNetSD",
+          "64"
+        ],
+        [
+          "iNetSD",
+          "64"
+        ],
+        [
+          "iNetSD",
+          "64"
+        ],
+        [
+          "iNetSD",
+          "37"
+        ]
+      ],
+      "checked_runs": 30
+    }
+  }
+}

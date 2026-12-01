@@ -1,0 +1,31 @@
+{
+  "base_iEDA": "29fc39f93c83bbbf77f26c94d5aa231ff947cd2e",
+  "base_EDADB": "3d0f7dcc2da82dd7a10f19167b925ea8effc467f",
+  "candidate_sources_sha256": {
+    "src/database/manager/builder/def_builder/def_write_edadb.cpp": "066e7f9603f51b7657af581758187fb22e46c980ad4f1226d3520cc2a71d2fe0",
+    "src/database/edadb/core/include/edadb.h": "c6492b43007d7ee249f0894811e3eb358d5327a9a7419da06a25fcaf699f4ecd",
+    "src/database/edadb/core/include/edadb/backend/duckdb/DbTableOpInsert4Duckdb.h": "cb4480b013c31d9c9054acabeb4a0b5c8f7389f4aa6820df3d27417f16c4720a"
+  },
+  "changed_unit_test_sha256": {
+    "src/database/edadb/core/test/duckdb/DbDuckdbNestedRoot.cpp": "64fd8fcc5e8424833c3a6b706f43b34e67578ede459b96d5d200dab2499cfbf5"
+  },
+  "ctest": {
+    "core-all.ctest": {
+      "passed": 80,
+      "log_sha256": "04d2d832a1cb690b45bfcdf74e0a4787e1bd2daad05c6528c0e979ca6a2761e2"
+    },
+    "sqlite.ctest": {
+      "passed": 33,
+      "log_sha256": "32553615f09361f424ecd0b8ab9d129fb124f01a076d5853411726fead3920fc"
+    },
+    "sqlite-vector.ctest": {
+      "passed": 12,
+      "log_sha256": "9b1ab176226ef70f0801967beb3490176cc9371fc26e72f9d3becd3e59aa8bbc"
+    }
+  },
+  "sqlite_writer_release_syntax_check": "PASS",
+  "iEDA_lookup_and_ordered_reopen_fixtures": 16,
+  "injected_failure_rollback_and_retry": 4,
+  "compared_product_writes": 70,
+  "compared_product_reads": 28
+}

@@ -1,0 +1,71 @@
+{
+  "status": "PASS",
+  "product_sha256": "9ba41d0dc66b5c8b6eae20a76f0f778d2db771dcea1561cabf3c670bb4bb59f3",
+  "graph_sha256": "854be2b9ab192192fbeafdf59269b06ae800e82f4d61001b99c252663578b5b5",
+  "cases": {
+    "aux_optional": {
+      "def_sha256": "8fc1c3032ee3d1b54cac25fe01d1ec966d79d5828021c622be354a9631bb0cb1",
+      "graph_records": 1780
+    },
+    "default_ipl": {
+      "def_sha256": "26fc1e9ff16bf660c403cb9d3f0a8714be0ffd7a945d20fae76027e6c6d5dd85",
+      "graph_records": 1780
+    },
+    "design_fallback": {
+      "def_sha256": "26fc1e9ff16bf660c403cb9d3f0a8714be0ffd7a945d20fae76027e6c6d5dd85",
+      "graph_records": 1780
+    },
+    "design_fields": {
+      "def_sha256": "30ee65c2fb7cd1a8ab07b77190cb4fb2ee0809eec08f4f6ed0bfffa5f53c79b8",
+      "graph_records": 1780
+    },
+    "die_polygon": {
+      "def_sha256": "df079c1f1a382d4cb4d789e73f0e36aa6117a97019ce482306eb9dff9eb45879",
+      "graph_records": 1780
+    },
+    "filler": {
+      "def_sha256": "b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e",
+      "graph_records": 1784
+    },
+    "grid_branches": {
+      "def_sha256": "7878c227463fd501edcbc2b6f45423e2028f0a66f928fb98cc4392f08bcda0f9",
+      "graph_records": 1784
+    },
+    "group_branches": {
+      "def_sha256": "8fc1c3032ee3d1b54cac25fe01d1ec966d79d5828021c622be354a9631bb0cb1",
+      "graph_records": 1780
+    },
+    "instance_branches": {
+      "def_sha256": "12dbfc7b0eb619b16605d25c171b9171c429d21323e01ea6a5d2907fe3582aed",
+      "graph_records": 1780
+    },
+    "net_branches": {
+      "def_sha256": "4e551da3869f245d4dd1fa39d673f470ee9c1b9a0275cb87d1466503875a2ce0",
+      "graph_records": 1787
+    },
+    "pin_branches": {
+      "def_sha256": "8c9f405687e17797b6d01259408aa24aece1c0cdad0644684f0fa3d12543e17b",
+      "graph_records": 1780
+    },
+    "pin_derived": {
+      "def_sha256": "ff4e74f45786fa3625286f47579a635f1784f9b360f19ef5fb012797bd8bf416",
+      "graph_records": 1780
+    },
+    "pin_writer": {
+      "def_sha256": "76b7a31336919e309803d4d45ae99f721a372796dfd1ee4a49662d288a3277c9",
+      "graph_records": 1780
+    },
+    "routed_irt": {
+      "def_sha256": "25b0c2d5ec93463ef0c2b935ee86086a2602bd97a666c71843bc6f373dab8960",
+      "graph_records": 1784
+    },
+    "special_net_branches": {
+      "def_sha256": "c6d8249ab316dafbc4e4a411a0118417d685a78030fe2a8d82852b4f0992a9d7",
+      "graph_records": 1780
+    },
+    "via_branches": {
+      "def_sha256": "4cc2608212641c6cb92a14de41a73b9d9d94a550be471374b77b3acf33dd7df3",
+      "graph_records": 1780
+    }
+  }
+}

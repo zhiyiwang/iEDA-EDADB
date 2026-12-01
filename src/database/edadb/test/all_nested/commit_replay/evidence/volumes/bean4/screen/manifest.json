@@ -1,0 +1,14 @@
+{
+  "host": "bean4",
+  "kernel": "5.4.0-216-generic",
+  "python": "3.8.10 (default, Mar 18 2025, 20:04:55) \n[GCC 9.4.0]",
+  "load": [
+    0.05,
+    0.01,
+    0.0
+  ],
+  "mounts": {
+    "/home/zhiyiwang/edadb-raid-screen.CKsaMNJ1": "/dev/sda3 ext4",
+    "/usr3/zhiyiwang/edadb-bench/commit-screen.x50112ya": "/dev/nvme1n1 ext4"
+  }
+}

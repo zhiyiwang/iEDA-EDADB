@@ -1,0 +1,22 @@
+{
+  "filler-late": {
+    "graph_records": 1784,
+    "export_sha256": "b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e",
+    "graph_binary_sha256": "854be2b9ab192192fbeafdf59269b06ae800e82f4d61001b99c252663578b5b5"
+  },
+  "filler-early": {
+    "graph_records": 1784,
+    "export_sha256": "b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e",
+    "graph_binary_sha256": "1936a4008294bdff70515c71637a724a67dd788589737434d6c7d9cfc88cbacc"
+  },
+  "routed_irt-late": {
+    "graph_records": 1784,
+    "export_sha256": "25b0c2d5ec93463ef0c2b935ee86086a2602bd97a666c71843bc6f373dab8960",
+    "graph_binary_sha256": "854be2b9ab192192fbeafdf59269b06ae800e82f4d61001b99c252663578b5b5"
+  },
+  "routed_irt-early": {
+    "graph_records": 1784,
+    "export_sha256": "25b0c2d5ec93463ef0c2b935ee86086a2602bd97a666c71843bc6f373dab8960",
+    "graph_binary_sha256": "1936a4008294bdff70515c71637a724a67dd788589737434d6c7d9cfc88cbacc"
+  }
+}

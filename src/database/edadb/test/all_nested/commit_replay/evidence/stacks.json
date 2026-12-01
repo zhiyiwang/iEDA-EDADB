@@ -1,0 +1,185 @@
+{
+  "small": [
+    {
+      "phase": "init",
+      "frames": [
+        "_ZN6duckdb15LocalFileSystem8FileSyncERNS_10FileHandleE",
+        "_ZN6duckdb22SingleFileBlockManager17CreateNewDatabaseENS_12QueryContextE",
+        "_ZN6duckdb24SingleFileStorageManager12LoadDatabaseENS_12QueryContextE",
+        "_ZN6duckdb14StorageManager10InitializeENS_12QueryContextE",
+        "_ZN6duckdb15DatabaseManager14AttachDatabaseERNS_13ClientContextERNS_10AttachInfoERNS_13AttachOptionsE",
+        "_ZN6duckdb16DatabaseInstance18CreateMainDatabaseEv",
+        "_ZN6duckdb16DatabaseInstance10InitializeEPKcPNS_8DBConfigE",
+        "_ZN6duckdb6DuckDBC2EPKcPNS_8DBConfigE"
+      ]
+    },
+    {
+      "phase": "commit",
+      "frames": [
+        "_ZN6duckdb15LocalFileSystem8FileSyncERNS_10FileHandleE",
+        "_ZN6duckdb22SingleFileBlockManager11WriteHeaderENS_12QueryContextENS_14DatabaseHeaderE",
+        "_ZN6duckdb26SingleFileCheckpointWriter16CreateCheckpointEv",
+        "_ZN6duckdb24SingleFileStorageManager16CreateCheckpointENS_12QueryContextENS_17CheckpointOptionsE",
+        "_ZN6duckdb22DuckTransactionManager17CommitTransactionERNS_13ClientContextERNS_11TransactionE",
+        "_ZN6duckdb15MetaTransaction6CommitEv",
+        "_ZN6duckdb18TransactionContext6CommitEv",
+        "_ZNK6duckdb19PhysicalTransaction15GetDataInternalERNS_16ExecutionContextERNS_9DataChunkERNS_19OperatorSourceInputE",
+        "_ZN6duckdb16PipelineExecutor15FetchFromSourceERNS_9DataChunkE",
+        "_ZN6duckdb16PipelineExecutor7ExecuteEm",
+        "_ZN6duckdb12PipelineTask11ExecuteTaskENS_17TaskExecutionModeE",
+        "_ZN6duckdb12ExecutorTask7ExecuteENS_17TaskExecutionModeE",
+        "_ZN6duckdb8Executor11ExecuteTaskEb",
+        "_ZN6duckdb13ClientContext19ExecuteTaskInternalERNS_17ClientContextLockERNS_15BaseQueryResultEb",
+        "_ZN6duckdb18PendingQueryResult15ExecuteInternalERNS_17ClientContextLockE",
+        "_ZN6duckdb13ClientContext27ExecutePendingQueryInternalERNS_17ClientContextLockERNS_18PendingQueryResultE",
+        "_ZN6duckdb13ClientContext5QueryERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_15QueryParametersE",
+        "_ZN6duckdb10Connection5QueryERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE"
+      ]
+    },
+    {
+      "phase": "commit",
+      "frames": [
+        "_ZN6duckdb15LocalFileSystem8FileSyncERNS_10FileHandleE",
+        "_ZN6duckdb22SingleFileBlockManager11WriteHeaderENS_12QueryContextENS_14DatabaseHeaderE",
+        "_ZN6duckdb26SingleFileCheckpointWriter16CreateCheckpointEv",
+        "_ZN6duckdb24SingleFileStorageManager16CreateCheckpointENS_12QueryContextENS_17CheckpointOptionsE",
+        "_ZN6duckdb22DuckTransactionManager17CommitTransactionERNS_13ClientContextERNS_11TransactionE",
+        "_ZN6duckdb15MetaTransaction6CommitEv",
+        "_ZN6duckdb18TransactionContext6CommitEv",
+        "_ZNK6duckdb19PhysicalTransaction15GetDataInternalERNS_16ExecutionContextERNS_9DataChunkERNS_19OperatorSourceInputE",
+        "_ZN6duckdb16PipelineExecutor15FetchFromSourceERNS_9DataChunkE",
+        "_ZN6duckdb16PipelineExecutor7ExecuteEm",
+        "_ZN6duckdb12PipelineTask11ExecuteTaskENS_17TaskExecutionModeE",
+        "_ZN6duckdb12ExecutorTask7ExecuteENS_17TaskExecutionModeE",
+        "_ZN6duckdb8Executor11ExecuteTaskEb",
+        "_ZN6duckdb13ClientContext19ExecuteTaskInternalERNS_17ClientContextLockERNS_15BaseQueryResultEb",
+        "_ZN6duckdb18PendingQueryResult15ExecuteInternalERNS_17ClientContextLockE",
+        "_ZN6duckdb13ClientContext27ExecutePendingQueryInternalERNS_17ClientContextLockERNS_18PendingQueryResultE",
+        "_ZN6duckdb13ClientContext5QueryERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_15QueryParametersE",
+        "_ZN6duckdb10Connection5QueryERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE"
+      ]
+    }
+  ],
+  "filler": [
+    {
+      "phase": "init",
+      "frames": [
+        "_ZN6duckdb15LocalFileSystem8FileSyncERNS_10FileHandleE",
+        "_ZN6duckdb22SingleFileBlockManager17CreateNewDatabaseENS_12QueryContextE",
+        "_ZN6duckdb24SingleFileStorageManager12LoadDatabaseENS_12QueryContextE",
+        "_ZN6duckdb14StorageManager10InitializeENS_12QueryContextE",
+        "_ZN6duckdb15DatabaseManager14AttachDatabaseERNS_13ClientContextERNS_10AttachInfoERNS_13AttachOptionsE",
+        "_ZN6duckdb16DatabaseInstance18CreateMainDatabaseEv",
+        "_ZN6duckdb16DatabaseInstance10InitializeEPKcPNS_8DBConfigE",
+        "_ZN6duckdb6DuckDBC2EPKcPNS_8DBConfigE"
+      ]
+    },
+    {
+      "phase": "commit",
+      "frames": [
+        "_ZN6duckdb15LocalFileSystem8FileSyncERNS_10FileHandleE",
+        "_ZN6duckdb22SingleFileBlockManager11WriteHeaderENS_12QueryContextENS_14DatabaseHeaderE",
+        "_ZN6duckdb26SingleFileCheckpointWriter16CreateCheckpointEv",
+        "_ZN6duckdb24SingleFileStorageManager16CreateCheckpointENS_12QueryContextENS_17CheckpointOptionsE",
+        "_ZN6duckdb22DuckTransactionManager17CommitTransactionERNS_13ClientContextERNS_11TransactionE",
+        "_ZN6duckdb15MetaTransaction6CommitEv",
+        "_ZN6duckdb18TransactionContext6CommitEv",
+        "_ZNK6duckdb19PhysicalTransaction15GetDataInternalERNS_16ExecutionContextERNS_9DataChunkERNS_19OperatorSourceInputE",
+        "_ZN6duckdb16PipelineExecutor15FetchFromSourceERNS_9DataChunkE",
+        "_ZN6duckdb16PipelineExecutor7ExecuteEm",
+        "_ZN6duckdb12PipelineTask11ExecuteTaskENS_17TaskExecutionModeE",
+        "_ZN6duckdb12ExecutorTask7ExecuteENS_17TaskExecutionModeE",
+        "_ZN6duckdb8Executor11ExecuteTaskEb",
+        "_ZN6duckdb13ClientContext19ExecuteTaskInternalERNS_17ClientContextLockERNS_15BaseQueryResultEb",
+        "_ZN6duckdb18PendingQueryResult15ExecuteInternalERNS_17ClientContextLockE",
+        "_ZN6duckdb13ClientContext27ExecutePendingQueryInternalERNS_17ClientContextLockERNS_18PendingQueryResultE",
+        "_ZN6duckdb13ClientContext5QueryERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_15QueryParametersE",
+        "_ZN6duckdb10Connection5QueryERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE"
+      ]
+    },
+    {
+      "phase": "commit",
+      "frames": [
+        "_ZN6duckdb15LocalFileSystem8FileSyncERNS_10FileHandleE",
+        "_ZN6duckdb22SingleFileBlockManager11WriteHeaderENS_12QueryContextENS_14DatabaseHeaderE",
+        "_ZN6duckdb26SingleFileCheckpointWriter16CreateCheckpointEv",
+        "_ZN6duckdb24SingleFileStorageManager16CreateCheckpointENS_12QueryContextENS_17CheckpointOptionsE",
+        "_ZN6duckdb22DuckTransactionManager17CommitTransactionERNS_13ClientContextERNS_11TransactionE",
+        "_ZN6duckdb15MetaTransaction6CommitEv",
+        "_ZN6duckdb18TransactionContext6CommitEv",
+        "_ZNK6duckdb19PhysicalTransaction15GetDataInternalERNS_16ExecutionContextERNS_9DataChunkERNS_19OperatorSourceInputE",
+        "_ZN6duckdb16PipelineExecutor15FetchFromSourceERNS_9DataChunkE",
+        "_ZN6duckdb16PipelineExecutor7ExecuteEm",
+        "_ZN6duckdb12PipelineTask11ExecuteTaskENS_17TaskExecutionModeE",
+        "_ZN6duckdb12ExecutorTask7ExecuteENS_17TaskExecutionModeE",
+        "_ZN6duckdb8Executor11ExecuteTaskEb",
+        "_ZN6duckdb13ClientContext19ExecuteTaskInternalERNS_17ClientContextLockERNS_15BaseQueryResultEb",
+        "_ZN6duckdb18PendingQueryResult15ExecuteInternalERNS_17ClientContextLockE",
+        "_ZN6duckdb13ClientContext27ExecutePendingQueryInternalERNS_17ClientContextLockERNS_18PendingQueryResultE",
+        "_ZN6duckdb13ClientContext5QueryERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_15QueryParametersE",
+        "_ZN6duckdb10Connection5QueryERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE"
+      ]
+    }
+  ],
+  "routed_irt": [
+    {
+      "phase": "init",
+      "frames": [
+        "_ZN6duckdb15LocalFileSystem8FileSyncERNS_10FileHandleE",
+        "_ZN6duckdb22SingleFileBlockManager17CreateNewDatabaseENS_12QueryContextE",
+        "_ZN6duckdb24SingleFileStorageManager12LoadDatabaseENS_12QueryContextE",
+        "_ZN6duckdb14StorageManager10InitializeENS_12QueryContextE",
+        "_ZN6duckdb15DatabaseManager14AttachDatabaseERNS_13ClientContextERNS_10AttachInfoERNS_13AttachOptionsE",
+        "_ZN6duckdb16DatabaseInstance18CreateMainDatabaseEv",
+        "_ZN6duckdb16DatabaseInstance10InitializeEPKcPNS_8DBConfigE",
+        "_ZN6duckdb6DuckDBC2EPKcPNS_8DBConfigE"
+      ]
+    },
+    {
+      "phase": "commit",
+      "frames": [
+        "_ZN6duckdb15LocalFileSystem8FileSyncERNS_10FileHandleE",
+        "_ZN6duckdb22SingleFileBlockManager11WriteHeaderENS_12QueryContextENS_14DatabaseHeaderE",
+        "_ZN6duckdb26SingleFileCheckpointWriter16CreateCheckpointEv",
+        "_ZN6duckdb24SingleFileStorageManager16CreateCheckpointENS_12QueryContextENS_17CheckpointOptionsE",
+        "_ZN6duckdb22DuckTransactionManager17CommitTransactionERNS_13ClientContextERNS_11TransactionE",
+        "_ZN6duckdb15MetaTransaction6CommitEv",
+        "_ZN6duckdb18TransactionContext6CommitEv",
+        "_ZNK6duckdb19PhysicalTransaction15GetDataInternalERNS_16ExecutionContextERNS_9DataChunkERNS_19OperatorSourceInputE",
+        "_ZN6duckdb16PipelineExecutor15FetchFromSourceERNS_9DataChunkE",
+        "_ZN6duckdb16PipelineExecutor7ExecuteEm",
+        "_ZN6duckdb12PipelineTask11ExecuteTaskENS_17TaskExecutionModeE",
+        "_ZN6duckdb12ExecutorTask7ExecuteENS_17TaskExecutionModeE",
+        "_ZN6duckdb8Executor11ExecuteTaskEb",
+        "_ZN6duckdb13ClientContext19ExecuteTaskInternalERNS_17ClientContextLockERNS_15BaseQueryResultEb",
+        "_ZN6duckdb18PendingQueryResult15ExecuteInternalERNS_17ClientContextLockE",
+        "_ZN6duckdb13ClientContext27ExecutePendingQueryInternalERNS_17ClientContextLockERNS_18PendingQueryResultE",
+        "_ZN6duckdb13ClientContext5QueryERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_15QueryParametersE",
+        "_ZN6duckdb10Connection5QueryERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE"
+      ]
+    },
+    {
+      "phase": "commit",
+      "frames": [
+        "_ZN6duckdb15LocalFileSystem8FileSyncERNS_10FileHandleE",
+        "_ZN6duckdb22SingleFileBlockManager11WriteHeaderENS_12QueryContextENS_14DatabaseHeaderE",
+        "_ZN6duckdb26SingleFileCheckpointWriter16CreateCheckpointEv",
+        "_ZN6duckdb24SingleFileStorageManager16CreateCheckpointENS_12QueryContextENS_17CheckpointOptionsE",
+        "_ZN6duckdb22DuckTransactionManager17CommitTransactionERNS_13ClientContextERNS_11TransactionE",
+        "_ZN6duckdb15MetaTransaction6CommitEv",
+        "_ZN6duckdb18TransactionContext6CommitEv",
+        "_ZNK6duckdb19PhysicalTransaction15GetDataInternalERNS_16ExecutionContextERNS_9DataChunkERNS_19OperatorSourceInputE",
+        "_ZN6duckdb16PipelineExecutor15FetchFromSourceERNS_9DataChunkE",
+        "_ZN6duckdb16PipelineExecutor7ExecuteEm",
+        "_ZN6duckdb12PipelineTask11ExecuteTaskENS_17TaskExecutionModeE",
+        "_ZN6duckdb12ExecutorTask7ExecuteENS_17TaskExecutionModeE",
+        "_ZN6duckdb8Executor11ExecuteTaskEb",
+        "_ZN6duckdb13ClientContext19ExecuteTaskInternalERNS_17ClientContextLockERNS_15BaseQueryResultEb",
+        "_ZN6duckdb18PendingQueryResult15ExecuteInternalERNS_17ClientContextLockE",
+        "_ZN6duckdb13ClientContext27ExecutePendingQueryInternalERNS_17ClientContextLockERNS_18PendingQueryResultE",
+        "_ZN6duckdb13ClientContext5QueryERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_15QueryParametersE",
+        "_ZN6duckdb10Connection5QueryERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE"
+      ]
+    }
+  ]
+}

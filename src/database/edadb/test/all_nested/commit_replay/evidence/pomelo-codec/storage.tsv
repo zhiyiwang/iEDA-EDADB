@@ -1,0 +1,7 @@
+case	mode	fsst_segments	location	net_children_codecs
+filler	auto	1	iInstSD._name_sd:[0]	BitPacking:14,Constant:41,Dictionary:5,RLE:2,Uncompressed:7
+filler	no_fsst	0	-	BitPacking:14,Constant:41,Dictionary:5,RLE:2,Uncompressed:7
+filler	uncompressed	0	-	Constant:41,Uncompressed:28
+routed_irt	auto	0	-	BitPacking:14,Constant:41,Dictionary:5,RLE:2,Uncompressed:7
+routed_irt	no_fsst	0	-	BitPacking:14,Constant:41,Dictionary:5,RLE:2,Uncompressed:7
+routed_irt	uncompressed	0	-	Constant:41,Uncompressed:28

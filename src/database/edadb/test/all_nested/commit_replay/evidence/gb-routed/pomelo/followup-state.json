@@ -1,0 +1,41 @@
+{
+  "host": "pomelo",
+  "phase": "complete",
+  "time_unix": 1796132120.7912931,
+  "physical_bytes": 265588285440,
+  "scope_gb": [
+    0.01,
+    0.1,
+    1,
+    10,
+    20
+  ],
+  "layouts": {
+    "0.1": {
+      "target_bytes": 100000000,
+      "bytes": 100396389,
+      "seed": "f9eb71174bcb296eec2d83b1152c5bb975816432ddf828b1f9a16cfb87085143",
+      "tiles": 152,
+      "width": 12,
+      "instances": 221920,
+      "pins": 8210,
+      "nets": 102904,
+      "segments": 1367544,
+      "points": 2166912,
+      "sha256": "9b182e5b317f4c12f750178c14939b7b1e2b2d7bd7f230721f8db3543b82f286"
+    },
+    "20": {
+      "target_bytes": 20000000000,
+      "bytes": 20000414939,
+      "seed": "f9eb71174bcb296eec2d83b1152c5bb975816432ddf828b1f9a16cfb87085143",
+      "tiles": 28866,
+      "width": 176,
+      "instances": 42144360,
+      "pins": 1558766,
+      "nets": 19542282,
+      "segments": 259707402,
+      "points": 411513696,
+      "sha256": "4425f93b85a570b36e10d3f8ff3f33af1e70ec4a6c57362226e685b5bddc7936"
+    }
+  }
+}

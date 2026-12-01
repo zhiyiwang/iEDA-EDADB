@@ -1,0 +1,28 @@
+diff --git a/include/edadb/backend/duckdb/DbManager4Duckdb.h b/include/edadb/backend/duckdb/DbManager4Duckdb.h
+index 7419791..f94be8f 100644
+--- a/include/edadb/backend/duckdb/DbManager4Duckdb.h
++++ b/include/edadb/backend/duckdb/DbManager4Duckdb.h
+@@ -3,5 +3,7 @@
+ #include <duckdb.hpp>
++#include <cstdlib>
+ #include <memory>
+ #include <string>
++#include <string_view>
+ #include "edadb/DbManager.h"
+ #include "edadb/backend/duckdb/DbStatement4Duckdb.h"
+@@ -30,7 +32,14 @@ public:
+         try {
+             if (std::string(duckdb::DuckDB::LibraryVersion()) != "v1.5.6")
+                 return fail("EDADB relational backend requires DuckDB v1.5.6");
+-            auto candidate = std::make_unique<duckdb::DuckDB>(path.c_str());
++            std::unique_ptr<duckdb::DuckDB> candidate;
++            if (const char* threads = std::getenv("EDADB_DUCKDB_THREADS"); threads && std::string_view(threads) == "1") {
++                duckdb::DBConfig config;
++                config.options.maximum_threads = 1;
++                candidate = std::make_unique<duckdb::DuckDB>(path.c_str(), &config);
++            } else {
++                candidate = std::make_unique<duckdb::DuckDB>(path.c_str());
++            }
+             auto session = std::make_shared<duckdb::Connection>(*candidate);
+             database = std::move(candidate);
+             connection = std::move(session);

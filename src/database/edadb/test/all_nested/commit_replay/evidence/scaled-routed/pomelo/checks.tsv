@@ -1,0 +1,9 @@
+block	oracle	sqlite_bytes	auto_bytes	no_fsst_bytes	def_bytes	fsst_segments	fsst_fields
+0	20fd0c0590c84d2343fefc8542ec5f1ab18ed6567e729e43dfcf89272e554bbe	46333952	8663040	9187328	10498299	4	iInstSD._name_sd:[0];iNetSD.__edadb_children_v1:[9, 2, 1, 2];iNetSD.__edadb_children_v1:[9, 2, 1, 2];iNetSD._net_name_sd:[0]
+1	20fd0c0590c84d2343fefc8542ec5f1ab18ed6567e729e43dfcf89272e554bbe	46333952	8663040	9187328	10498299	2	iInstSD._name_sd:[0];iNetSD._net_name_sd:[0]
+2	20fd0c0590c84d2343fefc8542ec5f1ab18ed6567e729e43dfcf89272e554bbe	46333952	8663040	9187328	10498299	2	iInstSD._name_sd:[0];iNetSD._net_name_sd:[0]
+3	20fd0c0590c84d2343fefc8542ec5f1ab18ed6567e729e43dfcf89272e554bbe	46333952	8663040	9187328	10498299	4	iInstSD._name_sd:[0];iNetSD.__edadb_children_v1:[9, 2, 1, 2];iNetSD.__edadb_children_v1:[9, 2, 1, 2];iNetSD._net_name_sd:[0]
+4	20fd0c0590c84d2343fefc8542ec5f1ab18ed6567e729e43dfcf89272e554bbe	46333952	8663040	9187328	10498299	4	iInstSD._name_sd:[0];iNetSD.__edadb_children_v1:[9, 2, 1, 2];iNetSD.__edadb_children_v1:[9, 2, 1, 2];iNetSD._net_name_sd:[0]
+5	20fd0c0590c84d2343fefc8542ec5f1ab18ed6567e729e43dfcf89272e554bbe	46333952	8663040	9187328	10498299	3	iInstSD._name_sd:[0];iNetSD.__edadb_children_v1:[9, 2, 1, 2];iNetSD._net_name_sd:[0]
+6	20fd0c0590c84d2343fefc8542ec5f1ab18ed6567e729e43dfcf89272e554bbe	46333952	8663040	9187328	10498299	4	iInstSD._name_sd:[0];iNetSD.__edadb_children_v1:[9, 2, 1, 2];iNetSD.__edadb_children_v1:[9, 2, 1, 2];iNetSD._net_name_sd:[0]
+7	20fd0c0590c84d2343fefc8542ec5f1ab18ed6567e729e43dfcf89272e554bbe	46333952	8663040	9187328	10498299	4	iInstSD._name_sd:[0];iNetSD.__edadb_children_v1:[9, 2, 1, 2];iNetSD.__edadb_children_v1:[9, 2, 1, 2];iNetSD._net_name_sd:[0]

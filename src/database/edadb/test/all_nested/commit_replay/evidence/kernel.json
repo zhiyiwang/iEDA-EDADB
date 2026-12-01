@@ -1,0 +1,32 @@
+{
+  "small": {
+    "pwrites": 14,
+    "fsyncs": 3,
+    "other_matching_syscalls": [
+      "1201572 openat(AT_FDCWD</tmp/ieda-commit-replay.KHMk0s1t/kernel-small>, \"/tmp/ieda-commit-replay.KHMk0s1t/kernel-small/design.db\", O_RDONLY) = -1 ENOENT (No such file or directory)",
+      "1201572 openat(AT_FDCWD</tmp/ieda-commit-replay.KHMk0s1t/kernel-small>, \"/tmp/ieda-commit-replay.KHMk0s1t/kernel-small/design.db\", O_RDONLY) = -1 ENOENT (No such file or directory)",
+      "1201572 openat(AT_FDCWD</tmp/ieda-commit-replay.KHMk0s1t/kernel-small>, \"/tmp/ieda-commit-replay.KHMk0s1t/kernel-small/design.db\", O_RDWR|O_CREAT|O_CLOEXEC, 0666) = 34</tmp/ieda-commit-replay.KHMk0s1t/kernel-small/design.db>"
+    ],
+    "trace_sha256": "6960eb3df7252940bc2bf0748ed15380168dabb7dfe547f6cc32d2c961789f28"
+  },
+  "filler": {
+    "pwrites": 25,
+    "fsyncs": 3,
+    "other_matching_syscalls": [
+      "1201696 openat(AT_FDCWD</tmp/ieda-commit-replay.KHMk0s1t/kernel-filler>, \"/tmp/ieda-commit-replay.KHMk0s1t/kernel-filler/design.db\", O_RDONLY) = -1 ENOENT (No such file or directory)",
+      "1201696 openat(AT_FDCWD</tmp/ieda-commit-replay.KHMk0s1t/kernel-filler>, \"/tmp/ieda-commit-replay.KHMk0s1t/kernel-filler/design.db\", O_RDONLY) = -1 ENOENT (No such file or directory)",
+      "1201696 openat(AT_FDCWD</tmp/ieda-commit-replay.KHMk0s1t/kernel-filler>, \"/tmp/ieda-commit-replay.KHMk0s1t/kernel-filler/design.db\", O_RDWR|O_CREAT|O_CLOEXEC, 0666) = 34</tmp/ieda-commit-replay.KHMk0s1t/kernel-filler/design.db>"
+    ],
+    "trace_sha256": "2d039de4df6723cb37d69ebf9fc736d19fcb6b6eed504651d56703689ebacf76"
+  },
+  "routed_irt": {
+    "pwrites": 25,
+    "fsyncs": 3,
+    "other_matching_syscalls": [
+      "1201820 openat(AT_FDCWD</tmp/ieda-commit-replay.KHMk0s1t/kernel-routed_irt>, \"/tmp/ieda-commit-replay.KHMk0s1t/kernel-routed_irt/design.db\", O_RDONLY) = -1 ENOENT (No such file or directory)",
+      "1201820 openat(AT_FDCWD</tmp/ieda-commit-replay.KHMk0s1t/kernel-routed_irt>, \"/tmp/ieda-commit-replay.KHMk0s1t/kernel-routed_irt/design.db\", O_RDONLY) = -1 ENOENT (No such file or directory)",
+      "1201820 openat(AT_FDCWD</tmp/ieda-commit-replay.KHMk0s1t/kernel-routed_irt>, \"/tmp/ieda-commit-replay.KHMk0s1t/kernel-routed_irt/design.db\", O_RDWR|O_CREAT|O_CLOEXEC, 0666) = 34</tmp/ieda-commit-replay.KHMk0s1t/kernel-routed_irt/design.db>"
+    ],
+    "trace_sha256": "e85a5dc613cf06e6a01e96df0d4851260842b9be172f168c609be0263d3b6e83"
+  }
+}

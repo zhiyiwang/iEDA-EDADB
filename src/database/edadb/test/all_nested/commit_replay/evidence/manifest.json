@@ -1,0 +1,25 @@
+{
+  "rounds": 6,
+  "cpu": 2,
+  "threads": 1,
+  "checkpoint_mib": 1,
+  "product": "9ba41d0dc66b5c8b6eae20a76f0f778d2db771dcea1561cabf3c670bb4bb59f3",
+  "libduckdb": "3f4962cdd266eab2b479a5b5a4a6d063d279b2954ae814ed00385d553b747633",
+  "probe": "329bae1d65c5832af88c7d66cfb08017665de18ea88835e82e7cfacdd6084467",
+  "volume": "/dev/sdb3[/tmp] ext4",
+  "inputs": {
+    "small": "34bbd8c7322067cae4c4df404dfe49d4c207a9d04f4dfba63d2b256aecdc83bd",
+    "filler": "b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e",
+    "routed_irt": "f9eb71174bcb296eec2d83b1152c5bb975816432ddf828b1f9a16cfb87085143"
+  },
+  "capture_db_sha256": {
+    "small": "cf31fef13977826250e891ef5082b08c4255aea8c5c3f83836f1dab0037c3eb8",
+    "filler": "24c7fc61c938780a97eec45ad93ed8ca80474d81e81c21187ac6bf0b8d19d633",
+    "routed_irt": "21f9c7029df044338dc054f0c9bdd2c654ce7e92a127ac01bdecbdc5ec305c8a"
+  },
+  "capture_payload_sha256": {
+    "small": "c5bb0c1c70c02408d2e131e7cd95a64b277c57cd31e92cebdf3d9ab760aa3a04",
+    "filler": "ad7e34db5dacabf600aa00db7da7fcb857e7b4713e0ad7041f1d651a4adcee14",
+    "routed_irt": "b8cc25ab1f996c9169d7c60588b10fd7c2f4157d1eddac118f9460302fc740e5"
+  }
+}
