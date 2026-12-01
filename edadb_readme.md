@@ -1,9 +1,8 @@
 # iEDA + EDADB Code Reading Guide
 
-这个 README 的目标是告诉你如何按顺序阅读当前 `edadb-idb` 分支里和 EDADB
-相关的代码，而不是一次性解释所有实现细节。
+**当前双后端入口：** 先读 [iEDA adapter：一次 DEF 设计往返](src/database/edadb/docs/EDADB_DEF_READ_WRITE_ONBOARDING.md)，再读 [EDADB core：映射、关系表和嵌套读写](src/database/edadb/core/md/ONBOARDING.md)。以下保留早期 `edadb-idb` 分支的 SQLite 阅读路线，不是当前 DuckDB 的实现说明。
 
-当前分支把 EDADB 作为 iEDA 的一个 DEF 数据持久化后端接入进来。主流程是：
+该版本把 EDADB 作为 iEDA 的一个 DEF 数据持久化后端接入进来。主流程是：
 
 ```text
 DEF -> iDB -> EDADB SQLite database -> iDB -> DEF

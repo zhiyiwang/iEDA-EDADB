@@ -2,7 +2,9 @@
 
 This directory is the canonical documentation home for the iEDA + EDADB integration. Each topic has one owner; other documents link to it instead of copying rules or status.
 
-Paired deliverable checkpoint:
+**第一次读代码**：先读 [iEDA adapter：从 Tcl 到一次 Net 往返](EDADB_DEF_READ_WRITE_ONBOARDING.md)，再读 [EDADB core：从类型映射到两个数据库](../core/md/ONBOARDING.md)。前者解释“要保存什么、如何还原 iDB”，后者解释“怎么生成表、写行和读回集合”。
+
+Historical adapter deliverable checkpoint (not the current working tree):
 
 - iEDA adapter: `milestone/iedadb-adapter-deliverable-checkpoint-20260812`
 - EDADB core: `milestone/iedadb-core-deliverable-checkpoint-20260812`

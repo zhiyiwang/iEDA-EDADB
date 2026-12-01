@@ -438,7 +438,11 @@ int32_t DefWriteEdadb::writeIdbInstance(void) {
         std::cerr << "DefWriteEdadb::writeIdbInstance: instance count exceeds the supported index range" << std::endl;
         return kDbFail;
     }
+#ifdef EDADB_BACKEND_DUCKDB
+    constexpr size_t window_size = 512;
+#else
     constexpr size_t window_size = 128;
+#endif
     for (size_t first = 0; first < inst_vec.size();) {
         const auto count = std::min(window_size, inst_vec.size() - first);
         std::vector<edadb::Shadow<idb::IdbInstance>> shadows(count);
@@ -782,13 +786,15 @@ int32_t DefWriteEdadb::writeIdbNet(void) {
     }
 
     if (net_vec.size() > std::numeric_limits<uint32_t>::max()) return kDbFail;
+    // The index preserves Net delivery order. The batch hint controls buffering,
+    // not identity or durability: writeDb2Edadb owns the transaction.
     const bool written = edadb::insertGenerated<edadb::Shadow<idb::IdbNet>>(net_vec.size(),
         [&](size_t index, auto& net_sd) {
             const auto net_idx = static_cast<uint32_t>(index);
             if (net_sd.toShadow(net_vec[index], &net_idx)) return true;
             std::cerr << "DefWriteEdadb::writeIdbNet failed to convert net shadow" << std::endl;
             return false;
-        }, false);
+        }, false, 512);
     if (!written) {
         std::cerr << "DefWriteEdadb::writeIdbNet failed to write net family" << std::endl;
         return kDbFail;

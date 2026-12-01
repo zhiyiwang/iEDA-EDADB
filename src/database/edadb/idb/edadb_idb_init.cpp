@@ -161,7 +161,8 @@ int initWriteDb(const char* edadb_path, bool keep_schema_transaction) {
         initPrimKeys();
     }
 
-    // P3: one transaction owns all schema trees; keep its commit inside create timing.
+    // A new single-transaction snapshot leaves this transaction open for the
+    // design writer; otherwise init owns and commits only the schema changes.
     stage_timing::ScopedTimer timer(stage_timing::Phase::Create);
     if (!stage_timing::observe("schema.begin", [] { return edadb::beginTransaction(); })) {
         std::cerr << "Error: failed to begin schema transaction" << std::endl;

@@ -58,6 +58,8 @@ bool readInInsertionOrder(bool ordered, KeyOf keyOf, RestoreRootFn restoreRoot)
         } else if (!restoreRoot(std::move(row))) return false;
     }
     if (!ordered || pending.empty()) return true;
+    // Child grouping used key order. Replay only the root keys, not the subtrees,
+    // so restoreRoot sees the insertion order expected by these iDB containers.
     using Meta = edadb::TypeMetaData<Store>;
     std::string columns;
     if constexpr (std::is_same_v<Store, idb::IdbGCellGrid>) {
@@ -107,6 +109,7 @@ bool readShadowFamily(bool ordered, RestoreRootFn restoreRoot)
         const auto order = row->_order_sd;
         rows.emplace_back(order, std::move(row));
     }
+    // Restoring may assign an iDB ID or link a Pin: reorder before invoking the callback.
     std::stable_sort(rows.begin(), rows.end(), [](const auto& left, const auto& right) {
         return left.first < right.first;
     });
