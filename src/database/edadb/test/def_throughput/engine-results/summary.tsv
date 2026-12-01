@@ -1,0 +1,13 @@
+route	phase	n	median_ms	min_ms	max_ms
+duckdb:append	write	5	689.639	631.952	739.364
+duckdb:read	read	5	92.7114	92.2966	92.7556
+product:candidate	edadb_read	5	122.239	120.288	136.444
+product:duckdb	edadb_read	5	267.516	266.901	268.191
+product:duckdb	edadb_write	5	25031.86	24807.926	25065.429
+product:native	native_def_read	5	75.263	72.047	75.53
+product:native	native_def_write	5	8.506	8.47	8.556
+product:sqlite	edadb_read	5	126.032	125.265	139.159
+product:sqlite	edadb_write	5	414.776	350.776	429.937
+sqlite:multi	write	5	332.785	331.689	557.874
+sqlite:read	read	5	60.8271	60.6803	60.902
+sqlite:single	write	5	416.209	355.631	437.337

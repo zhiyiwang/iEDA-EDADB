@@ -1,0 +1,13 @@
+fixture	phase	route	median_ms	min_ms	max_ms	median_paired_vs_nested	nested_wins	pairs
+iPL_filler_result	read	sqlite	89.82785	89.3562	98.2491	1.3556	6	6
+iPL_filler_result	read	duckdb	162.038	160.699	163.158	2.4397	6	6
+iPL_filler_result	read	nested	66.2652	66.0708	66.7448	1.0	0	6
+iPL_filler_result	write	sqlite	392.456	377.402	739.269	1.0946	5	6
+iPL_filler_result	write	duckdb	629.3335	623.781	683.679	1.7486	6	6
+iPL_filler_result	write	nested	365.80449999999996	347.748	398.776	1.0	0	6
+iRT_result	read	sqlite	89.71375	89.3804	93.6669	1.3436	6	6
+iRT_result	read	duckdb	162.617	161.491	167.835	2.4306	6	6
+iRT_result	read	nested	66.7447	66.2181	67.1603	1.0	0	6
+iRT_result	write	sqlite	392.12300000000005	379.025	413.801	1.0264	4	6
+iRT_result	write	duckdb	641.3805	615.194	676.444	1.6884	6	6
+iRT_result	write	nested	385.2155	350.506	473.639	1.0	0	6

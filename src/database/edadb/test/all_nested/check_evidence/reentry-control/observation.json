@@ -1,0 +1,85 @@
+{
+  "phase": "diagnostic-not-gate",
+  "binary": {
+    "path": "/tmp/nested-inline-duck-v2/iEDA",
+    "sha256": "2def14ca55ce20644e587e69469161f7f591990a6359100ab85945a8eb383876"
+  },
+  "driver": {
+    "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/src/database/edadb/test/all_nested/check_reentry.tcl",
+    "sha256": "51e6017ff28f20649de337002ec9302c3e835d07c80ea9e148fc9b896e3bb173"
+  },
+  "source": {
+    "path": "/tmp/ieda-core-relational.c96GGbgb/fixtures/design_fields.def",
+    "sha256": "30ee65c2fb7cd1a8ab07b77190cb4fb2ee0809eec08f4f6ed0bfffa5f53c79b8"
+  },
+  "source_database": {
+    "path": "/tmp/pin-batch-check-v1/design_fields/candidate.db",
+    "sha256": "d4d63f7ced55246138801665d5a3a02ee3f2732516f2b214e989ac6577b12fc9"
+  },
+  "failed_gate": {
+    "path": "/tmp/all-nested-candidate-check-v2/manifest.json",
+    "sha256": "6b8d4dfad514b8576569d11d817c6ad1decaa775d6057582ed5eecaf91a10bc7"
+  },
+  "fault_probe": {
+    "path": "/tmp/nested-inline-check-v2/fault.so",
+    "sha256": "b2312d2fb7962846d485a9a17be5b0037be05463df88a6c3c924b17445a4b02b"
+  },
+  "cases": {
+    "protect-file": {
+      "candidate_exit": -6,
+      "baseline": {
+        "exit": -6,
+        "markers": 0,
+        "log": {
+          "path": "/tmp/all-nested-reentry-mixed-control/protect-file/baseline.log",
+          "sha256": "47af5a73310cbb13e1e9a9ee684de43113c7ed5883cfa2f6fa72e41660ba8207"
+        },
+        "errors": [
+          "DuckDB append iDesign: {\"exception_type\":\"Constraint\",\"exception_message\":\"Failed to append: Duplicate key \\\"_design_name: gcd_design\\\" violates primary key constraint.\"}",
+          "DefWriteEdadb::writeIdbDesign failed to insertObject",
+          "EdabIdbHelper Error: setIdbDefService s_def_service is already set",
+          "Error: DefReadEdadb::createDbFromEdadb failed to set IdbDefService!",
+          "F1201 09:05:28.855834     6 builder.cpp:371] Def file read from edadb database failed..."
+        ]
+      },
+      "signal": "SIGABRT",
+      "same_exit": true,
+      "repeated_service": true,
+      "last_lines": [
+        "EDADB_DETAIL\twrite\tadapter.transaction.begin\tns\t179559\t1",
+        "EDADB_DETAIL\twrite\tadapter.root.Design\tns\t2369356\t1",
+        "EDADB_DETAIL\twrite\tadapter.transaction.rollback\tns\t163680\t1",
+        "EdabIdbHelper Error: setIdbDefService s_def_service is already set",
+        "Error: DefReadEdadb::createDbFromEdadb failed to set IdbDefService!",
+        "WARNING: Logging before InitGoogleLogging() is written to STDERR",
+        "F1201 09:05:28.855834     6 builder.cpp:371] Def file read from edadb database failed...",
+        "*** Check failure stack trace: ***"
+      ]
+    },
+    "protect-memory": {
+      "candidate_exit": -11,
+      "baseline": {
+        "exit": -11,
+        "markers": 0,
+        "log": {
+          "path": "/tmp/all-nested-reentry-mixed-control/protect-memory/baseline.log",
+          "sha256": "16ce012a5029906f0ba68bfbf1b3ee6c69be8c845bc525c4d77e9115ca6877c8"
+        },
+        "errors": []
+      },
+      "signal": "SIGSEGV",
+      "same_exit": true,
+      "repeated_service": false,
+      "last_lines": [
+        "EDADB_DETAIL\twrite\tadapter.root.Slot\tns\t378\t1",
+        "EDADB_DETAIL\twrite\tadapter.root.Group\tns\t298\t1",
+        "EDADB_DETAIL\twrite\tadapter.root.Fill\tns\t224\t1",
+        "EDADB_DETAIL\twrite\tadapter.root.SpecialNet\tns\t18593758\t1",
+        "EDADB_DETAIL\twrite\tadapter.root.Net\tns\t23334914\t1",
+        "EDADB_DETAIL\twrite\tadapter.transaction.commit\tns\t6951331\t1",
+        "EDADB_BENCH_CONFIG\tduckdb\tthreads\t1",
+        "Warning : Def DBU dismatch LEF DBU"
+      ]
+    }
+  }
+}

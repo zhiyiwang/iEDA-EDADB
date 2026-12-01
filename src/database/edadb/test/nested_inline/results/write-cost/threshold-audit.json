@@ -1,0 +1,39 @@
+{
+  "checked_files": 40,
+  "product": {
+    "path": "/tmp/nested-inline-duck-v2/iEDA",
+    "sha256": "2def14ca55ce20644e587e69469161f7f591990a6359100ab85945a8eb383876"
+  },
+  "reference": {
+    "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/src/database/edadb/test/nested_inline/results/formal/nested-inline-v2-formal-3way/manifest.json",
+    "sha256": "04ac3c5c381cd5363de42a6b2dbc54ba50ff9e4417354ae62e97165ce7d13927"
+  },
+  "samples": {
+    "path": "/tmp/pin-layout-checkpoint-independent1/samples.tsv",
+    "sha256": "577b41b3b64acf5b9908d0dd0550a289a6ff3bb0df0e20916494efa9b0469acc"
+  },
+  "driver": {
+    "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/src/database/edadb/test/nested_inline/results/formal/nested-inline-v2-formal-3way/completion.tcl",
+    "sha256": "15c377674e49380a4c0f29c32c61455679385d75b587778d394de111663aed1b"
+  },
+  "probe": {
+    "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/src/database/edadb/test/nested_inline/checkpoint_trial.cpp",
+    "sha256": "1294167c33974fd4de7f17fc1296203038092a53d0a96514a61d83e3c9cef26c"
+  },
+  "runner": {
+    "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/src/database/edadb/test/nested_inline/checkpoint_trial.py",
+    "sha256": "053829a3097376ec0253ac373ce35eb66ebb90ee2d086aa9e9ad5606e2aa714b"
+  },
+  "cpu": 2,
+  "setup_cpus": [
+    0,
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "schedule": "1 warmup, 4 position/predecessor-balanced blocks; fresh process and file; serial Tcl time incl close; EXCEPT ALL both ways"
+}

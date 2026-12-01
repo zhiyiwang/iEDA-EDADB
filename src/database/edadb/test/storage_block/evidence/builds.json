@@ -1,0 +1,38 @@
+{
+  "pin-batch-duck-v1": {
+    "engine": "duckdb",
+    "parent": "071d1e7fd5f7af2f19192903f9e273293017db2f",
+    "core": "03b43ee471467e8318510500d980721cddb8596b",
+    "schema_sha256": "0e107d5e537d91b5b9764510bdd691651b824317579f1891f776d83fff1bb025",
+    "writer_sha256": "987c8582591b45e5f4c431d23737cbca4475ab16c67314af6ad32f7ce638f11f",
+    "binary_sha256": "e02b41406448fd11d882aa2fc7876d44d65830ea2b884faf7736683e04478d42",
+    "DbManager4Duckdb_sha256": "a76c4b2c9b194682b52fcc5a0feed06c7c3d78de6c630f859b0a290cc7862f11"
+  },
+  "storage-block-duck-v1": {
+    "engine": "duckdb",
+    "parent": "071d1e7fd5f7af2f19192903f9e273293017db2f",
+    "core": "03b43ee471467e8318510500d980721cddb8596b",
+    "schema_sha256": "0e107d5e537d91b5b9764510bdd691651b824317579f1891f776d83fff1bb025",
+    "writer_sha256": "987c8582591b45e5f4c431d23737cbca4475ab16c67314af6ad32f7ce638f11f",
+    "binary_sha256": "4e037a3ac1a664d1df9441de6ee8d3075c98005ca08be2dee9aa790fc2641000",
+    "DbManager4Duckdb_sha256": "35d8a1baefcb55f5d018a323d4a6a3617eaae1079c8eae93c778125ad714c1c5"
+  },
+  "storage-block-duck-v2": {
+    "engine": "duckdb",
+    "parent": "071d1e7fd5f7af2f19192903f9e273293017db2f",
+    "core": "03b43ee471467e8318510500d980721cddb8596b",
+    "schema_sha256": "0e107d5e537d91b5b9764510bdd691651b824317579f1891f776d83fff1bb025",
+    "writer_sha256": "987c8582591b45e5f4c431d23737cbca4475ab16c67314af6ad32f7ce638f11f",
+    "binary_sha256": "1ffc21f1a88d432eea7ed3734f329c504d85b43e49a5daad275a0ae7f02015e0",
+    "DbManager4Duckdb_sha256": "31e18ac2d9d50a5600f9ea39635f9091cd9a78fa0d2fdfeb245801ab1cd1f8d8"
+  },
+  "start-one-duck-final": {
+    "engine": "duckdb",
+    "parent": "071d1e7fd5f7af2f19192903f9e273293017db2f",
+    "core": "03b43ee471467e8318510500d980721cddb8596b",
+    "schema_sha256": "0e107d5e537d91b5b9764510bdd691651b824317579f1891f776d83fff1bb025",
+    "writer_sha256": "987c8582591b45e5f4c431d23737cbca4475ab16c67314af6ad32f7ce638f11f",
+    "binary_sha256": "6ff9eaa21928a4d6ff94195c4953b208933521644d67038615c3ad55b4dca344",
+    "DbManager4Duckdb_sha256": "11794dc978b17442e53e8e30048f34ba66c56672e409f0610fba5c728624d58e"
+  }
+}

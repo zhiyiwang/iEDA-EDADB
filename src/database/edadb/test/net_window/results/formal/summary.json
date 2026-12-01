@@ -1,0 +1,214 @@
+{
+  "filler": {
+    "write": {
+      "ms": {
+        "pairs": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "median": {
+          "control": 1877.8785,
+          "candidate": 786.782
+        },
+        "median_control_minus_candidate": 1135.4895000000001,
+        "candidate_lower": 6,
+        "control_over_candidate": [
+          2.531157740851893,
+          2.529500365507842,
+          2.501828089852042,
+          2.2378538443066947,
+          2.4556150564252652,
+          2.235538943400879
+        ],
+        "median_paired_ratio": 2.4787215731386536
+      },
+      "process_peak_rss_kib": {
+        "pairs": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "median": {
+          "control": 289828.0,
+          "candidate": 288952.0
+        },
+        "median_control_minus_candidate": 798.0,
+        "candidate_lower": 6,
+        "control_over_candidate": [
+          1.0017415101380769,
+          1.0042411054593838,
+          1.0044187109553557,
+          1.001575826272065,
+          1.003785095320624,
+          1.0011620989720957
+        ],
+        "median_paired_ratio": 1.0027633027293503
+      }
+    },
+    "read": {
+      "ms": {
+        "pairs": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "median": {
+          "control": 172.7125,
+          "candidate": 171.567
+        },
+        "median_control_minus_candidate": 0.8080000000000069,
+        "candidate_lower": 5,
+        "control_over_candidate": [
+          1.0031807172663338,
+          1.008189564852972,
+          0.9953617116780131,
+          1.0134852590758305,
+          1.005532657314817,
+          1.003905954397546
+        ],
+        "median_paired_ratio": 1.0047193058561814
+      },
+      "process_peak_rss_kib": {
+        "pairs": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "median": {
+          "control": 285156.0,
+          "candidate": 284974.0
+        },
+        "median_control_minus_candidate": 8.0,
+        "candidate_lower": 3,
+        "control_over_candidate": [
+          0.9980072412922057,
+          1.0025551390585294,
+          1.0000842542794153,
+          1.0014885131719373,
+          0.9995651625029808,
+          0.9999719640579222
+        ],
+        "median_paired_ratio": 1.0000281091686687
+      }
+    }
+  },
+  "routed_irt": {
+    "write": {
+      "ms": {
+        "pairs": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "median": {
+          "control": 1855.503,
+          "candidate": 735.5855
+        },
+        "median_control_minus_candidate": 1100.6985,
+        "candidate_lower": 6,
+        "control_over_candidate": [
+          2.603714378785817,
+          2.55287055973187,
+          2.6554923868330427,
+          2.467529114332589,
+          2.407890383230503,
+          2.236153659480097
+        ],
+        "median_paired_ratio": 2.5101998370322294
+      },
+      "process_peak_rss_kib": {
+        "pairs": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "median": {
+          "control": 286342.0,
+          "candidate": 286542.0
+        },
+        "median_control_minus_candidate": 198.0,
+        "candidate_lower": 4,
+        "control_over_candidate": [
+          1.0020026608780899,
+          0.9984369112249313,
+          1.0009371940131486,
+          1.0015491758663522,
+          0.999916224518291,
+          1.0004463040446303
+        ],
+        "median_paired_ratio": 1.0006917490288894
+      }
+    },
+    "read": {
+      "ms": {
+        "pairs": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "median": {
+          "control": 153.97050000000002,
+          "candidate": 153.1645
+        },
+        "median_control_minus_candidate": 0.8259999999999934,
+        "candidate_lower": 5,
+        "control_over_candidate": [
+          1.007703928480338,
+          1.0150107266052413,
+          0.9860319746877774,
+          1.00284844573939,
+          1.0031018709386104,
+          1.009916847527652
+        ],
+        "median_paired_ratio": 1.0054028997094742
+      },
+      "process_peak_rss_kib": {
+        "pairs": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "median": {
+          "control": 284920.0,
+          "candidate": 285254.0
+        },
+        "median_control_minus_candidate": -236.0,
+        "candidate_lower": 1,
+        "control_over_candidate": [
+          0.9982053978268489,
+          0.9988921143786725,
+          1.0017267520215634,
+          0.997279865395401,
+          0.9994531918175062,
+          0.9996211004925694
+        ],
+        "median_paired_ratio": 0.9991726530980893
+      }
+    }
+  }
+}

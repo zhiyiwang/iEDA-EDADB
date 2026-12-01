@@ -1,0 +1,38 @@
+{
+  "phase": "check",
+  "status": "PASS",
+  "hashes": {
+    "native": "de00f3c2306292c1a7c557948dcce302d4911c042b5bbb267ffa32683f80edf3",
+    "sqlite": "7cb13938db7fb70ef7691f950b865c2aaf2453a4327002eff82d5d6463349a88",
+    "duckdb": "a6edf634785e8a2ceddcc5a2732cb3653836dd6866723d05fc223b0cbfcd9859",
+    "candidate": "7e35b3c1fc8ed4430d548d89aa34b31295a260941cd80ddd40d44424a975ac81"
+  },
+  "paths": {
+    "native": "/tmp/ieda-compare.LaZAQ4aa/bin-native/iEDA",
+    "sqlite": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/bin-release/iEDA",
+    "duckdb": "/tmp/edadb-sky130-duckdb-20261117/bin/iEDA",
+    "candidate": "/tmp/ieda-core-relational.c96GGbgb/final-fp64/iEDA"
+  },
+  "input": "b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e",
+  "driver": "3c980c473568778644cb2b0b1c47aa8d1fd2e466b1d933a579157075b2039b7f",
+  "cpu": 2,
+  "duck_threads": 1,
+  "exports": {
+    "native": "b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e",
+    "sqlite": "b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e",
+    "candidate": "b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e",
+    "duckdb": "b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e"
+  },
+  "duplicate_sha256": "19fed460daf9314e033f448b35282ff52cd630fce7db5375cb57afeef8658de4",
+  "historical_db": {
+    "path": "/tmp/ieda-compare.LaZAQ4aa/run/1-duckdb.db",
+    "sha256": "e0eb1300b016e43de086d68644c1af28c1d255faf794e1ca0db055c5de1da3d8"
+  },
+  "catalog": "matching tables, column order/types/defaults/nullability, constraints, indexes",
+  "raw_directory": "/tmp/ieda-core-relational.c96GGbgb/check-fp64",
+  "files_sha256": {
+    "rollback.tsv": "6242b627930d86b86744d8fd8660bc24af7645296cdf6db504528982efa950c6",
+    "schema.tsv": "7e249325099efab1bd8cfd4bb1f834351759df6c621959228d2c775efc830f95",
+    "tables.tsv": "c7ac1ee76db58f7cd1be4677db93e6881365f99d2a29494f7fa81705ca6ef943"
+  }
+}

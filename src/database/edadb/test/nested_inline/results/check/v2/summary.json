@@ -1,0 +1,122 @@
+{
+  "status": "PASS",
+  "control_sha256": "e02b41406448fd11d882aa2fc7876d44d65830ea2b884faf7736683e04478d42",
+  "candidate_sha256": "2def14ca55ce20644e587e69469161f7f591990a6359100ab85945a8eb383876",
+  "session_threads": 1,
+  "session_threads_setting": "post-open",
+  "manifest_sha256": "9464db6328c2b4cb27f17927f6cc10690b30c1bc0d5c26b5b84a24194bb7e862",
+  "graph_sha256": "dea0daf5585ef684b9a1f8826e51aabb1ba552f517f478f9f23d5d8bffde20c3",
+  "check_sections": {
+    "cases": {
+      "aux_optional": "PASS",
+      "default_ipl": "PASS",
+      "design_fallback": "PASS",
+      "design_fields": "PASS",
+      "die_polygon": "PASS",
+      "filler": "PASS",
+      "grid_branches": "PASS",
+      "group_branches": "PASS",
+      "instance_branches": "PASS",
+      "net_branches": "PASS",
+      "pin_branches": "PASS",
+      "pin_derived": "PASS",
+      "pin_writer": "PASS",
+      "routed_irt": "PASS",
+      "special_net_branches": "PASS",
+      "via_branches": "PASS"
+    },
+    "extra": {
+      "multi-rect": "PASS"
+    },
+    "rollback": {
+      "first-batch": "PASS",
+      "second-batch": "PASS"
+    },
+    "stress": {
+      "design_fallback-repeat-1": "PASS",
+      "design_fallback-repeat-2": "PASS",
+      "design_fallback-repeat-3": "PASS",
+      "design_fallback-repeat-4": "PASS",
+      "design_fields-repeat-1": "PASS",
+      "design_fields-repeat-2": "PASS",
+      "design_fields-repeat-3": "PASS",
+      "design_fields-repeat-4": "PASS",
+      "die_polygon-repeat-1": "PASS",
+      "die_polygon-repeat-2": "PASS",
+      "die_polygon-repeat-3": "PASS",
+      "die_polygon-repeat-4": "PASS",
+      "multi-rect-repeat-1": "PASS",
+      "multi-rect-repeat-2": "PASS",
+      "multi-rect-repeat-3": "PASS",
+      "multi-rect-repeat-4": "PASS"
+    }
+  },
+  "rollback": {
+    "first-batch": {
+      "previous_instance_rows": 1458,
+      "completed_pin_flushes": [
+        56
+      ],
+      "writer_exit": 1,
+      "tcl_ok": 0,
+      "reopened_tables": 31,
+      "reopened_rows": 0,
+      "retry_pin_flushes": [
+        56
+      ]
+    },
+    "second-batch": {
+      "previous_instance_rows": 1458,
+      "completed_pin_flushes": [
+        64,
+        64
+      ],
+      "writer_exit": 1,
+      "tcl_ok": 0,
+      "reopened_tables": 31,
+      "reopened_rows": 0,
+      "retry_pin_flushes": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        1
+      ]
+    }
+  },
+  "exits": {
+    "graph": [
+      {
+        "process_exit": 0,
+        "completion_markers": 1,
+        "count": 43
+      }
+    ],
+    "product": [
+      {
+        "process_exit": 0,
+        "completion_markers": 1,
+        "count": 121
+      }
+    ],
+    "injected_after_flush": [
+      {
+        "process_exit": 1,
+        "completion_markers": 0,
+        "count": 2
+      }
+    ]
+  }
+}

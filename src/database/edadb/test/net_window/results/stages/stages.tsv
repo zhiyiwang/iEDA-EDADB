@@ -1,0 +1,289 @@
+design	pair	sample	position	route	command	kind	stage	ns	ms	calls
+filler	1	diagnostic	1	control	write	STAGE	init	70430617	70.430617	
+filler	1	diagnostic	1	control	write	STAGE	create	48288957	48.288957	
+filler	1	diagnostic	1	control	write	STAGE	write	1766370635	1766.370635	
+filler	1	diagnostic	1	control	write	STAGE	other	1062	0.001062	
+filler	1	diagnostic	1	control	write	STAGE	command	1885091271	1885.091271	
+filler	1	diagnostic	1	control	write	DETAIL	adapter.init	118719891	118.719891	1
+filler	1	diagnostic	1	control	write	DETAIL	schema.begin	144135	0.144135	1
+filler	1	diagnostic	1	control	write	DETAIL	schema.tables	18880742	18.880742	1
+filler	1	diagnostic	1	control	write	DETAIL	schema.commit	29263030	29.26303	1
+filler	1	diagnostic	1	control	write	DETAIL	adapter.transaction.begin	167276	0.167276	1
+filler	1	diagnostic	1	control	write	DETAIL	adapter.root.Design	1434910	1.43491	1
+filler	1	diagnostic	1	control	write	DETAIL	adapter.root.Die	1920283	1.920283	1
+filler	1	diagnostic	1	control	write	DETAIL	adapter.root.Row	1748872	1.748872	1
+filler	1	diagnostic	1	control	write	DETAIL	adapter.root.TrackGrid	3370142	3.370142	1
+filler	1	diagnostic	1	control	write	DETAIL	adapter.root.GCellGrid	650221	0.650221	1
+filler	1	diagnostic	1	control	write	DETAIL	adapter.root.Via	2755267	2.755267	1
+filler	1	diagnostic	1	control	write	DETAIL	adapter.root.Instance	41154536	41.154536	1
+filler	1	diagnostic	1	control	write	DETAIL	adapter.root.Pin	187977827	187.977827	1
+filler	1	diagnostic	1	control	write	DETAIL	adapter.root.Blockage	627	0.000627	1
+filler	1	diagnostic	1	control	write	DETAIL	adapter.root.Region	134	0.000134	1
+filler	1	diagnostic	1	control	write	DETAIL	adapter.root.Slot	337	0.000337	1
+filler	1	diagnostic	1	control	write	DETAIL	adapter.root.Group	347	0.000347	1
+filler	1	diagnostic	1	control	write	DETAIL	adapter.root.Fill	241	0.000241	1
+filler	1	diagnostic	1	control	write	DETAIL	adapter.root.SpecialNet	18655141	18.655141	1
+filler	1	diagnostic	1	control	write	DETAIL	adapter.root.Net	1170113905	1170.113905	1
+filler	1	diagnostic	1	control	write	DETAIL	adapter.transaction.commit	336411888	336.411888	1
+filler	1	diagnostic	1	control	read	STAGE	init	46160437	46.160437	
+filler	1	diagnostic	1	control	read	STAGE	create	0	0.0	
+filler	1	diagnostic	1	control	read	STAGE	read	121379255	121.379255	
+filler	1	diagnostic	1	control	read	STAGE	other	469	0.000469	
+filler	1	diagnostic	1	control	read	STAGE	command	167540161	167.540161	
+filler	1	diagnostic	1	control	read	DETAIL	adapter.helper_init	132	0.000132	1
+filler	1	diagnostic	1	control	read	DETAIL	adapter.init	46159256	46.159256	1
+filler	1	diagnostic	1	control	read	DETAIL	adapter.root.Design	2051178	2.051178	1
+filler	1	diagnostic	1	control	read	DETAIL	adapter.root.Die	2131596	2.131596	1
+filler	1	diagnostic	1	control	read	DETAIL	adapter.root.Row	1887207	1.887207	1
+filler	1	diagnostic	1	control	read	DETAIL	adapter.root.TrackGrid	2618414	2.618414	1
+filler	1	diagnostic	1	control	read	DETAIL	adapter.root.GCellGrid	2230229	2.230229	1
+filler	1	diagnostic	1	control	read	DETAIL	adapter.root.Via	4588879	4.588879	1
+filler	1	diagnostic	1	control	read	DETAIL	adapter.root.Region	641308	0.641308	1
+filler	1	diagnostic	1	control	read	DETAIL	adapter.root.Instance	40464333	40.464333	1
+filler	1	diagnostic	1	control	read	DETAIL	adapter.root.Pin	7635822	7.635822	1
+filler	1	diagnostic	1	control	read	DETAIL	adapter.root.Blockage	1035731	1.035731	1
+filler	1	diagnostic	1	control	read	DETAIL	adapter.root.Slot	696730	0.69673	1
+filler	1	diagnostic	1	control	read	DETAIL	adapter.root.Group	628867	0.628867	1
+filler	1	diagnostic	1	control	read	DETAIL	adapter.root.Fill	711011	0.711011	1
+filler	1	diagnostic	1	control	read	DETAIL	adapter.root.SpecialNet	19337210	19.33721	1
+filler	1	diagnostic	1	control	read	DETAIL	adapter.root.Net	34711257	34.711257	1
+filler	1	diagnostic	2	candidate	write	STAGE	init	69841253	69.841253	
+filler	1	diagnostic	2	candidate	write	STAGE	create	51001892	51.001892	
+filler	1	diagnostic	2	candidate	write	STAGE	write	616925494	616.925494	
+filler	1	diagnostic	2	candidate	write	STAGE	other	979	0.000979	
+filler	1	diagnostic	2	candidate	write	STAGE	command	737769618	737.769618	
+filler	1	diagnostic	2	candidate	write	DETAIL	adapter.init	120843509	120.843509	1
+filler	1	diagnostic	2	candidate	write	DETAIL	schema.begin	146522	0.146522	1
+filler	1	diagnostic	2	candidate	write	DETAIL	schema.tables	18860003	18.860003	1
+filler	1	diagnostic	2	candidate	write	DETAIL	schema.commit	31994372	31.994372	1
+filler	1	diagnostic	2	candidate	write	DETAIL	adapter.transaction.begin	169114	0.169114	1
+filler	1	diagnostic	2	candidate	write	DETAIL	adapter.root.Design	1428520	1.42852	1
+filler	1	diagnostic	2	candidate	write	DETAIL	adapter.root.Die	1924283	1.924283	1
+filler	1	diagnostic	2	candidate	write	DETAIL	adapter.root.Row	1732704	1.732704	1
+filler	1	diagnostic	2	candidate	write	DETAIL	adapter.root.TrackGrid	3371188	3.371188	1
+filler	1	diagnostic	2	candidate	write	DETAIL	adapter.root.GCellGrid	645929	0.645929	1
+filler	1	diagnostic	2	candidate	write	DETAIL	adapter.root.Via	2750616	2.750616	1
+filler	1	diagnostic	2	candidate	write	DETAIL	adapter.root.Instance	40945321	40.945321	1
+filler	1	diagnostic	2	candidate	write	DETAIL	adapter.root.Pin	188003925	188.003925	1
+filler	1	diagnostic	2	candidate	write	DETAIL	adapter.root.Blockage	759	0.000759	1
+filler	1	diagnostic	2	candidate	write	DETAIL	adapter.root.Region	114	0.000114	1
+filler	1	diagnostic	2	candidate	write	DETAIL	adapter.root.Slot	386	0.000386	1
+filler	1	diagnostic	2	candidate	write	DETAIL	adapter.root.Group	139	0.000139	1
+filler	1	diagnostic	2	candidate	write	DETAIL	adapter.root.Fill	274	0.000274	1
+filler	1	diagnostic	2	candidate	write	DETAIL	adapter.root.SpecialNet	18657615	18.657615	1
+filler	1	diagnostic	2	candidate	write	DETAIL	adapter.root.Net	40820900	40.8209	1
+filler	1	diagnostic	2	candidate	write	DETAIL	adapter.transaction.commit	316465407	316.465407	1
+filler	1	diagnostic	2	candidate	read	STAGE	init	46266541	46.266541	
+filler	1	diagnostic	2	candidate	read	STAGE	create	0	0.0	
+filler	1	diagnostic	2	candidate	read	STAGE	read	121270391	121.270391	
+filler	1	diagnostic	2	candidate	read	STAGE	other	547	0.000547	
+filler	1	diagnostic	2	candidate	read	STAGE	command	167537479	167.537479	
+filler	1	diagnostic	2	candidate	read	DETAIL	adapter.helper_init	109	0.000109	1
+filler	1	diagnostic	2	candidate	read	DETAIL	adapter.init	46265872	46.265872	1
+filler	1	diagnostic	2	candidate	read	DETAIL	adapter.root.Design	2025402	2.025402	1
+filler	1	diagnostic	2	candidate	read	DETAIL	adapter.root.Die	2137323	2.137323	1
+filler	1	diagnostic	2	candidate	read	DETAIL	adapter.root.Row	1886548	1.886548	1
+filler	1	diagnostic	2	candidate	read	DETAIL	adapter.root.TrackGrid	2644315	2.644315	1
+filler	1	diagnostic	2	candidate	read	DETAIL	adapter.root.GCellGrid	2221432	2.221432	1
+filler	1	diagnostic	2	candidate	read	DETAIL	adapter.root.Via	4591901	4.591901	1
+filler	1	diagnostic	2	candidate	read	DETAIL	adapter.root.Region	637926	0.637926	1
+filler	1	diagnostic	2	candidate	read	DETAIL	adapter.root.Instance	40192490	40.19249	1
+filler	1	diagnostic	2	candidate	read	DETAIL	adapter.root.Pin	7577459	7.577459	1
+filler	1	diagnostic	2	candidate	read	DETAIL	adapter.root.Blockage	1025002	1.025002	1
+filler	1	diagnostic	2	candidate	read	DETAIL	adapter.root.Slot	684306	0.684306	1
+filler	1	diagnostic	2	candidate	read	DETAIL	adapter.root.Group	625971	0.625971	1
+filler	1	diagnostic	2	candidate	read	DETAIL	adapter.root.Fill	719853	0.719853	1
+filler	1	diagnostic	2	candidate	read	DETAIL	adapter.root.SpecialNet	19550528	19.550528	1
+filler	1	diagnostic	2	candidate	read	DETAIL	adapter.root.Net	34742503	34.742503	1
+filler	2	diagnostic	1	candidate	write	STAGE	init	63228709	63.228709	
+filler	2	diagnostic	1	candidate	write	STAGE	create	51405394	51.405394	
+filler	2	diagnostic	1	candidate	write	STAGE	write	641707363	641.707363	
+filler	2	diagnostic	1	candidate	write	STAGE	other	1012	0.001012	
+filler	2	diagnostic	1	candidate	write	STAGE	command	756342478	756.342478	
+filler	2	diagnostic	1	candidate	write	DETAIL	adapter.init	114634408	114.634408	1
+filler	2	diagnostic	1	candidate	write	DETAIL	schema.begin	143857	0.143857	1
+filler	2	diagnostic	1	candidate	write	DETAIL	schema.tables	18797419	18.797419	1
+filler	2	diagnostic	1	candidate	write	DETAIL	schema.commit	32462794	32.462794	1
+filler	2	diagnostic	1	candidate	write	DETAIL	adapter.transaction.begin	167596	0.167596	1
+filler	2	diagnostic	1	candidate	write	DETAIL	adapter.root.Design	1418704	1.418704	1
+filler	2	diagnostic	1	candidate	write	DETAIL	adapter.root.Die	1938353	1.938353	1
+filler	2	diagnostic	1	candidate	write	DETAIL	adapter.root.Row	1733532	1.733532	1
+filler	2	diagnostic	1	candidate	write	DETAIL	adapter.root.TrackGrid	3367930	3.36793	1
+filler	2	diagnostic	1	candidate	write	DETAIL	adapter.root.GCellGrid	646847	0.646847	1
+filler	2	diagnostic	1	candidate	write	DETAIL	adapter.root.Via	2758998	2.758998	1
+filler	2	diagnostic	1	candidate	write	DETAIL	adapter.root.Instance	40990077	40.990077	1
+filler	2	diagnostic	1	candidate	write	DETAIL	adapter.root.Pin	187933933	187.933933	1
+filler	2	diagnostic	1	candidate	write	DETAIL	adapter.root.Blockage	696	0.000696	1
+filler	2	diagnostic	1	candidate	write	DETAIL	adapter.root.Region	149	0.000149	1
+filler	2	diagnostic	1	candidate	write	DETAIL	adapter.root.Slot	359	0.000359	1
+filler	2	diagnostic	1	candidate	write	DETAIL	adapter.root.Group	162	0.000162	1
+filler	2	diagnostic	1	candidate	write	DETAIL	adapter.root.Fill	314	0.000314	1
+filler	2	diagnostic	1	candidate	write	DETAIL	adapter.root.SpecialNet	18727573	18.727573	1
+filler	2	diagnostic	1	candidate	write	DETAIL	adapter.root.Net	40970557	40.970557	1
+filler	2	diagnostic	1	candidate	write	DETAIL	adapter.transaction.commit	341042919	341.042919	1
+filler	2	diagnostic	1	candidate	read	STAGE	init	45889899	45.889899	
+filler	2	diagnostic	1	candidate	read	STAGE	create	0	0.0	
+filler	2	diagnostic	1	candidate	read	STAGE	read	120516249	120.516249	
+filler	2	diagnostic	1	candidate	read	STAGE	other	442	0.000442	
+filler	2	diagnostic	1	candidate	read	STAGE	command	166406590	166.40659	
+filler	2	diagnostic	1	candidate	read	DETAIL	adapter.helper_init	115	0.000115	1
+filler	2	diagnostic	1	candidate	read	DETAIL	adapter.init	45889114	45.889114	1
+filler	2	diagnostic	1	candidate	read	DETAIL	adapter.root.Design	2047851	2.047851	1
+filler	2	diagnostic	1	candidate	read	DETAIL	adapter.root.Die	2127546	2.127546	1
+filler	2	diagnostic	1	candidate	read	DETAIL	adapter.root.Row	1891422	1.891422	1
+filler	2	diagnostic	1	candidate	read	DETAIL	adapter.root.TrackGrid	2611999	2.611999	1
+filler	2	diagnostic	1	candidate	read	DETAIL	adapter.root.GCellGrid	2226232	2.226232	1
+filler	2	diagnostic	1	candidate	read	DETAIL	adapter.root.Via	4580868	4.580868	1
+filler	2	diagnostic	1	candidate	read	DETAIL	adapter.root.Region	636993	0.636993	1
+filler	2	diagnostic	1	candidate	read	DETAIL	adapter.root.Instance	39961910	39.96191	1
+filler	2	diagnostic	1	candidate	read	DETAIL	adapter.root.Pin	7552175	7.552175	1
+filler	2	diagnostic	1	candidate	read	DETAIL	adapter.root.Blockage	1027085	1.027085	1
+filler	2	diagnostic	1	candidate	read	DETAIL	adapter.root.Slot	699120	0.69912	1
+filler	2	diagnostic	1	candidate	read	DETAIL	adapter.root.Group	623654	0.623654	1
+filler	2	diagnostic	1	candidate	read	DETAIL	adapter.root.Fill	710996	0.710996	1
+filler	2	diagnostic	1	candidate	read	DETAIL	adapter.root.SpecialNet	19430642	19.430642	1
+filler	2	diagnostic	1	candidate	read	DETAIL	adapter.root.Net	34379583	34.379583	1
+filler	2	diagnostic	2	control	write	STAGE	init	70306580	70.30658	
+filler	2	diagnostic	2	control	write	STAGE	create	50619441	50.619441	
+filler	2	diagnostic	2	control	write	STAGE	write	1766433757	1766.433757	
+filler	2	diagnostic	2	control	write	STAGE	other	1109	0.001109	
+filler	2	diagnostic	2	control	write	STAGE	command	1887360887	1887.360887	
+filler	2	diagnostic	2	control	write	DETAIL	adapter.init	120926365	120.926365	1
+filler	2	diagnostic	2	control	write	DETAIL	schema.begin	144673	0.144673	1
+filler	2	diagnostic	2	control	write	DETAIL	schema.tables	19010285	19.010285	1
+filler	2	diagnostic	2	control	write	DETAIL	schema.commit	31463325	31.463325	1
+filler	2	diagnostic	2	control	write	DETAIL	adapter.transaction.begin	176454	0.176454	1
+filler	2	diagnostic	2	control	write	DETAIL	adapter.root.Design	1402553	1.402553	1
+filler	2	diagnostic	2	control	write	DETAIL	adapter.root.Die	1915029	1.915029	1
+filler	2	diagnostic	2	control	write	DETAIL	adapter.root.Row	1744808	1.744808	1
+filler	2	diagnostic	2	control	write	DETAIL	adapter.root.TrackGrid	3369871	3.369871	1
+filler	2	diagnostic	2	control	write	DETAIL	adapter.root.GCellGrid	647778	0.647778	1
+filler	2	diagnostic	2	control	write	DETAIL	adapter.root.Via	2731798	2.731798	1
+filler	2	diagnostic	2	control	write	DETAIL	adapter.root.Instance	41074325	41.074325	1
+filler	2	diagnostic	2	control	write	DETAIL	adapter.root.Pin	187413842	187.413842	1
+filler	2	diagnostic	2	control	write	DETAIL	adapter.root.Blockage	588	0.000588	1
+filler	2	diagnostic	2	control	write	DETAIL	adapter.root.Region	190	0.00019	1
+filler	2	diagnostic	2	control	write	DETAIL	adapter.root.Slot	227	0.000227	1
+filler	2	diagnostic	2	control	write	DETAIL	adapter.root.Group	349	0.000349	1
+filler	2	diagnostic	2	control	write	DETAIL	adapter.root.Fill	255	0.000255	1
+filler	2	diagnostic	2	control	write	DETAIL	adapter.root.SpecialNet	18661083	18.661083	1
+filler	2	diagnostic	2	control	write	DETAIL	adapter.root.Net	1165904624	1165.904624	1
+filler	2	diagnostic	2	control	write	DETAIL	adapter.transaction.commit	341374204	341.374204	1
+filler	2	diagnostic	2	control	read	STAGE	init	45944058	45.944058	
+filler	2	diagnostic	2	control	read	STAGE	create	0	0.0	
+filler	2	diagnostic	2	control	read	STAGE	read	120965524	120.965524	
+filler	2	diagnostic	2	control	read	STAGE	other	391	0.000391	
+filler	2	diagnostic	2	control	read	STAGE	command	166909973	166.909973	
+filler	2	diagnostic	2	control	read	DETAIL	adapter.helper_init	125	0.000125	1
+filler	2	diagnostic	2	control	read	DETAIL	adapter.init	45942846	45.942846	1
+filler	2	diagnostic	2	control	read	DETAIL	adapter.root.Design	2036696	2.036696	1
+filler	2	diagnostic	2	control	read	DETAIL	adapter.root.Die	2152956	2.152956	1
+filler	2	diagnostic	2	control	read	DETAIL	adapter.root.Row	1902503	1.902503	1
+filler	2	diagnostic	2	control	read	DETAIL	adapter.root.TrackGrid	2654512	2.654512	1
+filler	2	diagnostic	2	control	read	DETAIL	adapter.root.GCellGrid	2228587	2.228587	1
+filler	2	diagnostic	2	control	read	DETAIL	adapter.root.Via	4590424	4.590424	1
+filler	2	diagnostic	2	control	read	DETAIL	adapter.root.Region	640651	0.640651	1
+filler	2	diagnostic	2	control	read	DETAIL	adapter.root.Instance	39941925	39.941925	1
+filler	2	diagnostic	2	control	read	DETAIL	adapter.root.Pin	7589283	7.589283	1
+filler	2	diagnostic	2	control	read	DETAIL	adapter.root.Blockage	1072097	1.072097	1
+filler	2	diagnostic	2	control	read	DETAIL	adapter.root.Slot	690607	0.690607	1
+filler	2	diagnostic	2	control	read	DETAIL	adapter.root.Group	628278	0.628278	1
+filler	2	diagnostic	2	control	read	DETAIL	adapter.root.Fill	707993	0.707993	1
+filler	2	diagnostic	2	control	read	DETAIL	adapter.root.SpecialNet	19347275	19.347275	1
+filler	2	diagnostic	2	control	read	DETAIL	adapter.root.Net	34772264	34.772264	1
+filler	3	diagnostic	1	control	write	STAGE	init	64285533	64.285533	
+filler	3	diagnostic	1	control	write	STAGE	create	42462695	42.462695	
+filler	3	diagnostic	1	control	write	STAGE	write	1758095364	1758.095364	
+filler	3	diagnostic	1	control	write	STAGE	other	1261	0.001261	
+filler	3	diagnostic	1	control	write	STAGE	command	1864844853	1864.844853	
+filler	3	diagnostic	1	control	write	DETAIL	adapter.init	106748678	106.748678	1
+filler	3	diagnostic	1	control	write	DETAIL	schema.begin	154291	0.154291	1
+filler	3	diagnostic	1	control	write	DETAIL	schema.tables	18962169	18.962169	1
+filler	3	diagnostic	1	control	write	DETAIL	schema.commit	23345147	23.345147	1
+filler	3	diagnostic	1	control	write	DETAIL	adapter.transaction.begin	167936	0.167936	1
+filler	3	diagnostic	1	control	write	DETAIL	adapter.root.Design	1435855	1.435855	1
+filler	3	diagnostic	1	control	write	DETAIL	adapter.root.Die	1935803	1.935803	1
+filler	3	diagnostic	1	control	write	DETAIL	adapter.root.Row	1725804	1.725804	1
+filler	3	diagnostic	1	control	write	DETAIL	adapter.root.TrackGrid	3366685	3.366685	1
+filler	3	diagnostic	1	control	write	DETAIL	adapter.root.GCellGrid	647698	0.647698	1
+filler	3	diagnostic	1	control	write	DETAIL	adapter.root.Via	2758261	2.758261	1
+filler	3	diagnostic	1	control	write	DETAIL	adapter.root.Instance	40963210	40.96321	1
+filler	3	diagnostic	1	control	write	DETAIL	adapter.root.Pin	187196973	187.196973	1
+filler	3	diagnostic	1	control	write	DETAIL	adapter.root.Blockage	567	0.000567	1
+filler	3	diagnostic	1	control	write	DETAIL	adapter.root.Region	198	0.000198	1
+filler	3	diagnostic	1	control	write	DETAIL	adapter.root.Slot	361	0.000361	1
+filler	3	diagnostic	1	control	write	DETAIL	adapter.root.Group	142	0.000142	1
+filler	3	diagnostic	1	control	write	DETAIL	adapter.root.Fill	248	0.000248	1
+filler	3	diagnostic	1	control	write	DETAIL	adapter.root.SpecialNet	18677336	18.677336	1
+filler	3	diagnostic	1	control	write	DETAIL	adapter.root.Net	1164264760	1164.26476	1
+filler	3	diagnostic	1	control	write	DETAIL	adapter.transaction.commit	334937346	334.937346	1
+filler	3	diagnostic	1	control	read	STAGE	init	47970035	47.970035	
+filler	3	diagnostic	1	control	read	STAGE	create	0	0.0	
+filler	3	diagnostic	1	control	read	STAGE	read	154438696	154.438696	
+filler	3	diagnostic	1	control	read	STAGE	other	430	0.00043	
+filler	3	diagnostic	1	control	read	STAGE	command	202409161	202.409161	
+filler	3	diagnostic	1	control	read	DETAIL	adapter.helper_init	134	0.000134	1
+filler	3	diagnostic	1	control	read	DETAIL	adapter.init	47968767	47.968767	1
+filler	3	diagnostic	1	control	read	DETAIL	adapter.root.Design	2055692	2.055692	1
+filler	3	diagnostic	1	control	read	DETAIL	adapter.root.Die	2144213	2.144213	1
+filler	3	diagnostic	1	control	read	DETAIL	adapter.root.Row	1896173	1.896173	1
+filler	3	diagnostic	1	control	read	DETAIL	adapter.root.TrackGrid	2638360	2.63836	1
+filler	3	diagnostic	1	control	read	DETAIL	adapter.root.GCellGrid	2232878	2.232878	1
+filler	3	diagnostic	1	control	read	DETAIL	adapter.root.Via	4587674	4.587674	1
+filler	3	diagnostic	1	control	read	DETAIL	adapter.root.Region	639150	0.63915	1
+filler	3	diagnostic	1	control	read	DETAIL	adapter.root.Instance	73306295	73.306295	1
+filler	3	diagnostic	1	control	read	DETAIL	adapter.root.Pin	7643668	7.643668	1
+filler	3	diagnostic	1	control	read	DETAIL	adapter.root.Blockage	1024124	1.024124	1
+filler	3	diagnostic	1	control	read	DETAIL	adapter.root.Slot	686058	0.686058	1
+filler	3	diagnostic	1	control	read	DETAIL	adapter.root.Group	636646	0.636646	1
+filler	3	diagnostic	1	control	read	DETAIL	adapter.root.Fill	703862	0.703862	1
+filler	3	diagnostic	1	control	read	DETAIL	adapter.root.SpecialNet	19393486	19.393486	1
+filler	3	diagnostic	1	control	read	DETAIL	adapter.root.Net	34840454	34.840454	1
+filler	3	diagnostic	2	candidate	write	STAGE	init	72418733	72.418733	
+filler	3	diagnostic	2	candidate	write	STAGE	create	42363504	42.363504	
+filler	3	diagnostic	2	candidate	write	STAGE	write	795669045	795.669045	
+filler	3	diagnostic	2	candidate	write	STAGE	other	880	0.00088	
+filler	3	diagnostic	2	candidate	write	STAGE	command	910452162	910.452162	
+filler	3	diagnostic	2	candidate	write	DETAIL	adapter.init	114782501	114.782501	1
+filler	3	diagnostic	2	candidate	write	DETAIL	schema.begin	144073	0.144073	1
+filler	3	diagnostic	2	candidate	write	DETAIL	schema.tables	18814070	18.81407	1
+filler	3	diagnostic	2	candidate	write	DETAIL	schema.commit	23404331	23.404331	1
+filler	3	diagnostic	2	candidate	write	DETAIL	adapter.transaction.begin	167777	0.167777	1
+filler	3	diagnostic	2	candidate	write	DETAIL	adapter.root.Design	1416555	1.416555	1
+filler	3	diagnostic	2	candidate	write	DETAIL	adapter.root.Die	1931231	1.931231	1
+filler	3	diagnostic	2	candidate	write	DETAIL	adapter.root.Row	1735684	1.735684	1
+filler	3	diagnostic	2	candidate	write	DETAIL	adapter.root.TrackGrid	3378185	3.378185	1
+filler	3	diagnostic	2	candidate	write	DETAIL	adapter.root.GCellGrid	644530	0.64453	1
+filler	3	diagnostic	2	candidate	write	DETAIL	adapter.root.Via	2760570	2.76057	1
+filler	3	diagnostic	2	candidate	write	DETAIL	adapter.root.Instance	40757117	40.757117	1
+filler	3	diagnostic	2	candidate	write	DETAIL	adapter.root.Pin	187717527	187.717527	1
+filler	3	diagnostic	2	candidate	write	DETAIL	adapter.root.Blockage	755	0.000755	1
+filler	3	diagnostic	2	candidate	write	DETAIL	adapter.root.Region	200	0.0002	1
+filler	3	diagnostic	2	candidate	write	DETAIL	adapter.root.Slot	278	0.000278	1
+filler	3	diagnostic	2	candidate	write	DETAIL	adapter.root.Group	159	0.000159	1
+filler	3	diagnostic	2	candidate	write	DETAIL	adapter.root.Fill	248	0.000248	1
+filler	3	diagnostic	2	candidate	write	DETAIL	adapter.root.SpecialNet	18706594	18.706594	1
+filler	3	diagnostic	2	candidate	write	DETAIL	adapter.root.Net	40902005	40.902005	1
+filler	3	diagnostic	2	candidate	write	DETAIL	adapter.transaction.commit	495540956	495.540956	1
+filler	3	diagnostic	2	candidate	read	STAGE	init	46017469	46.017469	
+filler	3	diagnostic	2	candidate	read	STAGE	create	0	0.0	
+filler	3	diagnostic	2	candidate	read	STAGE	read	120384840	120.38484	
+filler	3	diagnostic	2	candidate	read	STAGE	other	402	0.000402	
+filler	3	diagnostic	2	candidate	read	STAGE	command	166402711	166.402711	
+filler	3	diagnostic	2	candidate	read	DETAIL	adapter.helper_init	100	0.0001	1
+filler	3	diagnostic	2	candidate	read	DETAIL	adapter.init	46016700	46.0167	1
+filler	3	diagnostic	2	candidate	read	DETAIL	adapter.root.Design	2016956	2.016956	1
+filler	3	diagnostic	2	candidate	read	DETAIL	adapter.root.Die	2126455	2.126455	1
+filler	3	diagnostic	2	candidate	read	DETAIL	adapter.root.Row	1899344	1.899344	1
+filler	3	diagnostic	2	candidate	read	DETAIL	adapter.root.TrackGrid	2618457	2.618457	1
+filler	3	diagnostic	2	candidate	read	DETAIL	adapter.root.GCellGrid	2233097	2.233097	1
+filler	3	diagnostic	2	candidate	read	DETAIL	adapter.root.Via	4596556	4.596556	1
+filler	3	diagnostic	2	candidate	read	DETAIL	adapter.root.Region	639606	0.639606	1
+filler	3	diagnostic	2	candidate	read	DETAIL	adapter.root.Instance	39789317	39.789317	1
+filler	3	diagnostic	2	candidate	read	DETAIL	adapter.root.Pin	7540644	7.540644	1
+filler	3	diagnostic	2	candidate	read	DETAIL	adapter.root.Blockage	1027820	1.02782	1
+filler	3	diagnostic	2	candidate	read	DETAIL	adapter.root.Slot	686290	0.68629	1
+filler	3	diagnostic	2	candidate	read	DETAIL	adapter.root.Group	645331	0.645331	1
+filler	3	diagnostic	2	candidate	read	DETAIL	adapter.root.Fill	716435	0.716435	1
+filler	3	diagnostic	2	candidate	read	DETAIL	adapter.root.SpecialNet	19363972	19.363972	1
+filler	3	diagnostic	2	candidate	read	DETAIL	adapter.root.Net	34476441	34.476441	1

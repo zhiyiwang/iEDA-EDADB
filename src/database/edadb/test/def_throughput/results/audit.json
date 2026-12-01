@@ -1,0 +1,28 @@
+{
+  "rows_cells_digest": {
+    "sqlite": [
+      30107,
+      232356,
+      124398155662533456
+    ],
+    "duckdb": [
+      30107,
+      232356,
+      124398155662533456
+    ]
+  },
+  "table_rows": {
+    "iNetSD": 677,
+    "iNetSD__io_pin_name_list_sd___edadb_primitive_vector": 54,
+    "iNetSD__instance_pin_list_sd_iNetPinRef": 1730,
+    "iNetSD__wire_list_sd_iRegWireSD": 677,
+    "iNetSD__wire_list_sd_iRegWireSD__segment_list_sd_iRegWireSegSD": 8997,
+    "iNetSD__wire_list_sd_iRegWireSD__segment_list_sd_iRegWireSegSD__via_ref_list_sd_iRegViaRef": 3716,
+    "iNetSD__wire_list_sd_iRegWireSD__segment_list_sd_iRegWireSegSD__virtual_point_index_list_sd___edadb_primitive_vector": 0,
+    "iNetSD__wire_list_sd_iRegWireSD__segment_list_sd_iRegWireSegSD__point_list_sd_iCoordSD": 14256
+  },
+  "schema_sha256": {
+    "sqlite": "af750760b0f5a03a9b89c1f7693d59c6f948fddc256f582121a3f0dd65b7eefa",
+    "duckdb": "ff30dfe257ec3fba03640ac1c6ab88dfcb7af247c7a0fcfcad57f083490fa0b7"
+  }
+}

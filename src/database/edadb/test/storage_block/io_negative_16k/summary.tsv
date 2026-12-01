@@ -1,0 +1,13 @@
+design	stage	file	writes	requested	returned	fsync	fdatasync	close	sync_us
+filler	init	main	3	12288	12288	1	0	0	42814
+filler	init	wal	0	0	0	0	0	0	0
+filler	schema.commit	main	0	0	0	0	0	0	0
+filler	schema.commit	wal	6	21424	21424	1	0	0	28712
+filler	adapter.transaction.commit	main	0	0	0	0	0	0	0
+filler	adapter.transaction.commit	wal	14	1455662	1455662	1	0	0	54536
+filler	close.Connection	main	0	0	0	0	0	0	0
+filler	close.Connection	wal	0	0	0	0	0	0	0
+filler	close.DuckDB	main	139	2265088	2265088	2	0	1	72423
+filler	close.DuckDB	wal	1	49	49	1	0	1	23861
+filler	post-command	main	0	0	0	0	0	0	0
+filler	post-command	wal	0	0	0	0	0	0	0

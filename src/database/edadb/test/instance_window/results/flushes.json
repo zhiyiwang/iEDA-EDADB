@@ -1,0 +1,30 @@
+{
+  "control": {
+    "path": "/tmp/ieda-core-nested-v2/iEDA",
+    "sha256": "f5884100ceb31651c31b85efe0c79ace91be3ac0e9cc5cf5f96bfae0b79ce08a"
+  },
+  "probe": {
+    "path": "/tmp/iw-probe.Ug86wp9F/probe.so",
+    "sha256": "6636df0af1e5e3b7247b17cf1707b930814dd2aa918e30e60c98c8765851b189"
+  },
+  "counts": {
+    "filler": {
+      "control_size_counts": {
+        "1": 2604
+      },
+      "candidate_size_counts": {
+        "128": 20,
+        "44": 1
+      }
+    },
+    "routed_irt": {
+      "control_size_counts": {
+        "1": 1460
+      },
+      "candidate_size_counts": {
+        "128": 11,
+        "52": 1
+      }
+    }
+  }
+}

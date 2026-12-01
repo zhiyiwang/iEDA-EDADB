@@ -1,0 +1,19 @@
+{
+  "to": "Gibbs and main thread",
+  "status": "PASS",
+  "gate": "/tmp/start-one-check-final/manifest.json",
+  "gate_sha256": "f8db334849656f3915173086117d76e3a1bb7ee7e8d2dd6dd9cbca7f27d747f2",
+  "candidate_sha256": "6ff9eaa21928a4d6ff94195c4953b208933521644d67038615c3ad55b4dca344",
+  "control_sha256": "e02b41406448fd11d882aa2fc7876d44d65830ea2b884faf7736683e04478d42",
+  "candidate_env": {
+    "EDADB_DUCKDB_THREADS": "1"
+  },
+  "observed_block_bytes": 262144,
+  "threads_before_adapter_set": {
+    "control": 40,
+    "candidate": 1
+  },
+  "cases": 16,
+  "bidirectional_table_checks": 544,
+  "rollback_checks": 2
+}

@@ -1,0 +1,51 @@
+{
+  "product_gate": "REJECTED: some file writes crashed during process exit after Tcl reported success",
+  "parent": "071d1e7fd5f7af2f19192903f9e273293017db2f",
+  "core": "03b43ee471467e8318510500d980721cddb8596b",
+  "schema_sha256": "8f51e44ead10665f6781008a1cc234c9499131e0e671375b6d1942751a4635f1",
+  "writer_sha256": "987c8582591b45e5f4c431d23737cbca4475ab16c67314af6ad32f7ce638f11f",
+  "graph_sha256": "f94f2211053206c2f4784cd6d36cd35a42a007af1e29a893cea955231586c44e",
+  "binary_sha256": "5290a68ce8ab49e5a84e165d124e0711298c3de28948ef0d1c54bb8e1769a99e",
+  "pin_reference_sha256": "e02b41406448fd11d882aa2fc7876d44d65830ea2b884faf7736683e04478d42",
+  "frozen_link_inputs_sha256": "954bd635c194ada987652ded0f7c386b18df5105139fb6d8d098bb054a85771d",
+  "previous_build": "src/database/edadb/test/pin_batch/results/build-duckdb.json",
+  "prior_schema_sha256": "0e107d5e537d91b5b9764510bdd691651b824317579f1891f776d83fff1bb025",
+  "core_delta_from_previous": {
+    "include/edadb/backend/duckdb/DbNestedFields.h": {
+      "before": "60370899a558beef9aa8e974bb6ecf6974d23ae98164c987da27ddd305685002",
+      "after": "b0174efb998e559dfc9cc920080d7a51195c23cb177ed8dbb6adbe577514ad86"
+    },
+    "include/edadb/backend/duckdb/DbNestedLayout.h": {
+      "before": "d918fdf333b74b9ddd2d8b7826322a6af49afe8ad73fad51cbf790f7dacc9659",
+      "after": "8fa108c7ffb1502a396d383314f7fb8cd6fe9d6408276c5803b65d5ab83d3e39"
+    },
+    "include/edadb/backend/duckdb/DbNestedRead.h": {
+      "before": "f6e1ee5db625f3edfd79ef9ca41543e3787f76605bd74060dbef33e136f07121",
+      "after": "d604c0aee20a52bb997a971b9c33c04cb7812915e020496f32968ab1054a4280"
+    },
+    "include/edadb/backend/duckdb/DbNestedWrite.h": {
+      "before": "176ee043d97fe5240ebddc59376191b4e5e3d60746c4defee812f5002d52af12",
+      "after": "4e17b16d1bdfb98820eb5ed5324fffa67fddde5a3258bf411a8cd84ca7603a64"
+    },
+    "include/edadb/backend/duckdb/DbTableOpCreate4Duckdb.h": {
+      "before": "a8f75cab698bec5ba7abfbbbc6b46b6e3f0be01aed5947694bec8d54957b22f7",
+      "after": "dbaa74f9f05259f1ee45dcd0f9de097574d21db6272301794a8729d40e779d1c"
+    },
+    "include/edadb/backend/duckdb/DbTableOpInsert4Duckdb.h": {
+      "before": "9ffbf08337e7e2660b849f2094aa38d6a1a8e39bb515715c0a24045e0b84be84",
+      "after": "e071e0992bee946ce9708302234d5e6adf43a523de92bca4c2382252cb691ec3"
+    },
+    "include/edadb/backend/duckdb/DbTableOpSelect4Duckdb.h": {
+      "before": "3b94ca3ceb66e5472044004aa16dbc889cdcb4acb937dcdfc125bac820c22c09",
+      "after": "36fbac1f4dec447f3ef04dd1f26ac65cc7612cbeb003b48d691a647c88693e91"
+    }
+  },
+  "private_build_manifest_sha256": "5041fefa9023c3a430c5506dd7f99a781c2b82a3595c045dbcb4e3b8f4664ec2",
+  "rebuilt_objects": {
+    "def_read_edadb.cpp.o": "b06d7eb751e518911226cf4761e50f92d1bb74800e8af292835f03d6a2d8dee1",
+    "def_write_edadb.cpp.o": "eecd66078752a6b86cebf9b040f4a7297b9f396d8f8e7c6303ed450ab11da416",
+    "edadb.cpp.o": "3b4ee8f790837f8d9fc1ec665023022a8642751fecfed65219a5eb31d848cf42",
+    "edadb_idb_init.cpp.o": "de5a0f953789b57b806c4b3c0e78580e0a2285a08e7d4c9cbe6cc80b2cb5406b",
+    "graph.cpp.o": "57a611269ab8643abc98be9c87cec3afb917de434fe56cfafb720633581eb1ee"
+  }
+}

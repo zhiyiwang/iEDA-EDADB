@@ -1,0 +1,71 @@
+round	engine	pass	phase	ms	process_peak_kib	export_sha256
+0	native	formal	native_def_read	75.745	278604	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+0	native	formal	native_def_write	8.537	278604	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+0	sqlite	formal	edadb_write	706.189	273648	
+0	sqlite	formal	edadb_read	126.31	273712	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+0	sqlite	stages	edadb_read	131.917	273504	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+0	sqlite	stages	adapter.root.Net	89.457952	273504	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+0	sqlite	stages	edadb_write	418.263	273744	
+0	sqlite	stages	schema.begin	0.004254	273744	
+0	sqlite	stages	schema.tables	5.472336	273744	
+0	sqlite	stages	schema.commit	69.705863	273744	
+0	sqlite	stages	adapter.transaction.commit	127.748622	273744	
+0	duckdb	formal	edadb_write	24853.179	303808	
+0	duckdb	formal	edadb_read	268.773	285032	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+0	duckdb	stages	edadb_read	267.997	285600	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+0	duckdb	stages	adapter.root.Net	129.673406	285600	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+0	duckdb	stages	edadb_write	25072.715	304256	
+0	duckdb	stages	schema.begin	0.14554	304256	
+0	duckdb	stages	schema.tables	22.273863	304256	
+0	duckdb	stages	schema.commit	28.966618	304256	
+0	duckdb	stages	adapter.transaction.commit	525.997538	304256	
+1	sqlite	formal	edadb_write	376.023	273476	
+1	sqlite	stages	edadb_read	125.979	273732	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+1	sqlite	stages	adapter.root.Net	89.330692	273732	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+1	sqlite	formal	edadb_read	124.916	273392	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+1	duckdb	formal	edadb_write	24963.128	304632	
+1	duckdb	stages	edadb_read	277.437	285312	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+1	duckdb	stages	adapter.root.Net	130.429338	285312	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+1	duckdb	formal	edadb_read	269.519	285096	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+1	native	formal	native_def_read	72.253	278844	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+1	native	formal	native_def_write	8.856	278844	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+2	duckdb	formal	edadb_write	25233.92	304036	
+2	duckdb	formal	edadb_read	269.676	285152	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+2	duckdb	stages	edadb_read	267.849	284960	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+2	duckdb	stages	adapter.root.Net	129.152065	284960	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+2	native	formal	native_def_read	72.459	278552	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+2	native	formal	native_def_write	8.494	278552	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+2	sqlite	formal	edadb_write	437.546	273640	
+2	sqlite	formal	edadb_read	127.961	273748	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+2	sqlite	stages	edadb_read	125.724	273536	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+2	sqlite	stages	adapter.root.Net	89.364484	273536	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+3	native	formal	native_def_read	74.917	278468	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+3	native	formal	native_def_write	8.491	278468	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+3	sqlite	formal	edadb_write	366.794	273536	
+3	sqlite	stages	edadb_read	126.69	273560	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+3	sqlite	stages	adapter.root.Net	89.457931	273560	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+3	sqlite	formal	edadb_read	126.829	273740	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+3	duckdb	formal	edadb_write	24731.655	303324	
+3	duckdb	stages	edadb_read	276.787	285584	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+3	duckdb	stages	adapter.root.Net	129.441318	285584	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+3	duckdb	formal	edadb_read	268.399	284580	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+4	sqlite	formal	edadb_write	359.367	273596	
+4	sqlite	formal	edadb_read	127.333	273716	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+4	sqlite	stages	edadb_read	128.588	273432	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+4	sqlite	stages	adapter.root.Net	89.424443	273432	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+4	duckdb	formal	edadb_write	25277.213	304624	
+4	duckdb	formal	edadb_read	267.122	284780	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+4	duckdb	stages	edadb_read	270.578	285096	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+4	duckdb	stages	adapter.root.Net	129.484909	285096	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+4	native	formal	native_def_read	75.052	278876	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+4	native	formal	native_def_write	8.528	278876	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+5	duckdb	formal	edadb_write	24984.467	304052	
+5	duckdb	stages	edadb_read	268.019	284912	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+5	duckdb	stages	adapter.root.Net	129.013354	284912	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+5	duckdb	formal	edadb_read	268.415	285508	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+5	native	formal	native_def_read	75.129	278892	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+5	native	formal	native_def_write	8.475	278892	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+5	sqlite	formal	edadb_write	371.297	273692	
+5	sqlite	stages	edadb_read	126.279	273572	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+5	sqlite	stages	adapter.root.Net	89.598257	273572	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+5	sqlite	formal	edadb_read	125.525	273836	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e

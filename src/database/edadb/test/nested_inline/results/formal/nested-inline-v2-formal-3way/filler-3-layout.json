@@ -1,0 +1,50 @@
+{
+  "old_net": {
+    "db_bytes": 11808768,
+    "tables": 34,
+    "counts": {
+      "iInstSD": 2604,
+      "iNetSD": 677,
+      "iPinSD": 56,
+      "iPinSD__io_term_sd_iTermSD__port_list_sd_iPortSD": 56,
+      "iPinSD__io_term_sd_iTermSD__port_list_sd_iPortSD__layer_shape_list_sd_iLayerShapeSD": 56,
+      "iPinSD__io_term_sd_iTermSD__port_list_sd_iPortSD__layer_shape_list_sd_iLayerShapeSD__rect_list_sd_IdbRectSD": 56
+    },
+    "routing": {
+      "segments": 8997,
+      "points": 14256,
+      "via_refs": 3716
+    }
+  },
+  "net": {
+    "db_bytes": 11808768,
+    "tables": 34,
+    "counts": {
+      "iInstSD": 2604,
+      "iNetSD": 677,
+      "iPinSD": 56,
+      "iPinSD__io_term_sd_iTermSD__port_list_sd_iPortSD": 56,
+      "iPinSD__io_term_sd_iTermSD__port_list_sd_iPortSD__layer_shape_list_sd_iLayerShapeSD": 56,
+      "iPinSD__io_term_sd_iTermSD__port_list_sd_iPortSD__layer_shape_list_sd_iLayerShapeSD__rect_list_sd_IdbRectSD": 56
+    },
+    "routing": {
+      "segments": 8997,
+      "points": 14256,
+      "via_refs": 3716
+    }
+  },
+  "net_pin": {
+    "db_bytes": 9711616,
+    "tables": 31,
+    "counts": {
+      "iInstSD": 2604,
+      "iNetSD": 677,
+      "iPinSD": 56
+    },
+    "routing": {
+      "segments": 8997,
+      "points": 14256,
+      "via_refs": 3716
+    }
+  }
+}

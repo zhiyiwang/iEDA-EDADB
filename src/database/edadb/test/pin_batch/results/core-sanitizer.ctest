@@ -1,0 +1,8 @@
+Internal ctest changing into directory: /tmp/pin-batch-core-san-v1
+Test project /tmp/pin-batch-core-san-v1
+    Start 1: DbDuckdbAppenderContract
+1/1 Test #1: DbDuckdbAppenderContract .........   Passed    1.08 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   1.08 sec

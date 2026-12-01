@@ -1,0 +1,39 @@
+{
+  "binary": "f5884100ceb31651c31b85efe0c79ace91be3ac0e9cc5cf5f96bfae0b79ce08a",
+  "input": "b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e",
+  "append_probe": "6464d0e6c36a80287082866887ffcc9f80a08fcaaff835ed2b500a9baa0b5b44",
+  "select_probe": "47229b52e9e54803e263c09fc8444e58daaa8a39f2f2b0a6b26ea4abf7861900",
+  "result": {
+    "rel": {
+      "tables": 41,
+      "rows": 34358,
+      "nonempty_flushes": 6962,
+      "prepared_inserts": 0,
+      "net_selects": [
+        "SELECT \"_net_name_sd\", \"_order_sd\", \"_original_net_name_sd\", \"_connect_type_sd\", \"_source_type_sd\", \"_weight_sd\", \"_xtalk_sd\", \"_fix_bump_sd\", \"_frequency_sd\" FROM \"iNetSD\" ORDER BY \"_net_name_sd\" COLLATE \"C\" ASC NULLS FIRST;",
+        "SELECT \"__edadb_vec_idx\", \"value\", \"iNetSD__net_name_sd\" FROM \"iNetSD__io_pin_name_list_sd___edadb_primitive_vector\" ORDER BY \"iNetSD__net_name_sd\" COLLATE \"C\" ASC NULLS FIRST, \"__edadb_vec_idx\" ASC NULLS FIRST;",
+        "SELECT \"_order_sd\", \"instance_name\", \"pin_name\", \"iNetSD__net_name_sd\" FROM \"iNetSD__instance_pin_list_sd_iNetPinRef\" ORDER BY \"iNetSD__net_name_sd\" COLLATE \"C\" ASC NULLS FIRST, \"_order_sd\" ASC NULLS FIRST;",
+        "SELECT \"primary_key\", \"_vec_idx\", \"_wire_state_sd\", \"_shield_name_sd\", \"iNetSD__net_name_sd\" FROM \"iNetSD__wire_list_sd_iRegWireSD\" ORDER BY \"iNetSD__net_name_sd\" COLLATE \"C\" ASC NULLS FIRST, \"primary_key\" ASC NULLS FIRST;",
+        "SELECT \"primary_key\", \"_vec_idx\", \"_layer_name_sd\", \"_is_via_sd\", \"_is_rect_sd\", \"_delta_rect_sd__vec_idx\", \"_delta_rect_sd__lx_sd\", \"_delta_rect_sd__ly_sd\", \"_delta_rect_sd__hx_sd\", \"_delta_rect_sd__hy_sd\", \"iNetSD__net_name_sd\", \"iNetSD__wire_list_sd_iRegWireSD_primary_key\" FROM \"iNetSD__wire_list_sd_iRegWireSD__segment_list_sd_iRegWireSegSD\" ORDER BY \"iNetSD__net_name_sd\" COLLATE \"C\" ASC NULLS FIRST, \"iNetSD__wire_list_sd_iRegWireSD_primary_key\" ASC NULLS FIRST, \"primary_key\" ASC NULLS FIRST;",
+        "SELECT \"_order_sd\", \"_via_name_sd\", \"_point_index_sd\", \"iNetSD__net_name_sd\", \"iNetSD__wire_list_sd_iRegWireSD_primary_key\", \"iNetSD__wire_list_sd_iRegWireSD__segment_list_sd_iRegWireSegSD_primary_key\" FROM \"iNetSD__wire_list_sd_iRegWireSD__segment_list_sd_iRegWireSegSD__via_ref_list_sd_iRegViaRef\" ORDER BY \"iNetSD__net_name_sd\" COLLATE \"C\" ASC NULLS FIRST, \"iNetSD__wire_list_sd_iRegWireSD_primary_key\" ASC NULLS FIRST, \"iNetSD__wire_list_sd_iRegWireSD__segment_list_sd_iRegWireSegSD_primary_key\" ASC NULLS FIRST, \"_order_sd\" ASC NULLS FIRST;",
+        "SELECT \"__edadb_vec_idx\", \"value\", \"iNetSD__net_name_sd\", \"iNetSD__wire_list_sd_iRegWireSD_primary_key\", \"iNetSD__wire_list_sd_iRegWireSD__segment_list_sd_iRegWireSegSD_primary_key\" FROM \"iNetSD__wire_list_sd_iRegWireSD__segment_list_sd_iRegWireSegSD__virtual_point_index_list_sd___edadb_primitive_vector\" ORDER BY \"iNetSD__net_name_sd\" COLLATE \"C\" ASC NULLS FIRST, \"iNetSD__wire_list_sd_iRegWireSD_primary_key\" ASC NULLS FIRST, \"iNetSD__wire_list_sd_iRegWireSD__segment_list_sd_iRegWireSegSD_primary_key\" ASC NULLS FIRST, \"__edadb_vec_idx\" ASC NULLS FIRST;",
+        "SELECT \"_vec_idx\", \"_x_sd\", \"_y_sd\", \"iNetSD__net_name_sd\", \"iNetSD__wire_list_sd_iRegWireSD_primary_key\", \"iNetSD__wire_list_sd_iRegWireSD__segment_list_sd_iRegWireSegSD_primary_key\" FROM \"iNetSD__wire_list_sd_iRegWireSD__segment_list_sd_iRegWireSegSD__point_list_sd_iCoordSD\" ORDER BY \"iNetSD__net_name_sd\" COLLATE \"C\" ASC NULLS FIRST, \"iNetSD__wire_list_sd_iRegWireSD_primary_key\" ASC NULLS FIRST, \"iNetSD__wire_list_sd_iRegWireSD__segment_list_sd_iRegWireSegSD_primary_key\" ASC NULLS FIRST, \"_vec_idx\" ASC NULLS FIRST;"
+      ],
+      "selects": 37,
+      "size": 16527360,
+      "export_sha256": "b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e"
+    },
+    "nested": {
+      "tables": 34,
+      "rows": 4928,
+      "nonempty_flushes": 3523,
+      "prepared_inserts": 0,
+      "net_selects": [
+        "SELECT \"_net_name_sd\", \"_order_sd\", \"_original_net_name_sd\", \"_connect_type_sd\", \"_source_type_sd\", \"_weight_sd\", \"_xtalk_sd\", \"_fix_bump_sd\", \"_frequency_sd\", \"__edadb_children_v1\" FROM \"iNetSD\" ORDER BY \"_net_name_sd\" COLLATE \"C\" ASC NULLS FIRST;"
+      ],
+      "selects": 30,
+      "size": 11808768,
+      "export_sha256": "b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e"
+    }
+  }
+}

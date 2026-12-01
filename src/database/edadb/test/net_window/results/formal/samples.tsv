@@ -1,0 +1,57 @@
+design	pair	sample	position	route	command	ms	process_peak_rss_kib	db_bytes	export_sha256
+filler	0	warmup	1	candidate	write	741.78	289536	11808768	
+filler	0	warmup	1	candidate	read	171.398	284724	11808768	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+filler	0	warmup	2	control	write	1842.592	290476	11808768	
+filler	0	warmup	2	control	read	172.154	284436	11808768	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+filler	1	formal	1	control	write	1866.458	289908	11808768	
+filler	1	formal	1	control	read	171.89	284464	11808768	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+filler	1	formal	2	candidate	write	737.393	289404	11808768	
+filler	1	formal	2	candidate	read	171.345	285032	11808768	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+filler	2	formal	1	candidate	write	746.906	288604	11808768	
+filler	2	formal	1	candidate	read	171.804	284916	11808768	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+filler	2	formal	2	control	write	1889.299	289828	11808768	
+filler	2	formal	2	control	read	173.211	285644	11808768	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+filler	3	formal	1	control	write	1974.13	290048	11808768	
+filler	3	formal	1	control	read	172.965	284876	11808768	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+filler	3	formal	2	candidate	write	789.075	288772	11808768	
+filler	3	formal	2	candidate	read	173.771	284852	11808768	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+filler	4	formal	1	candidate	write	828.719	289372	11808768	
+filler	4	formal	1	candidate	read	171.224	284848	11808768	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+filler	4	formal	2	control	write	1854.552	289828	11808768	
+filler	4	formal	2	control	read	173.533	285272	11808768	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+filler	5	formal	1	control	write	1926.403	289592	11808768	
+filler	5	formal	1	control	read	171.749	285040	11808768	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+filler	5	formal	2	candidate	write	784.489	288500	11808768	
+filler	5	formal	2	candidate	read	170.804	285164	11808768	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+filler	6	formal	1	candidate	write	827.239	289132	11808768	
+filler	6	formal	1	candidate	read	171.789	285348	11808768	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+filler	6	formal	2	control	write	1849.325	289468	11808768	
+filler	6	formal	2	control	read	172.46	285340	11808768	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+routed_irt	0	warmup	1	control	write	1877.476	286624	11808768	
+routed_irt	0	warmup	1	control	read	154.121	284828	11808768	25b0c2d5ec93463ef0c2b935ee86086a2602bd97a666c71843bc6f373dab8960
+routed_irt	0	warmup	2	candidate	write	921.052	286880	11808768	
+routed_irt	0	warmup	2	candidate	read	153.926	285508	11808768	25b0c2d5ec93463ef0c2b935ee86086a2602bd97a666c71843bc6f373dab8960
+routed_irt	1	formal	1	candidate	write	727.551	285620	11808768	
+routed_irt	1	formal	1	candidate	read	152.909	285300	11808768	25b0c2d5ec93463ef0c2b935ee86086a2602bd97a666c71843bc6f373dab8960
+routed_irt	1	formal	2	control	write	1894.335	286192	11808768	
+routed_irt	1	formal	2	control	read	154.087	284788	11808768	25b0c2d5ec93463ef0c2b935ee86086a2602bd97a666c71843bc6f373dab8960
+routed_irt	2	formal	1	control	write	1824.991	286164	11808768	
+routed_irt	2	formal	1	control	read	155.659	284912	11808768	25b0c2d5ec93463ef0c2b935ee86086a2602bd97a666c71843bc6f373dab8960
+routed_irt	2	formal	2	candidate	write	714.878	286612	11808768	
+routed_irt	2	formal	2	candidate	read	153.357	285228	11808768	25b0c2d5ec93463ef0c2b935ee86086a2602bd97a666c71843bc6f373dab8960
+routed_irt	3	formal	1	candidate	write	698.658	285960	11808768	
+routed_irt	3	formal	1	candidate	read	155.498	284928	11808768	25b0c2d5ec93463ef0c2b935ee86086a2602bd97a666c71843bc6f373dab8960
+routed_irt	3	formal	2	control	write	1855.281	286228	11808768	
+routed_irt	3	formal	2	control	read	153.326	285420	11808768	25b0c2d5ec93463ef0c2b935ee86086a2602bd97a666c71843bc6f373dab8960
+routed_irt	4	formal	1	control	write	1834.904	287048	11808768	
+routed_irt	4	formal	1	control	read	153.854	284504	11808768	25b0c2d5ec93463ef0c2b935ee86086a2602bd97a666c71843bc6f373dab8960
+routed_irt	4	formal	2	candidate	write	743.62	286604	11808768	
+routed_irt	4	formal	2	candidate	read	153.417	285280	11808768	25b0c2d5ec93463ef0c2b935ee86086a2602bd97a666c71843bc6f373dab8960
+routed_irt	5	formal	1	candidate	write	770.685	286480	11808768	
+routed_irt	5	formal	1	candidate	read	152.811	285292	11808768	25b0c2d5ec93463ef0c2b935ee86086a2602bd97a666c71843bc6f373dab8960
+routed_irt	5	formal	2	control	write	1855.725	286456	11808768	
+routed_irt	5	formal	2	control	read	153.285	285136	11808768	25b0c2d5ec93463ef0c2b935ee86086a2602bd97a666c71843bc6f373dab8960
+routed_irt	6	formal	1	control	write	1861.343	286928	11808768	
+routed_irt	6	formal	1	control	read	154.489	284928	11808768	25b0c2d5ec93463ef0c2b935ee86086a2602bd97a666c71843bc6f373dab8960
+routed_irt	6	formal	2	candidate	write	832.386	286800	11808768	
+routed_irt	6	formal	2	candidate	read	152.972	285036	11808768	25b0c2d5ec93463ef0c2b935ee86086a2602bd97a666c71843bc6f373dab8960

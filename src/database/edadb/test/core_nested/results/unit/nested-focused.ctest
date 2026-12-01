@@ -1,0 +1,26 @@
+Internal ctest changing into directory: /tmp/edadb-nested-unit
+Test project /tmp/edadb-nested-unit
+      Start  4: DbDuckdbNestedRoot
+      Start  1: DbDuckdbAppenderContract
+      Start  2: DbDuckdbAppenderMappedColumns
+      Start  3: DbDuckdbFailureBoundaries
+      Start 30: DbDuckdbOwnedReplacement
+      Start 31: DbDuckdbRelationalOracle
+      Start 32: DbDuckdbShadowContract
+      Start 35: DbDeepForeignKeys
+ 1/10 Test  #2: DbDuckdbAppenderMappedColumns ....   Passed    0.07 sec
+      Start 36: DbOrderedReadAll
+ 2/10 Test #30: DbDuckdbOwnedReplacement .........   Passed    0.08 sec
+      Start 37: DbReadExceptionOwnership
+ 3/10 Test  #3: DbDuckdbFailureBoundaries ........   Passed    0.08 sec
+ 4/10 Test #32: DbDuckdbShadowContract ...........   Passed    0.09 sec
+ 5/10 Test #37: DbReadExceptionOwnership .........   Passed    0.06 sec
+ 6/10 Test  #1: DbDuckdbAppenderContract .........   Passed    0.24 sec
+ 7/10 Test #35: DbDeepForeignKeys ................   Passed    0.28 sec
+ 8/10 Test #36: DbOrderedReadAll .................   Passed    0.34 sec
+ 9/10 Test #31: DbDuckdbRelationalOracle .........   Passed    1.39 sec
+10/10 Test  #4: DbDuckdbNestedRoot ...............   Passed    2.74 sec
+
+100% tests passed, 0 tests failed out of 10
+
+Total Test time (real) =   2.76 sec

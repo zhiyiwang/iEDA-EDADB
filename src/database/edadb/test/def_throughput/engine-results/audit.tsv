@@ -1,0 +1,4 @@
+engine	method	ddl_and_rowid_rows	last_reopen	export_sha256
+sqlite	single	6/6	edadb_read	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+sqlite	multi	6/6	edadb_read	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+duckdb	append	6/6	edadb_read	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e

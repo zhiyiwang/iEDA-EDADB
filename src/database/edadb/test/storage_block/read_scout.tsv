@@ -1,0 +1,11 @@
+design	phase	early_threads	created_in_open	joined_in_set	open_ms	set_ms	init_ms	command_ms
+filler	read	0	39	39	42.548	2.514	46.429841	173.950
+filler	read	1	0	0	37.400	0.301	39.022096	159.062
+filler	read	1	0	0	37.023	0.265	38.578246	156.415
+filler	read	0	39	39	42.904	2.560	46.746824	174.221
+routed_irt	read	1	0	0	35.122	0.324	36.791625	142.227
+routed_irt	read	0	39	39	43.104	2.527	46.972551	157.689
+routed_irt	read	0	39	39	45.993	2.853	50.306775	164.017
+routed_irt	read	1	0	0	34.595	0.317	36.257464	137.787
+filler	write	0	39	39	57.167	2.520	60.807471	537.852
+filler	write	1	0	0	51.661	0.286	52.968978	488.330

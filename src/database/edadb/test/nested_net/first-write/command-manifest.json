@@ -1,0 +1,19 @@
+{
+  "binaries": {
+    "native": "de00f3c2306292c1a7c557948dcce302d4911c042b5bbb267ffa32683f80edf3",
+    "sqlite": "7cb13938db7fb70ef7691f950b865c2aaf2453a4327002eff82d5d6463349a88",
+    "duckdb": "a6edf634785e8a2ceddcc5a2732cb3653836dd6866723d05fc223b0cbfcd9859",
+    "hybrid": "d8a0d6bcb63add287066f185188cf0b41109e982f3afdb1d1fe86c7fd64f4382"
+  },
+  "source_sha256": "b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e",
+  "driver_sha256": "3c980c473568778644cb2b0b1c47aa8d1fd2e466b1d933a579157075b2039b7f",
+  "commands_sha256": "be766770ebbf93c2aae3ae4899069def5b991a6a24ab8d42c69239f7a9f47ab2",
+  "cpu": 2,
+  "duck_threads": 1,
+  "warmups": 1,
+  "rounds": 4,
+  "hybrid_nested_and_relational_roots": "677:0",
+  "failure_process_exit": 1,
+  "rollback_empty_tables": 41,
+  "rollback_total_rows": 0
+}

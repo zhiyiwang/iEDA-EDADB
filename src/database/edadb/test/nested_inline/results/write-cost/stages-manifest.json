@@ -1,0 +1,100 @@
+{
+  "reference": {
+    "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/src/database/edadb/test/nested_inline/results/formal/nested-inline-v2-formal-3way/manifest.json",
+    "sha256": "04ac3c5c381cd5363de42a6b2dbc54ba50ff9e4417354ae62e97165ce7d13927"
+  },
+  "binary": {
+    "path": "/tmp/nested-inline-duck-v2/iEDA",
+    "sha256": "2def14ca55ce20644e587e69469161f7f591990a6359100ab85945a8eb383876"
+  },
+  "cpu": 2,
+  "probe": {
+    "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/src/database/edadb/test/pin_batch/commit_probe.cpp",
+    "sha256": "c93feb6d650ab23ab21c31eb602bf7f776ac12857d71e07df82e4232b3ebd678"
+  },
+  "script": {
+    "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/src/database/edadb/test/nested_inline/write_cost.py",
+    "sha256": "ab50c1e3fd06dbf282cd2baf7992d192d827bca0cb94a8513d49ae4e51f6d428"
+  },
+  "inputs": {
+    "filler": {
+      "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/design/sky130_gcd/result/iPL_filler_result.def",
+      "sha256": "b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e",
+      "def_bytes": 726155,
+      "instances": 2604,
+      "filler_masters_instances": 1760,
+      "top_level_pins": 56,
+      "pin_layer_rectangles": 56,
+      "regular_nets": 677,
+      "special_nets": 2,
+      "via_definitions": 4,
+      "net_io_refs": 54,
+      "net_instance_refs": 1730,
+      "regular_routing_paths": 8997,
+      "native_export_sha256": "b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e",
+      "verified_pin_lists": {
+        "iPinSD__io_term_sd_iTermSD__port_list_sd_iPortSD": {
+          "parents": 56,
+          "nonnull": 56,
+          "elements": 56,
+          "max_per_parent": 1,
+          "empty_lists": 0
+        },
+        "iPinSD__io_term_sd_iTermSD__port_list_sd_iPortSD__layer_shape_list_sd_iLayerShapeSD": {
+          "parents": 56,
+          "nonnull": 56,
+          "elements": 56,
+          "max_per_parent": 1,
+          "empty_lists": 0
+        },
+        "iPinSD__io_term_sd_iTermSD__port_list_sd_iPortSD__layer_shape_list_sd_iLayerShapeSD__rect_list_sd_IdbRectSD": {
+          "parents": 56,
+          "nonnull": 56,
+          "elements": 56,
+          "max_per_parent": 1,
+          "empty_lists": 0
+        }
+      }
+    },
+    "routed_irt": {
+      "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/design/sky130_gcd/result/iRT_result.def",
+      "sha256": "f9eb71174bcb296eec2d83b1152c5bb975816432ddf828b1f9a16cfb87085143",
+      "def_bytes": 616168,
+      "instances": 1460,
+      "filler_masters_instances": 616,
+      "top_level_pins": 56,
+      "pin_layer_rectangles": 56,
+      "regular_nets": 677,
+      "special_nets": 2,
+      "via_definitions": 4,
+      "net_io_refs": 54,
+      "net_instance_refs": 1730,
+      "regular_routing_paths": 8997,
+      "native_export_sha256": "25b0c2d5ec93463ef0c2b935ee86086a2602bd97a666c71843bc6f373dab8960",
+      "verified_pin_lists": {
+        "iPinSD__io_term_sd_iTermSD__port_list_sd_iPortSD": {
+          "parents": 56,
+          "nonnull": 56,
+          "elements": 56,
+          "max_per_parent": 1,
+          "empty_lists": 0
+        },
+        "iPinSD__io_term_sd_iTermSD__port_list_sd_iPortSD__layer_shape_list_sd_iLayerShapeSD": {
+          "parents": 56,
+          "nonnull": 56,
+          "elements": 56,
+          "max_per_parent": 1,
+          "empty_lists": 0
+        },
+        "iPinSD__io_term_sd_iTermSD__port_list_sd_iPortSD__layer_shape_list_sd_iLayerShapeSD__rect_list_sd_IdbRectSD": {
+          "parents": 56,
+          "nonnull": 56,
+          "elements": 56,
+          "max_per_parent": 1,
+          "empty_lists": 0
+        }
+      }
+    }
+  },
+  "method": "Fresh process and DB. Tcl write only. Pair 0 is warmup."
+}

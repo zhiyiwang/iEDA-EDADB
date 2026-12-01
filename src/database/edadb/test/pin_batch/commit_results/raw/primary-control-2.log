@@ -1,0 +1,160 @@
+[Data config set] tech lef = /home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_fd_sc_hs.tlef
+Read LEF file : /home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_fd_sc_hs.tlef
+[Data config set] lef = /home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_fd_sc_hs_merged.lef
+[Data config set] lef = /home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__com_bus_slice_10um.lef
+[Data config set] lef = /home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__com_bus_slice_1um.lef
+[Data config set] lef = /home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__com_bus_slice_20um.lef
+[Data config set] lef = /home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__com_bus_slice_5um.lef
+[Data config set] lef = /home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__connect_vcchib_vccd_and_vswitch_vddio_slice_20um.lef
+[Data config set] lef = /home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__corner_pad.lef
+[Data config set] lef = /home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__disconnect_vccd_slice_5um.lef
+[Data config set] lef = /home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__disconnect_vdda_slice_5um.lef
+[Data config set] lef = /home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__gpiov2_pad_wrapped.lef
+[Data config set] lef = /home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__vccd_hvc_pad.lef
+[Data config set] lef = /home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__vccd_lvc_pad.lef
+[Data config set] lef = /home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__vdda_hvc_pad.lef
+[Data config set] lef = /home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__vdda_lvc_pad.lef
+[Data config set] lef = /home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__vddio_hvc_pad.lef
+[Data config set] lef = /home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__vddio_lvc_pad.lef
+[Data config set] lef = /home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__vssa_hvc_pad.lef
+[Data config set] lef = /home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__vssa_lvc_pad.lef
+[Data config set] lef = /home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__vssd_hvc_pad.lef
+[Data config set] lef = /home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__vssd_lvc_pad.lef
+[Data config set] lef = /home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__vssio_hvc_pad.lef
+[Data config set] lef = /home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__vssio_lvc_pad.lef
+[Data config set] lef = /home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_fd_io__top_xres4v2.lef
+[Data config set] lef = /home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130io_fill.lef
+[Data config set] lef = /home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_sram_1rw1r_128x256_8.lef
+[Data config set] lef = /home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_sram_1rw1r_44x64_8.lef
+[Data config set] lef = /home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_sram_1rw1r_64x256_8.lef
+[Data config set] lef = /home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_sram_1rw1r_80x64_8.lef
+Read LEF file : /home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_fd_sc_hs_merged.lef
+Read LEF file : /home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__com_bus_slice_10um.lef
+Read LEF file : /home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__com_bus_slice_1um.lef
+Read LEF file : /home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__com_bus_slice_20um.lef
+Read LEF file : /home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__com_bus_slice_5um.lef
+Read LEF file : /home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__connect_vcchib_vccd_and_vswitch_vddio_slice_20um.lef
+Read LEF file : /home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__corner_pad.lef
+Read LEF file : /home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__disconnect_vccd_slice_5um.lef
+Read LEF file : /home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__disconnect_vdda_slice_5um.lef
+Read LEF file : /home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__gpiov2_pad_wrapped.lef
+Read LEF file : /home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__vccd_hvc_pad.lef
+Read LEF file : /home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__vccd_lvc_pad.lef
+Read LEF file : /home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__vdda_hvc_pad.lef
+Read LEF file : /home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__vdda_lvc_pad.lef
+Read LEF file : /home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__vddio_hvc_pad.lef
+Read LEF file : /home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__vddio_lvc_pad.lef
+Read LEF file : /home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__vssa_hvc_pad.lef
+Read LEF file : /home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__vssa_lvc_pad.lef
+Read LEF file : /home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__vssd_hvc_pad.lef
+Read LEF file : /home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__vssd_lvc_pad.lef
+Read LEF file : /home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__vssio_hvc_pad.lef
+Read LEF file : /home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__vssio_lvc_pad.lef
+Read LEF file : /home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_fd_io__top_xres4v2.lef
+Read LEF file : /home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130io_fill.lef
+Tech Units has been init, ignore this lef units...
+Read LEF file : /home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_sram_1rw1r_128x256_8.lef
+Tech Units has been init, ignore this lef units...
+Read LEF file : /home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_sram_1rw1r_44x64_8.lef
+Tech Units has been init, ignore this lef units...
+Read LEF file : /home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_sram_1rw1r_64x256_8.lef
+Tech Units has been init, ignore this lef units...
+Read LEF file : /home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_sram_1rw1r_80x64_8.lef
+Tech Units has been init, ignore this lef units...
+[Data config set] def = /home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/design/sky130_gcd/result/iPL_filler_result.def
+Read DEF file : /home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/design/sky130_gcd/result/iPL_filler_result.def
+--
+Begin parse Specialnet.
+
+End parse Specialnet.
+
+**************************************************************
+*************************Layout*******************************
+**************************************************************
+Die : 
+**************************************************************
+Core : 
+**************************************************************
+Layers :  number : 13
+**************************************************************
+Sites :  number : 2
+**************************************************************
+Rows :  number : 39
+**************************************************************
+GCells :  number : 6
+**************************************************************
+Track Grids :  number : 12
+**************************************************************
+Cell Masters :  number : 418
+**************************************************************
+Vias :  number : 25
+**************************************************************
+Via Rules :  number : 25
+**************************************************************
+*************************Design*******************************
+**************************************************************
+Design : gcd
+**************************************************************
+Version : 5.8
+**************************************************************
+Instance :  number : 2604
+**************************************************************
+IO Pins :  number : 56
+**************************************************************
+Vias :  number : 4
+**************************************************************
+Nets :  number : 677
+Nets segment :  number : 8997
+**************************************************************
+Special Nets :  number : 2
+Special Nets segment :  number : 639
+**************************************************************
+Blockages :  number : 0
+**************************************************************
+Regions :  number : 0
+**************************************************************
+Slots :  number : 0
+**************************************************************
+Groups :  number : 0
+**************************************************************
+Fillers :  number : 0
+**************************************************************
+COMMIT_EVENT	fsync	89	1857706037898635	1857706074435991	82918	0	2	0	34	0	/tmp/design-commit-primary-v1/control-2/filler.db
+COMMIT_BOUND	schema.commit	1	89	1857706118465899
+COMMIT_EVENT	fsync	89	1857706119836761	1857706149740692	76705	0	2	0	35	0	/tmp/design-commit-primary-v1/control-2/filler.db.wal
+COMMIT_EVENT	Query(COMMIT;)	89	1857706118520998	1857706150099466	1751393	0	2	0	-1	0	-
+COMMIT_BOUND	schema.commit	0	89	1857706150132754
+COMMIT_BOUND	adapter.transaction.commit	1	89	1857706451228114
+COMMIT_EVENT	fsync	89	1857706461336090	1857706491411481	73032	0	2	0	35	0	/tmp/design-commit-primary-v1/control-2/filler.db.wal
+COMMIT_EVENT	fsync	89	1857706566565475	1857706749869352	2265786	158525	77	1	34	0	/tmp/design-commit-primary-v1/control-2/filler.db
+COMMIT_EVENT	fsync	89	1857706749981484	1857706783356356	48613	0	2	0	34	0	/tmp/design-commit-primary-v1/control-2/filler.db
+COMMIT_EVENT	Query(COMMIT;)	89	1857706451293143	1857706783704901	87970765	226531	81	3	-1	0	-
+COMMIT_BOUND	adapter.transaction.commit	0	89	1857706783742146
+EDADB_PERF	edadb_write	755827
+EDADB_BENCH_CONFIG	duckdb	threads	1
+EDADB_STAGE	write	init	ns	71349329
+EDADB_STAGE	write	create	ns	50798843
+EDADB_STAGE	write	write	ns	633609971
+EDADB_STAGE	write	other	ns	9748
+EDADB_STAGE	write	command	ns	755767891
+EDADB_DETAIL	write	adapter.init	ns	122149244	1
+EDADB_DETAIL	write	schema.begin	ns	148843	1
+EDADB_DETAIL	write	schema.tables	ns	18978435	1
+EDADB_DETAIL	write	schema.commit	ns	31666722	1
+EDADB_DETAIL	write	adapter.transaction.begin	ns	185045	1
+EDADB_DETAIL	write	adapter.root.Design	ns	1577961	1
+EDADB_DETAIL	write	adapter.root.Die	ns	2018336	1
+EDADB_DETAIL	write	adapter.root.Row	ns	1742219	1
+EDADB_DETAIL	write	adapter.root.TrackGrid	ns	3406173	1
+EDADB_DETAIL	write	adapter.root.GCellGrid	ns	647162	1
+EDADB_DETAIL	write	adapter.root.Via	ns	2771546	1
+EDADB_DETAIL	write	adapter.root.Instance	ns	41171902	1
+EDADB_DETAIL	write	adapter.root.Pin	ns	187740687	1
+EDADB_DETAIL	write	adapter.root.Blockage	ns	1071	1
+EDADB_DETAIL	write	adapter.root.Region	ns	266	1
+EDADB_DETAIL	write	adapter.root.Slot	ns	243	1
+EDADB_DETAIL	write	adapter.root.Group	ns	183	1
+EDADB_DETAIL	write	adapter.root.Fill	ns	340	1
+EDADB_DETAIL	write	adapter.root.SpecialNet	ns	18755839	1
+EDADB_DETAIL	write	adapter.root.Net	ns	41059223	1
+EDADB_DETAIL	write	adapter.transaction.commit	ns	332513717	1

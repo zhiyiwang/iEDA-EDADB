@@ -1,0 +1,70 @@
+{
+  "filler": {
+    "events": [
+      [
+        "before",
+        "design.db",
+        "fsync"
+      ],
+      [
+        "before",
+        "design.db.wal",
+        "fsync"
+      ],
+      [
+        "during",
+        "design.db.wal",
+        "fsync"
+      ],
+      [
+        "during",
+        "design.db",
+        "fsync"
+      ],
+      [
+        "during",
+        "design.db",
+        "fsync"
+      ]
+    ],
+    "export": {
+      "path": "/tmp/pin-layout-threshold-confirm1/filler/export.def",
+      "sha256": "b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e"
+    },
+    "db_bytes": 9711616
+  },
+  "routed_irt": {
+    "events": [
+      [
+        "before",
+        "design.db",
+        "fsync"
+      ],
+      [
+        "before",
+        "design.db.wal",
+        "fsync"
+      ],
+      [
+        "during",
+        "design.db.wal",
+        "fsync"
+      ],
+      [
+        "during",
+        "design.db",
+        "fsync"
+      ],
+      [
+        "during",
+        "design.db",
+        "fsync"
+      ]
+    ],
+    "export": {
+      "path": "/tmp/pin-layout-threshold-confirm1/routed_irt/export.def",
+      "sha256": "25b0c2d5ec93463ef0c2b935ee86086a2602bd97a666c71843bc6f373dab8960"
+    },
+    "db_bytes": 9711616
+  }
+}

@@ -1,0 +1,57 @@
+diff --git a/include/edadb/backend/sqlite/DbStatement4Sqlite.h b/include/edadb/backend/sqlite/DbStatement4Sqlite.h
+index bb09c24..93e026f 100644
+--- a/include/edadb/backend/sqlite/DbStatement4Sqlite.h
++++ b/include/edadb/backend/sqlite/DbStatement4Sqlite.h
+@@ -6,6 +6,7 @@
+ #pragma once
+ 
+ #include <string>
++#include <string_view>
+ #include <iostream>
+ #include <variant>
+ #include <cstdint>
+@@ -49,8 +50,17 @@ public:
+         }
+     }
+     bool compareKey(int index, const KeyValue& parent, int& comparison) {
++        if (const auto* text = std::get_if<std::string>(&parent)) {
++            if (!stmt || index < 0 || index >= sqlite3_column_count(stmt) ||
++                sqlite3_column_type(stmt, index) != SQLITE_TEXT) return false;
++            const auto* bytes = reinterpret_cast<const char*>(sqlite3_column_text(stmt, index));
++            if (!bytes) return false;
++            const std::string_view cell(bytes, sqlite3_column_bytes(stmt, index));
++            const int result = cell.compare(*text);
++            comparison = (result > 0) - (result < 0);
++            return true;
++        }
+         KeyValue key;
+-        // Identical mapped SQL affinity is required, matching ORDER BY BINARY.
+         if (!fetchKeyValue(index, key) || key.index() != parent.index()) return false;
+         comparison = key == parent ? 0 : (key < parent ? -1 : 1);
+         return true;
+diff --git a/test/DbSqliteTextKey.cpp b/test/DbSqliteTextKey.cpp
+new file mode 100644
+index 0000000..5374670
+--- /dev/null
++++ b/test/DbSqliteTextKey.cpp
+@@ -0,0 +1,20 @@
++#include "edadb.h"
++
++int main()
++{
++    if (!edadb::initDatabase(":memory:")) return 1;
++    edadb::DbStatement query;
++    if (!edadb::DbManager::i().initStatement(query) ||
++        !query.prepare("SELECT '', CAST(x'610062' AS TEXT), CAST(x'ff' AS TEXT), NULL, 1")) return 1;
++    if (query.fetchStep() != edadb::DbFetchStepResult::Row) return 1;
++    auto matches = [&](int column, const std::string& parent, int expected) {
++        int comparison = 42;
++        return query.compareKey(column, parent, comparison) && comparison == expected;
++    };
++    int unused = 0;
++    if (!matches(0, "", 0) || !matches(0, "a", -1) || !matches(1, "a", 1) ||
++        !matches(1, std::string("a\0b", 3), 0) || !matches(1, std::string("a\0c", 3), -1) ||
++        !matches(2, std::string(1, '\x7f'), 1) || query.compareKey(3, std::string(), unused) ||
++        query.compareKey(4, std::string("1"), unused) || query.compareKey(5, std::string(), unused)) return 1;
++    return !(query.finalize() && edadb::closeDatabase());
++}

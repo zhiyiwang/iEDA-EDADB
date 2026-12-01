@@ -1,0 +1,144 @@
+{
+  "host": "cherry13",
+  "kernel": "5.15.0-202-generic",
+  "cpu": 16,
+  "strace": true,
+  "reference": {
+    "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/src/database/edadb/test/net_window/results/stages/manifest.json",
+    "sha256": "23decef1130cd203a00b1286647bb76351ed923c007ae9d5b1e96503a6bd12b0"
+  },
+  "input": {
+    "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/design/sky130_gcd/result/iPL_filler_result.def",
+    "sha256": "b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e",
+    "native_export_sha256": "b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e"
+  },
+  "cli": {
+    "path": "/tmp/ieda-compare.LaZAQ4aa/duck-sql",
+    "sha256": "a6647b32062527b5ae3c4c1730a493215fefeecee2943917f343a0f3135acdf6"
+  },
+  "compiler": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+  "compile": [
+    "g++",
+    "-O2",
+    "-std=c++17",
+    "-shared",
+    "-fPIC",
+    "-I/home/zhiyiwang/cs/db/duckdb/sources/v1.5.6",
+    "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/src/database/edadb/test/pin_batch/commit_probe.cpp",
+    "-o",
+    "/tmp/design-commit-kernel-v1/commit.so",
+    "-ldl"
+  ],
+  "files": [
+    {
+      "path": "/tmp/design-commit-kernel-v1/commit.so",
+      "sha256": "c5542738b07e17aa9d83ca47e736283c75d0605233c6d4328cc9512ac55c99ef"
+    },
+    {
+      "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/src/database/edadb/test/pin_batch/commit_probe.cpp",
+      "sha256": "c93feb6d650ab23ab21c31eb602bf7f776ac12857d71e07df82e4232b3ebd678"
+    },
+    {
+      "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/src/database/edadb/test/pin_batch/commit_run.py",
+      "sha256": "fb50bfaa0b8cab11f05b03dcf8ca6c91cb0a5d982f00be3a3eb10ea34d11bb5b"
+    },
+    {
+      "path": "/home/zhiyiwang/cs/db/duckdb/sources/v1.5.6/duckdb.hpp",
+      "sha256": "5110331647a2ec48752c4a27064235fdca8a7d8c201e9a8202752a7202b2be01"
+    },
+    {
+      "path": "/home/zhiyiwang/cs/db/duckdb/sources/v1.5.6/libduckdb.so",
+      "sha256": "3f4962cdd266eab2b479a5b5a4a6d063d279b2954ae814ed00385d553b747633"
+    }
+  ],
+  "samples": [
+    {
+      "sample": "control-1",
+      "binary": {
+        "path": "/tmp/net-window-duck-v2/iEDA",
+        "sha256": "acbe87178231963c2a23aa9af111eb2bd4ea2a46298b68bff722f108c7a2764b"
+      },
+      "build": {
+        "path": "/tmp/net-window-duck-v2/build.json",
+        "sha256": "3b1b80ddd9e65917dc01f0c5a3e25ded430814205e5723d23de0fff5c22d89c0"
+      },
+      "config": {
+        "INPUT_DEF": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/design/sky130_gcd/result/iPL_filler_result.def",
+        "PERF_MODE": "write",
+        "EDADB_DB_PATH": "/tmp/design-commit-kernel-v1/control-1/filler.db",
+        "EDADB_STAGE_TIMING": "1",
+        "EDADB_DUCKDB_NESTED_ROOT": "iNetSD",
+        "LD_PRELOAD": "/tmp/design-commit-kernel-v1/commit.so",
+        "EDADB_BENCH_DUCKDB_THREADS": "1",
+        "IEDA_EDADB_READ_MODE": "ordered"
+      },
+      "argv": [
+        "strace",
+        "-ff",
+        "--seccomp-bpf",
+        "-qq",
+        "-ttt",
+        "-T",
+        "-yy",
+        "-e",
+        "trace=fsync,fdatasync,clone,clone3",
+        "-o",
+        "/tmp/design-commit-kernel-v1/control-1/kernel",
+        "-E",
+        "LD_PRELOAD=/tmp/design-commit-kernel-v1/commit.so",
+        "/tmp/net-window-duck-v2/iEDA",
+        "-script",
+        "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/edadb/performance/benchmark.tcl"
+      ],
+      "log": {
+        "path": "/tmp/design-commit-kernel-v1/control-1/run.log",
+        "sha256": "c4e9208971600d12ab15429e6be6bbcc00f12b7c7359fed8207b4062234cbe0f"
+      },
+      "database_bytes": 11808768
+    },
+    {
+      "sample": "candidate-1",
+      "binary": {
+        "path": "/tmp/pin-batch-duck-v1/iEDA",
+        "sha256": "e02b41406448fd11d882aa2fc7876d44d65830ea2b884faf7736683e04478d42"
+      },
+      "build": {
+        "path": "/tmp/pin-batch-duck-v1/build.json",
+        "sha256": "c4d0adcb262ecd0cc91b4eab08f04b0ba3534c9ea4378ea2b33a2af790de1c75"
+      },
+      "config": {
+        "INPUT_DEF": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/design/sky130_gcd/result/iPL_filler_result.def",
+        "PERF_MODE": "write",
+        "EDADB_DB_PATH": "/tmp/design-commit-kernel-v1/candidate-1/filler.db",
+        "EDADB_STAGE_TIMING": "1",
+        "EDADB_DUCKDB_NESTED_ROOT": "iNetSD",
+        "LD_PRELOAD": "/tmp/design-commit-kernel-v1/commit.so",
+        "EDADB_BENCH_DUCKDB_THREADS": "1",
+        "IEDA_EDADB_READ_MODE": "ordered"
+      },
+      "argv": [
+        "strace",
+        "-ff",
+        "--seccomp-bpf",
+        "-qq",
+        "-ttt",
+        "-T",
+        "-yy",
+        "-e",
+        "trace=fsync,fdatasync,clone,clone3",
+        "-o",
+        "/tmp/design-commit-kernel-v1/candidate-1/kernel",
+        "-E",
+        "LD_PRELOAD=/tmp/design-commit-kernel-v1/commit.so",
+        "/tmp/pin-batch-duck-v1/iEDA",
+        "-script",
+        "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/edadb/performance/benchmark.tcl"
+      ],
+      "log": {
+        "path": "/tmp/design-commit-kernel-v1/candidate-1/run.log",
+        "sha256": "7a0500585dbf0c16f8dee5a1dbbe34a4e647f3e6c1a85e52c2a59accf13d6475"
+      },
+      "database_bytes": 11808768
+    }
+  ]
+}

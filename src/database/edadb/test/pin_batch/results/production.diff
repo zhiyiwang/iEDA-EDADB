@@ -1,0 +1,95 @@
+--- a/src/database/manager/builder/def_builder/def_write_edadb.cpp
++++ b/src/database/manager/builder/def_builder/def_write_edadb.cpp
+@@ -459,21 +459,15 @@
+       return kDbSuccess;
+     }
+ 
+-    // Keep one root Shadow alive; reuse SQL and the outer design transaction.
+-    auto insert_op = edadb::makeInsertOp<edadb::Shadow<idb::IdbPin>>();
+-    for (uint32_t pin_idx = 0; pin_idx < pin_vec.size(); ++pin_idx) {
+-        edadb::Shadow<idb::IdbPin> pin_sd;
+-        if (!pin_sd.toShadow(pin_vec[pin_idx], &pin_idx)) {
++    if (pin_vec.size() > std::numeric_limits<uint32_t>::max()) return kDbFail;
++    const bool written = edadb::insertGenerated<edadb::Shadow<idb::IdbPin>>(pin_vec.size(),
++        [&](size_t index, auto& pin_sd) {
++            const auto pin_idx = static_cast<uint32_t>(index);
++            if (pin_sd.toShadow(pin_vec[index], &pin_idx)) return true;
+             std::cerr << "DefWriteEdadb::writeIdbPin failed to convert pin shadow" << std::endl;
+-            return kDbFail;
+-        }
+-        if (insert_op.insert(&pin_sd) < 0) {
+-            std::cerr << "DefWriteEdadb::writeIdbPin failed to insert shadow" << std::endl;
+-            return kDbFail;
+-        }
+-    }
+-
+-    return kDbSuccess;
++            return false;
++        }, false);
++    return written ? kDbSuccess : kDbFail;
+ }
+ 
+ int32_t DefWriteEdadb::writeIdbBlockage(void) {
+--- a/src/database/edadb/core/include/edadb.h
++++ b/src/database/edadb/core/include/edadb.h
+@@ -393,7 +393,7 @@
+             return 0;
+         };
+         try {
+-            if constexpr (Config::backend_type == DbBackendType::DUCKDB && NestedRootEnabled<Store>::value)
++            if constexpr (Config::backend_type == DbBackendType::DUCKDB)
+                 return op.insertProduced(produce) >= 0;
+             else
+                 return produce([&](Store* store) { return op.insert(store); }) >= 0;
+--- a/src/database/edadb/core/include/edadb/backend/duckdb/DbTableOpInsert4Duckdb.h
++++ b/src/database/edadb/core/include/edadb/backend/duckdb/DbTableOpInsert4Duckdb.h
+@@ -169,14 +169,23 @@
+ 
+     template<class Produce>
+     int insertProduced(Produce&& produce) {
+-        static_assert(canNest, "produced nested batch requires an opted-in root");
+-        if (prepare() < 0) return -1;
+-        if (!nested_row) return produce([&](auto* obj) { return insert(obj); });
+-        return withNestedBatch<true>([&](auto emit) {
++        if constexpr (canNest) {
++            if (prepare() < 0) return -1;
++            if (!nested_row) return produce([&](auto* obj) { return insert(obj); });
++            return withNestedBatch<true>([&](auto emit) {
++                return produce([&](auto* obj) {
++                    profiling::ScopedTimer timer(profiling::Metric::CoreWrite);
++                    profiling::increment(profiling::Counter::RootWriteRows);
++                    return emit(obj);
++                });
++            });
++        }
++        return withBatch<true>([&](auto& batch) {
++            StackToTuple_t<TStack> parents{};
+             return produce([&](auto* obj) {
+                 profiling::ScopedTimer timer(profiling::Metric::CoreWrite);
+                 profiling::increment(profiling::Counter::RootWriteRows);
+-                return emit(obj);
++                return stageWithParents(obj, parents, batch);
+             });
+         });
+     }
+@@ -242,13 +251,18 @@
+         }
+     }
+ 
+-    template <typename Stage>
++    template <bool profileFinish = false, typename Stage>
+     int withBatch(Stage&& stage) {
+         if (prepare() < 0) return -1;
+         try {
+             auto connection = this->dbstmt.db.lock();
+             duckdb_op_detail::AppendBatch batch(connection->IsAutoCommit());
+-            return stage(batch) < 0 ? -1 : batch.finish();
++            if (stage(batch) < 0) return -1;
++            if constexpr (profileFinish) {
++                profiling::ScopedTimer timer(profiling::Metric::CoreWrite);
++                return batch.finish();
++            }
++            return batch.finish();
+         } catch (const std::exception& error) {
+             std::cerr << "DuckDB append " << this->tableDef->getTableName() << ": " << error.what() << '\n';
+             return -1;

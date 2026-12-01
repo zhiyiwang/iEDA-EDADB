@@ -1,0 +1,172 @@
+[
+  [
+    "table",
+    "iBlockageSD",
+    "CREATE TABLE iBlockageSD(primary_key UBIGINT, _instance_name_sd VARCHAR, _is_pushdown_sd BOOLEAN, _type_sd UINTEGER, _layer_name_sd VARCHAR, _min_spacing_sd INTEGER, _effective_width_sd INTEGER, _is_slots_sd BOOLEAN, _is_fills_sd BOOLEAN, _is_except_pgnet_sd BOOLEAN, _is_soft_sd BOOLEAN, _max_density_sd DOUBLE, PRIMARY KEY(primary_key));"
+  ],
+  [
+    "table",
+    "iBlockageSD__rect_list_sd_IdbRectSD",
+    "CREATE TABLE iBlockageSD__rect_list_sd_IdbRectSD(_vec_idx UBIGINT, _lx_sd INTEGER, _ly_sd INTEGER, _hx_sd INTEGER, _hy_sd INTEGER, iBlockageSD_primary_key UBIGINT NOT NULL, FOREIGN KEY (iBlockageSD_primary_key) REFERENCES iBlockageSD(primary_key));"
+  ],
+  [
+    "table",
+    "iDesign",
+    "CREATE TABLE iDesign(_design_name VARCHAR, _version VARCHAR, _units__micron_dbu INTEGER, _bus_bit_chars__left_delimiter TINYINT, _bus_bit_chars__right_delimiter TINYINT, PRIMARY KEY(_design_name));"
+  ],
+  [
+    "table",
+    "iDieSD",
+    "CREATE TABLE iDieSD(primary_key UBIGINT, PRIMARY KEY(primary_key));"
+  ],
+  [
+    "table",
+    "iDieSD_points_sd_iCoordSD",
+    "CREATE TABLE iDieSD_points_sd_iCoordSD(_vec_idx UBIGINT, _x_sd INTEGER, _y_sd INTEGER, iDieSD_primary_key UBIGINT NOT NULL, FOREIGN KEY (iDieSD_primary_key) REFERENCES iDieSD(primary_key));"
+  ],
+  [
+    "table",
+    "iFillSD",
+    "CREATE TABLE iFillSD(primary_key UBIGINT, _type_sd UTINYINT, _layer_name_sd VARCHAR, _via_name_sd VARCHAR, PRIMARY KEY(primary_key));"
+  ],
+  [
+    "table",
+    "iFillSD__coordinate_list_sd_iCoordSD",
+    "CREATE TABLE iFillSD__coordinate_list_sd_iCoordSD(_vec_idx UBIGINT, _x_sd INTEGER, _y_sd INTEGER, iFillSD_primary_key UBIGINT NOT NULL, FOREIGN KEY (iFillSD_primary_key) REFERENCES iFillSD(primary_key));"
+  ],
+  [
+    "table",
+    "iFillSD__rect_list_sd_IdbRectSD",
+    "CREATE TABLE iFillSD__rect_list_sd_IdbRectSD(_vec_idx UBIGINT, _lx_sd INTEGER, _ly_sd INTEGER, _hx_sd INTEGER, _hy_sd INTEGER, iFillSD_primary_key UBIGINT NOT NULL, FOREIGN KEY (iFillSD_primary_key) REFERENCES iFillSD(primary_key));"
+  ],
+  [
+    "table",
+    "iGCellGrid",
+    "CREATE TABLE iGCellGrid(_direction UTINYINT, _start INTEGER, _num INTEGER, _space INTEGER);"
+  ],
+  [
+    "table",
+    "iGroupSD",
+    "CREATE TABLE iGroupSD(_group_name_sd VARCHAR, _region_name_sd VARCHAR, PRIMARY KEY(_group_name_sd));"
+  ],
+  [
+    "table",
+    "iGroupSD__instance_name_vec_sd___edadb_primitive_vector",
+    "CREATE TABLE iGroupSD__instance_name_vec_sd___edadb_primitive_vector(__edadb_vec_idx UINTEGER, \"value\" VARCHAR, iGroupSD__group_name_sd VARCHAR, CHECK(((__edadb_vec_idx IS NOT NULL) AND (__edadb_vec_idx >= 0))), PRIMARY KEY(iGroupSD__group_name_sd, __edadb_vec_idx), FOREIGN KEY (iGroupSD__group_name_sd) REFERENCES iGroupSD(_group_name_sd));"
+  ],
+  [
+    "table",
+    "iInstSD",
+    "CREATE TABLE iInstSD(_name_sd VARCHAR, _order_sd UBIGINT, _type_sd UTINYINT, _status_sd UTINYINT, _orient_sd UTINYINT, _weight_sd INTEGER, _cell_master_name_sd VARCHAR, _coordinate_sd__vec_idx UBIGINT, _coordinate_sd__x_sd INTEGER, _coordinate_sd__y_sd INTEGER, _halo_sd__extend_left INTEGER, _halo_sd__extend_right INTEGER, _halo_sd__extend_top INTEGER, _halo_sd__extend_bottom INTEGER, _halo_sd__is_soft BOOLEAN, _route_halo_sd__route_distance_sd INTEGER, _route_halo_sd__layer_bottom_name_sd VARCHAR, _route_halo_sd__layer_top_name_sd VARCHAR, _region_name_sd VARCHAR, PRIMARY KEY(_name_sd));"
+  ],
+  [
+    "table",
+    "iNetSD",
+    "CREATE TABLE iNetSD(_net_name_sd VARCHAR, _order_sd UBIGINT, _original_net_name_sd VARCHAR, _connect_type_sd UTINYINT, _source_type_sd UTINYINT, _weight_sd INTEGER, _xtalk_sd INTEGER, _fix_bump_sd BOOLEAN, _frequency_sd DOUBLE, __edadb_children_v1 STRUCT(_io_pin_name_list_sd VARCHAR[], _instance_pin_list_sd STRUCT(_order_sd UBIGINT, instance_name VARCHAR, pin_name VARCHAR)[], _wire_list_sd STRUCT(primary_key UBIGINT, _vec_idx UBIGINT, _wire_state_sd UTINYINT, _shield_name_sd VARCHAR, _segment_list_sd STRUCT(primary_key UBIGINT, _vec_idx UBIGINT, _layer_name_sd VARCHAR, _is_via_sd BOOLEAN, _is_rect_sd BOOLEAN, _delta_rect_sd STRUCT(_vec_idx UBIGINT, _lx_sd INTEGER, _ly_sd INTEGER, _hx_sd INTEGER, _hy_sd INTEGER), _via_ref_list_sd STRUCT(_order_sd UBIGINT, _via_name_sd VARCHAR, _point_index_sd UBIGINT)[], _virtual_point_index_list_sd UBIGINT[], _point_list_sd STRUCT(_vec_idx UBIGINT, _x_sd INTEGER, _y_sd INTEGER)[])[])[]) NOT NULL, PRIMARY KEY(_net_name_sd));"
+  ],
+  [
+    "table",
+    "iPinSD",
+    "CREATE TABLE iPinSD(_pin_name_sd VARCHAR, _order_sd UBIGINT, _net_name_sd VARCHAR, _io_term_sd__direction_sd UTINYINT, _io_term_sd__type_sd UTINYINT, _io_term_sd__has_port_sd BOOLEAN, _io_term_sd__is_special_net_sd BOOLEAN, _no_port_location_sd__vec_idx UBIGINT, _no_port_location_sd__x_sd INTEGER, _no_port_location_sd__y_sd INTEGER, _no_port_orient_sd UTINYINT, _no_port_placement_status_sd UTINYINT, PRIMARY KEY(_pin_name_sd));"
+  ],
+  [
+    "table",
+    "iPinSD__io_term_sd_iTermSD__port_list_sd_iPortSD",
+    "CREATE TABLE iPinSD__io_term_sd_iTermSD__port_list_sd_iPortSD(primary_key UBIGINT, _vec_idx UINTEGER, _orient_sd UTINYINT, _placement_status_sd UTINYINT, _coordinate_sd__vec_idx UBIGINT, _coordinate_sd__x_sd INTEGER, _coordinate_sd__y_sd INTEGER, iPinSD__pin_name_sd VARCHAR, PRIMARY KEY(iPinSD__pin_name_sd, primary_key), FOREIGN KEY (iPinSD__pin_name_sd) REFERENCES iPinSD(_pin_name_sd));"
+  ],
+  [
+    "table",
+    "iPinSD__io_term_sd_iTermSD__port_list_sd_iPortSD__layer_shape_list_sd_iLayerShapeSD",
+    "CREATE TABLE iPinSD__io_term_sd_iTermSD__port_list_sd_iPortSD__layer_shape_list_sd_iLayerShapeSD(primary_key UBIGINT, _vec_idx UINTEGER, _layer_name_sd VARCHAR, _type_sd INTEGER, iPinSD__pin_name_sd VARCHAR, iPinSD__io_term_sd_iTermSD__port_list_sd_iPortSD_primary_key UBIGINT, PRIMARY KEY(iPinSD__pin_name_sd, iPinSD__io_term_sd_iTermSD__port_list_sd_iPortSD_primary_key, primary_key), FOREIGN KEY (iPinSD__pin_name_sd, iPinSD__io_term_sd_iTermSD__port_list_sd_iPortSD_primary_key) REFERENCES iPinSD__io_term_sd_iTermSD__port_list_sd_iPortSD(iPinSD__pin_name_sd, primary_key));"
+  ],
+  [
+    "table",
+    "iPinSD__io_term_sd_iTermSD__port_list_sd_iPortSD__layer_shape_list_sd_iLayerShapeSD__rect_list_sd_IdbRectSD",
+    "CREATE TABLE iPinSD__io_term_sd_iTermSD__port_list_sd_iPortSD__layer_shape_list_sd_iLayerShapeSD__rect_list_sd_IdbRectSD(_vec_idx UBIGINT, _lx_sd INTEGER, _ly_sd INTEGER, _hx_sd INTEGER, _hy_sd INTEGER, iPinSD__pin_name_sd VARCHAR NOT NULL, iPinSD__io_term_sd_iTermSD__port_list_sd_iPortSD_primary_key UBIGINT NOT NULL, iPinSD__io_term_sd_iTermSD__port_list_sd_iPortSD__layer_shape_list_sd_iLayerShapeSD_primary_key UBIGINT NOT NULL, FOREIGN KEY (iPinSD__pin_name_sd, iPinSD__io_term_sd_iTermSD__port_list_sd_iPortSD_primary_key, iPinSD__io_term_sd_iTermSD__port_list_sd_iPortSD__layer_shape_list_sd_iLayerShapeSD_primary_key) REFERENCES iPinSD__io_term_sd_iTermSD__port_list_sd_iPortSD__layer_shape_list_sd_iLayerShapeSD(iPinSD__pin_name_sd, iPinSD__io_term_sd_iTermSD__port_list_sd_iPortSD_primary_key, primary_key));"
+  ],
+  [
+    "table",
+    "iRegion",
+    "CREATE TABLE iRegion(_name VARCHAR, _type UTINYINT, PRIMARY KEY(_name));"
+  ],
+  [
+    "table",
+    "iRegion__boudary_list_IdbRectSD",
+    "CREATE TABLE iRegion__boudary_list_IdbRectSD(_vec_idx UBIGINT, _lx_sd INTEGER, _ly_sd INTEGER, _hx_sd INTEGER, _hy_sd INTEGER, iRegion__name VARCHAR NOT NULL, FOREIGN KEY (iRegion__name) REFERENCES iRegion(_name));"
+  ],
+  [
+    "table",
+    "iRow",
+    "CREATE TABLE iRow(_name_sd VARCHAR, _order_sd UBIGINT, _site_name_sd VARCHAR, _site_orient_sd UTINYINT, _origin_x_sd INTEGER, _origin_y_sd INTEGER, _row_num_x_sd INTEGER, _row_num_y_sd INTEGER, _step_x_sd INTEGER, _step_y_sd INTEGER, PRIMARY KEY(_name_sd));"
+  ],
+  [
+    "table",
+    "iSlotSD",
+    "CREATE TABLE iSlotSD(primary_key UBIGINT, _order_sd UBIGINT, _layer_name_sd VARCHAR, PRIMARY KEY(primary_key));"
+  ],
+  [
+    "table",
+    "iSlotSD__rect_list_sd_IdbRectSD",
+    "CREATE TABLE iSlotSD__rect_list_sd_IdbRectSD(_vec_idx UBIGINT, _lx_sd INTEGER, _ly_sd INTEGER, _hx_sd INTEGER, _hy_sd INTEGER, iSlotSD_primary_key UBIGINT NOT NULL, FOREIGN KEY (iSlotSD_primary_key) REFERENCES iSlotSD(primary_key));"
+  ],
+  [
+    "table",
+    "iSpecNetSD",
+    "CREATE TABLE iSpecNetSD(_net_name_sd VARCHAR, _original_net_name_sd VARCHAR, _connect_type_sd UTINYINT, _source_type_sd UTINYINT, _weight_sd INTEGER, PRIMARY KEY(_net_name_sd));"
+  ],
+  [
+    "table",
+    "iSpecNetSD__instance_pin_list_sd_iSpecPinRef",
+    "CREATE TABLE iSpecNetSD__instance_pin_list_sd_iSpecPinRef(_order_sd UBIGINT, instance_name VARCHAR, pin_name VARCHAR, iSpecNetSD__net_name_sd VARCHAR NOT NULL, FOREIGN KEY (iSpecNetSD__net_name_sd) REFERENCES iSpecNetSD(_net_name_sd));"
+  ],
+  [
+    "table",
+    "iSpecNetSD__io_pin_name_list_sd___edadb_primitive_vector",
+    "CREATE TABLE iSpecNetSD__io_pin_name_list_sd___edadb_primitive_vector(__edadb_vec_idx UINTEGER, \"value\" VARCHAR, iSpecNetSD__net_name_sd VARCHAR, CHECK(((__edadb_vec_idx IS NOT NULL) AND (__edadb_vec_idx >= 0))), PRIMARY KEY(iSpecNetSD__net_name_sd, __edadb_vec_idx), FOREIGN KEY (iSpecNetSD__net_name_sd) REFERENCES iSpecNetSD(_net_name_sd));"
+  ],
+  [
+    "table",
+    "iSpecNetSD__pin_string_list_sd___edadb_primitive_vector",
+    "CREATE TABLE iSpecNetSD__pin_string_list_sd___edadb_primitive_vector(__edadb_vec_idx UINTEGER, \"value\" VARCHAR, iSpecNetSD__net_name_sd VARCHAR, CHECK(((__edadb_vec_idx IS NOT NULL) AND (__edadb_vec_idx >= 0))), PRIMARY KEY(iSpecNetSD__net_name_sd, __edadb_vec_idx), FOREIGN KEY (iSpecNetSD__net_name_sd) REFERENCES iSpecNetSD(_net_name_sd));"
+  ],
+  [
+    "table",
+    "iSpecNetSD__wire_list_sd_iSpecWireSD",
+    "CREATE TABLE iSpecNetSD__wire_list_sd_iSpecWireSD(primary_key UBIGINT, _vec_idx UBIGINT, _wire_state_sd UTINYINT, _shield_name_sd VARCHAR, iSpecNetSD__net_name_sd VARCHAR, PRIMARY KEY(iSpecNetSD__net_name_sd, primary_key), FOREIGN KEY (iSpecNetSD__net_name_sd) REFERENCES iSpecNetSD(_net_name_sd));"
+  ],
+  [
+    "table",
+    "iSpecNetSD__wire_list_sd_iSpecWireSD__segment_list_sd_iSpecWireSegSD",
+    "CREATE TABLE iSpecNetSD__wire_list_sd_iSpecWireSD__segment_list_sd_iSpecWireSegSD(primary_key UBIGINT, _vec_idx UBIGINT, _layer_name_sd VARCHAR, _via_name_sd VARCHAR, _route_width_sd INTEGER, _shape_type_sd UTINYINT, _style_sd INTEGER, _is_via_sd BOOLEAN, _is_rect_sd BOOLEAN, _delta_rect_sd__vec_idx UBIGINT, _delta_rect_sd__lx_sd INTEGER, _delta_rect_sd__ly_sd INTEGER, _delta_rect_sd__hx_sd INTEGER, _delta_rect_sd__hy_sd INTEGER, iSpecNetSD__net_name_sd VARCHAR, iSpecNetSD__wire_list_sd_iSpecWireSD_primary_key UBIGINT, PRIMARY KEY(iSpecNetSD__net_name_sd, iSpecNetSD__wire_list_sd_iSpecWireSD_primary_key, primary_key), FOREIGN KEY (iSpecNetSD__net_name_sd, iSpecNetSD__wire_list_sd_iSpecWireSD_primary_key) REFERENCES iSpecNetSD__wire_list_sd_iSpecWireSD(iSpecNetSD__net_name_sd, primary_key));"
+  ],
+  [
+    "table",
+    "iSpecNetSD__wire_list_sd_iSpecWireSD__segment_list_sd_iSpecWireSegSD__point_list_sd_iCoordSD",
+    "CREATE TABLE iSpecNetSD__wire_list_sd_iSpecWireSD__segment_list_sd_iSpecWireSegSD__point_list_sd_iCoordSD(_vec_idx UBIGINT, _x_sd INTEGER, _y_sd INTEGER, iSpecNetSD__net_name_sd VARCHAR NOT NULL, iSpecNetSD__wire_list_sd_iSpecWireSD_primary_key UBIGINT NOT NULL, iSpecNetSD__wire_list_sd_iSpecWireSD__segment_list_sd_iSpecWireSegSD_primary_key UBIGINT NOT NULL, FOREIGN KEY (iSpecNetSD__net_name_sd, iSpecNetSD__wire_list_sd_iSpecWireSD_primary_key, iSpecNetSD__wire_list_sd_iSpecWireSD__segment_list_sd_iSpecWireSegSD_primary_key) REFERENCES iSpecNetSD__wire_list_sd_iSpecWireSD__segment_list_sd_iSpecWireSegSD(iSpecNetSD__net_name_sd, iSpecNetSD__wire_list_sd_iSpecWireSD_primary_key, primary_key));"
+  ],
+  [
+    "table",
+    "iTrackGridSD",
+    "CREATE TABLE iTrackGridSD(primary_key UBIGINT, _track_num_sd UINTEGER, _track_sd__start UINTEGER, _track_sd__direction UTINYINT, _track_sd__pitch UINTEGER, PRIMARY KEY(primary_key));"
+  ],
+  [
+    "table",
+    "iTrackGridSD__layer_name_vec_sd___edadb_primitive_vector",
+    "CREATE TABLE iTrackGridSD__layer_name_vec_sd___edadb_primitive_vector(__edadb_vec_idx UINTEGER, \"value\" VARCHAR, iTrackGridSD_primary_key UBIGINT, CHECK(((__edadb_vec_idx IS NOT NULL) AND (__edadb_vec_idx >= 0))), PRIMARY KEY(iTrackGridSD_primary_key, __edadb_vec_idx), FOREIGN KEY (iTrackGridSD_primary_key) REFERENCES iTrackGridSD(primary_key));"
+  ],
+  [
+    "table",
+    "iVia",
+    "CREATE TABLE iVia(_name VARCHAR, _master_instance__name_sd VARCHAR, _master_instance__type_sd INTEGER, _master_instance__master_generate_sd__rule_name_sd VARCHAR, _master_instance__master_generate_sd__cut_size_x_sd INTEGER, _master_instance__master_generate_sd__cut_size_y_sd INTEGER, _master_instance__master_generate_sd__cut_spacing_x_sd INTEGER, _master_instance__master_generate_sd__cut_spacing_y_sd INTEGER, _master_instance__master_generate_sd__enclosure_bottom_x_sd INTEGER, _master_instance__master_generate_sd__enclosure_bottom_y_sd INTEGER, _master_instance__master_generate_sd__enclosure_top_x_sd INTEGER, _master_instance__master_generate_sd__enclosure_top_y_sd INTEGER, _master_instance__master_generate_sd__num_cut_rows_sd INTEGER, _master_instance__master_generate_sd__num_cut_cols_sd INTEGER, _master_instance__master_generate_sd__original_offset_x_sd INTEGER, _master_instance__master_generate_sd__original_offset_y_sd INTEGER, _master_instance__master_generate_sd__offset_bottom_x_sd INTEGER, _master_instance__master_generate_sd__offset_bottom_y_sd INTEGER, _master_instance__master_generate_sd__offset_top_x_sd INTEGER, _master_instance__master_generate_sd__offset_top_y_sd INTEGER, _master_instance__master_generate_sd__layer_bottom_name_sd VARCHAR, _master_instance__master_generate_sd__layer_cut_name_sd VARCHAR, _master_instance__master_generate_sd__layer_top_name_sd VARCHAR, _master_instance__master_generate_sd__pattern_name_sd VARCHAR, PRIMARY KEY(_name));"
+  ],
+  [
+    "table",
+    "iVia__master_instance_iViaMasterSD_fixed_layer_shape_list_sd_iLayerShapeSD",
+    "CREATE TABLE iVia__master_instance_iViaMasterSD_fixed_layer_shape_list_sd_iLayerShapeSD(primary_key UBIGINT, _vec_idx UINTEGER, _layer_name_sd VARCHAR, _type_sd INTEGER, iVia__name VARCHAR, PRIMARY KEY(iVia__name, primary_key), FOREIGN KEY (iVia__name) REFERENCES iVia(_name));"
+  ],
+  [
+    "table",
+    "iVia__master_instance_iViaMasterSD_fixed_layer_shape_list_sd_iLayerShapeSD__rect_list_sd_IdbRectSD",
+    "CREATE TABLE iVia__master_instance_iViaMasterSD_fixed_layer_shape_list_sd_iLayerShapeSD__rect_list_sd_IdbRectSD(_vec_idx UBIGINT, _lx_sd INTEGER, _ly_sd INTEGER, _hx_sd INTEGER, _hy_sd INTEGER, iVia__name VARCHAR NOT NULL, iVia__master_instance_iViaMasterSD_fixed_layer_shape_list_sd_iLayerShapeSD_primary_key UBIGINT NOT NULL, FOREIGN KEY (iVia__name, iVia__master_instance_iViaMasterSD_fixed_layer_shape_list_sd_iLayerShapeSD_primary_key) REFERENCES iVia__master_instance_iViaMasterSD_fixed_layer_shape_list_sd_iLayerShapeSD(iVia__name, primary_key));"
+  ]
+]

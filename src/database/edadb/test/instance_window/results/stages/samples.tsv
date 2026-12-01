@@ -1,0 +1,13 @@
+design	pair	sample	position	route	command	ms	process_peak_rss_kib	db_bytes	export_sha256
+filler	1	diagnostic	1	control	write	4874.966	290708	11808768	
+filler	1	diagnostic	1	control	read	171.085	285112	11808768	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+filler	1	diagnostic	2	candidate	write	1797.239	289956	11808768	
+filler	1	diagnostic	2	candidate	read	173.445	285284	11808768	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+filler	2	diagnostic	1	candidate	write	1828.946	289112	11808768	
+filler	2	diagnostic	1	candidate	read	172.815	285020	11808768	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+filler	2	diagnostic	2	control	write	4874.085	289600	11808768	
+filler	2	diagnostic	2	control	read	173.953	285212	11808768	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+filler	3	diagnostic	1	control	write	4907.722	290868	11808768	
+filler	3	diagnostic	1	control	read	171.001	284312	11808768	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+filler	3	diagnostic	2	candidate	write	1804.925	289668	11808768	
+filler	3	diagnostic	2	candidate	read	172.237	285024	11808768	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e

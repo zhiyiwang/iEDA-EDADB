@@ -1,0 +1,26 @@
+--- a/include/edadb/backend/duckdb/DbManager4Duckdb.h
++++ b/include/edadb/backend/duckdb/DbManager4Duckdb.h
+@@ -1,6 +1,7 @@
+ #pragma once
+ 
+ #include <duckdb.hpp>
++#include <cstdlib>
+ #include <memory>
+ #include <string>
+ #include "edadb/DbManager.h"
+@@ -30,7 +31,14 @@
+         try {
+             if (std::string(duckdb::DuckDB::LibraryVersion()) != "v1.5.6")
+                 return fail("EDADB relational backend requires DuckDB v1.5.6");
+-            auto candidate = std::make_unique<duckdb::DuckDB>(path.c_str());
++            std::unique_ptr<duckdb::DuckDB> candidate;
++            if (const char *threads = std::getenv("EDADB_DUCKDB_THREADS")) {
++                duckdb::DBConfig config;
++                config.SetOptionByName("threads", duckdb::Value(threads));
++                candidate = std::make_unique<duckdb::DuckDB>(path.c_str(), &config);
++            } else {
++                candidate = std::make_unique<duckdb::DuckDB>(path.c_str());
++            }
+             auto session = std::make_shared<duckdb::Connection>(*candidate);
+             database = std::move(candidate);
+             connection = std::move(session);

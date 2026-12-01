@@ -1,0 +1,22 @@
+{
+  "sqlite_release": {
+    "passed": 45,
+    "failed": 0,
+    "log_sha256": "33d7e8663eb62f03969aea8a2daa6033fd5c145f10181de99ef0838107c9b756",
+    "log_path": "/tmp/inline-sqlite-core.nyUJBA/tests.log"
+  },
+  "duckdb_release": {
+    "passed": 55,
+    "failed": 0,
+    "log_sha256": "65c47ac6fb4ce076f7ffcf5a0af572ed787af64a7797e40b8efde7d67a1e88aa",
+    "log_path": "/tmp/duckdb-inline-final.WeApPqZ4/full.ctest"
+  },
+  "duckdb_sanitizer": {
+    "passed": 3,
+    "failed": 0,
+    "log_sha256": "0e6b4d26dbfeda6d0da99077fb11be72e77bef2e61d9b2e2337d540c210ef897",
+    "log_path": "/tmp/duckdb-inline-final.WeApPqZ4/sanitizer.ctest"
+  },
+  "net_v1_file_interoperability": "Net v1 old writer -> final reader and final writer -> old reader PASS",
+  "duckdb_test_source_sha256": "039d5855f65eb2ef6741af3be1450278588d0e92847af674398207bf0cb3ff02"
+}

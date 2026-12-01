@@ -1,0 +1,7 @@
+design	pin_layout	threshold_mib	new_wal_estimate_bytes	existing_wal_bytes	checkpoint_decision	full_write_fsync_calls	local_table_estimates	index_estimate_bytes
+filler	nested	1	14648721	18582	1	5	NA	NA
+filler	nested	16	14648721	18582	0	6	16	14155344
+filler	relational	16	18589609	21159	1	5	19	18087384
+routed_irt	nested	1	14497713	18582	1	5	NA	NA
+routed_irt	nested	16	14497713	18582	0	6	NA	NA
+routed_irt	relational	16	18438601	21159	1	5	NA	NA

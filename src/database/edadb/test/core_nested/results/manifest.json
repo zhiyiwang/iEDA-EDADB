@@ -1,0 +1,310 @@
+{
+  "identity": {
+    "host": "cherry13",
+    "cpu": 2,
+    "duck_threads": 1,
+    "binaries": {
+      "sqlite": {
+        "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/bin-release/iEDA",
+        "sha256": "7cb13938db7fb70ef7691f950b865c2aaf2453a4327002eff82d5d6463349a88"
+      },
+      "native": {
+        "path": "/tmp/ieda-compare.LaZAQ4aa/bin-native/iEDA",
+        "sha256": "de00f3c2306292c1a7c557948dcce302d4911c042b5bbb267ffa32683f80edf3"
+      },
+      "rel": {
+        "path": "/tmp/ieda-core-nested-v2/iEDA",
+        "sha256": "f5884100ceb31651c31b85efe0c79ace91be3ac0e9cc5cf5f96bfae0b79ce08a"
+      },
+      "nested": {
+        "path": "/tmp/ieda-core-nested-v2/iEDA",
+        "sha256": "f5884100ceb31651c31b85efe0c79ace91be3ac0e9cc5cf5f96bfae0b79ce08a"
+      },
+      "graph": {
+        "path": "/tmp/ieda-core-nested-v2/graph",
+        "sha256": "509da1eabe3974d65eb4689e75b1f4f5675add7434ef1647854e097748a15c56"
+      },
+      "duck_sql": {
+        "path": "/tmp/ieda-compare.LaZAQ4aa/duck-sql",
+        "sha256": "a6647b32062527b5ae3c4c1730a493215fefeecee2943917f343a0f3135acdf6"
+      },
+      "fault_probe": {
+        "path": "/tmp/ieda-core-nested-v2/fail_flush.so",
+        "sha256": "1c18dddad3b8c8da1cb3c5f3db43c8a63649928c30c0623f1acc71e80c31745c"
+      }
+    },
+    "inputs": {
+      "default_ipl": "26fc1e9ff16bf660c403cb9d3f0a8714be0ffd7a945d20fae76027e6c6d5dd85",
+      "design_fields": "30ee65c2fb7cd1a8ab07b77190cb4fb2ee0809eec08f4f6ed0bfffa5f53c79b8",
+      "design_fallback": "684e33c77a8a76e316fa57f7b7b4dc9a6e934d06450d0e9c3c8bbf96e23e2ef5",
+      "die_polygon": "df079c1f1a382d4cb4d789e73f0e36aa6117a97019ce482306eb9dff9eb45879",
+      "aux_optional": "2210abfc9307c0b6230e97d6a05cc0f690be703ed2d0e405ac17a43ddc4833ae",
+      "pin_derived": "ff4e74f45786fa3625286f47579a635f1784f9b360f19ef5fb012797bd8bf416",
+      "pin_writer": "4c3699babd1a6ae8fc19c6737bafcfdfbf5c00bfce849a72c5030cabad0a9e74",
+      "pin_branches": "56f27ee24ce780ca8bb894e98dd8ace4121444ecb5f3cad6a4aab31ffef531eb",
+      "group_branches": "64c96960443a7c83bd1b1b11b0927a1660a733e574e2064e54c53c88be867904",
+      "special_net_branches": "8734e4eefcdfaf31f13ae6d43002fd9547aaedcbc8672975887b48fc7f977901",
+      "grid_branches": "df465867ad8abc3155a280c5ba39b5da648a0ec51a4e5870b9cb4eb047596e27",
+      "via_branches": "0e97afc5692b4e1be14d006849feb1c3e420f8079e4779f0bddd8a77ce253ec9",
+      "instance_branches": "b938936130f940ff25b8970f58aaaf5908fd0b98fd82be236a00348824a9322e",
+      "routed_irt": "f9eb71174bcb296eec2d83b1152c5bb975816432ddf828b1f9a16cfb87085143",
+      "net_branches": "0aa4e854fee6d870361ef4f708d3a2d54373fcf38da4ce00284d957e0da4a5cb",
+      "filler": "b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e"
+    },
+    "code_and_lefs": {
+      "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/edadb/performance/benchmark.tcl": "3c980c473568778644cb2b0b1c47aa8d1fd2e466b1d933a579157075b2039b7f",
+      "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/src/database/edadb/test/core_nested/harness.py": "2f3181c62182e080a3510efb6cf5004ae7c54f575fee5724e8e3f8bf8813d262",
+      "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/src/database/edadb/test/core_nested/storage.py": "6db0a76ee0f4b60af1f949af593584677877e01d2935c2709f74597f6803d3a1",
+      "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/src/database/edadb/test/core_relational/run.py": "e8d3e748ec30f06c80e9d61cab282b8c4e9bcbc10899768a9032645c8fba7c97",
+      "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/src/database/edadb/test/ordered_paths/graph.cpp": "5cb7b7d34b9e3bfca6d2cda7d84a8815ddb3b5f1817f7abd813955dc46afdcc2",
+      "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/design/sky130_gcd/script/DB_script/db_path_setting.tcl": "2a3d11ac65ab26c8af2a9b4b8c22cf29e8dd7f946577b76815d70a07077626c3",
+      "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/design/sky130_gcd/script/DB_script/db_init_lef.tcl": "08d9b4040209c67f2803dce2274679c493da18fd40542c3b42030bd29b08d265",
+      "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/src/database/edadb/test/core_nested/fail_flush.cpp": "4ec38b1f6760be189504a9adb0e54f536bdd9cc381f8915823254dd077e36d7b",
+      "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_fd_sc_hs.tlef": "d7009fddb01fa25da59518d2f9faae3a370b22765ddcdec740e7f1f1d7565f2d",
+      "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_fd_sc_hs_merged.lef": "bcf8e2f0c90417b4002d2b96b348e63c806d69f6d44b9a465e0c830215b67a5a",
+      "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__com_bus_slice_10um.lef": "c065383d90d03b51ef668b7365d22d6f21ae166e48b9edf9e3fb84dcceb270aa",
+      "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__com_bus_slice_1um.lef": "9ac6a3eb359dd01736c8b61e9cce85916b6b98f019b1e5a70afd233a4544dc02",
+      "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__com_bus_slice_20um.lef": "73ef9cd0bc842387651cd23f2fdcf67a5d02cd54dafc4e0a68149aa845b9c9e3",
+      "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__com_bus_slice_5um.lef": "f9a57aa9d08c810aa00210d83a2b6f1af4399066bb913ed8f97ee94775b4aae3",
+      "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__connect_vcchib_vccd_and_vswitch_vddio_slice_20um.lef": "a3ee8e1a7ffc85fdc66e746be38c504d48cfe56494d9df5033723250f4e0d75c",
+      "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__corner_pad.lef": "1b9662f541e766c11c8b49a433a8323d58520a5e0f7e79dfe17adf8db09d2c9a",
+      "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__disconnect_vccd_slice_5um.lef": "30285b1654c3979da37a4f91464b297004695aa895892facd0a9ee7d476543f0",
+      "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__disconnect_vdda_slice_5um.lef": "1653a1cee8113a1d1d9714675afd6ea655bd833daba3c5ae3cdde061e28fd63e",
+      "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__gpiov2_pad_wrapped.lef": "3f8d9d1ffcebc30905b097f04bf15f4f639bda87bc01acf5c6ace07067f8ae86",
+      "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__vccd_hvc_pad.lef": "461a54b32e681c19b07858d747fea8a5671c7d1a2f7e786adcd16452d0bdf041",
+      "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__vccd_lvc_pad.lef": "83c327e195be7f3231cde50401fb88e67aa7f74649ce0196b9be390988251368",
+      "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__vdda_hvc_pad.lef": "dc028ce17aa6c6f7c4f777349d53ed73a7e152a0ba240ae87f8de8dbafbf147a",
+      "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__vdda_lvc_pad.lef": "133fde41c2246ab14830e4f503403b0c7bd472ccadeafca950b700181ea4025b",
+      "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__vddio_hvc_pad.lef": "37810952fe28c0a032157f6f3724a9d6b833177c99efc2258529a5597b664dc1",
+      "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__vddio_lvc_pad.lef": "b8173aa10f3e8865c6969b32f5b401250bcd84f2d337680a34ffa3afdc2e40fc",
+      "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__vssa_hvc_pad.lef": "5315bf0b16ef2de1ac1f2289c1cab7a8064c871875c6a393c38d72ecd59040c4",
+      "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__vssa_lvc_pad.lef": "3eae3394979f79194b117913693a2bafe1688bf016df38935b7be28e34e4f0a9",
+      "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__vssd_hvc_pad.lef": "14ee0e64390b7adf42c92becb3b33491dc74b2ce43a0382b926a7c2d65b6aa40",
+      "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__vssd_lvc_pad.lef": "609570f315a358cf06e81ae8d77dfa54be1d1e7b9453b8eb7f710e0f5e2c2b9f",
+      "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__vssio_hvc_pad.lef": "b2443f861b604a78f47ca73bc0baeddcdbc134ec1fefa5db76a1b58839a17452",
+      "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__vssio_lvc_pad.lef": "bcffae369c900b7f8d5e222163feffc59b30da24561dd2d3f9753558a41a334e",
+      "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_fd_io__top_xres4v2.lef": "796daa30ea00d37ca9a4b72ff927e6efa4ff3c10af5abe6c83bece4b551deb1a",
+      "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130io_fill.lef": "8c398d048875934de75cd3c0054b8049390c4d33afee84b9ca72b4acac58df83",
+      "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_sram_1rw1r_128x256_8.lef": "42f81fdaaf205a3f8c7f0584baafbe14e1476e9cc57ec64d5ee6876b52c6e0f9",
+      "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_sram_1rw1r_44x64_8.lef": "d7b002a00fb84d9b141740265e58daa9f2b235763585b104746fc9230c4de706",
+      "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_sram_1rw1r_64x256_8.lef": "c9595eb37f760421fb3854d199ded5e8ae484f8e9cf71242e90212f9bbc3ccd9",
+      "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_sram_1rw1r_80x64_8.lef": "04be2587d50423b211e1472bf7ca3f1e86431a75c11bb0f1b89a92071b55e2aa"
+    }
+  },
+  "phase": "timing",
+  "status": "PASS",
+  "result": {
+    "filler": {
+      "read": {
+        "median_ms": {
+          "sqlite": 126.3415,
+          "native": 75.051,
+          "rel": 268.7365,
+          "nested": 171.727
+        },
+        "process_peak_rss_kib": {
+          "sqlite": 273602.0,
+          "native": 278756.0,
+          "rel": 285336.0,
+          "nested": 284930.0
+        },
+        "paired_over_nested": {
+          "sqlite": {
+            "median": 0.7366581180743974,
+            "wins": 0,
+            "ratios": [
+              0.7563065345658088,
+              0.77804816990458,
+              0.7396568710322434,
+              0.7287857722164292,
+              0.729317105760014,
+              0.7336593651165515
+            ]
+          },
+          "native": {
+            "median": 0.4359591284953828,
+            "wins": 0,
+            "ratios": [
+              0.43786658279310603,
+              0.4382855845418503,
+              0.42107042713318843,
+              0.4340516741976596,
+              0.43978853806605284,
+              0.4236265667096169
+            ]
+          },
+          "rel": {
+            "median": 1.566376422235289,
+            "wins": 6,
+            "ratios": [
+              1.5689131966893242,
+              1.5608993578510424,
+              1.5614466681046293,
+              1.5638396477812535,
+              1.627443576262817,
+              1.5696321892936629
+            ]
+          }
+        }
+      },
+      "write": {
+        "median_ms": {
+          "sqlite": 392.3395,
+          "native": 8.5485,
+          "rel": 7281.1115,
+          "nested": 4906.234
+        },
+        "process_peak_rss_kib": {
+          "sqlite": 273568.0,
+          "native": 278756.0,
+          "rel": 301068.0,
+          "nested": 290436.0
+        },
+        "paired_over_nested": {
+          "sqlite": {
+            "median": 0.07988928996139524,
+            "wins": 0,
+            "ratios": [
+              0.07825780372946395,
+              0.08152077619332652,
+              0.1086270315447591,
+              0.08397289519116612,
+              0.07160077013289488,
+              0.07788273599658627
+            ]
+          },
+          "native": {
+            "median": 0.0017455389414045854,
+            "wins": 0,
+            "ratios": [
+              0.0017555525892879239,
+              0.001747281036564768,
+              0.0017542768580156415,
+              0.001734957878649583,
+              0.0017437968462444026,
+              0.0017375260669783398
+            ]
+          },
+          "rel": {
+            "median": 1.4834125772013804,
+            "wins": 6,
+            "ratios": [
+              1.4773291500845318,
+              1.4925554588022807,
+              1.486950680128643,
+              1.477385861453483,
+              1.4798744742741177,
+              1.490736872910861
+            ]
+          }
+        }
+      }
+    },
+    "routed_irt": {
+      "read": {
+        "median_ms": {
+          "sqlite": 114.7295,
+          "native": 63.650999999999996,
+          "rel": 251.32,
+          "nested": 153.006
+        },
+        "process_peak_rss_kib": {
+          "sqlite": 273628.0,
+          "native": 278924.0,
+          "rel": 284978.0,
+          "nested": 284792.0
+        },
+        "paired_over_nested": {
+          "sqlite": {
+            "median": 0.7499052097893653,
+            "wins": 0,
+            "ratios": [
+              0.7488332570756258,
+              0.7509771625031046,
+              0.7211663860013422,
+              0.7411452624478705,
+              0.8443163097199341,
+              0.7545909631546615
+            ]
+          },
+          "native": {
+            "median": 0.4094996591914025,
+            "wins": 0,
+            "ratios": [
+              0.4178900581737368,
+              0.41609474881367897,
+              0.402904569569126,
+              0.3944403728037462,
+              0.3991658167934939,
+              0.41732345214288513
+            ]
+          },
+          "rel": {
+            "median": 1.6339651010099867,
+            "wins": 6,
+            "ratios": [
+              1.6565788613634878,
+              1.6309855288442685,
+              1.5949682827080616,
+              1.6260028667233093,
+              1.6532844329384693,
+              1.636944673175705
+            ]
+          }
+        }
+      },
+      "write": {
+        "median_ms": {
+          "sqlite": 372.841,
+          "native": 7.629,
+          "rel": 5892.5725,
+          "nested": 3512.831
+        },
+        "process_peak_rss_kib": {
+          "sqlite": 273748.0,
+          "native": 278924.0,
+          "rel": 293028.0,
+          "nested": 286482.0
+        },
+        "paired_over_nested": {
+          "sqlite": {
+            "median": 0.10621700998005708,
+            "wins": 0,
+            "ratios": [
+              0.10338707676546974,
+              0.10678114513093596,
+              0.10663545141365029,
+              0.11081255709534782,
+              0.10579856854646387,
+              0.10256991838290057
+            ]
+          },
+          "native": {
+            "median": 0.002174242715758134,
+            "wins": 0,
+            "ratios": [
+              0.0021886685451999927,
+              0.0021753686168114726,
+              0.0021624350401554427,
+              0.0021016336555304206,
+              0.0029417836645723077,
+              0.002173116814704795
+            ]
+          },
+          "rel": {
+            "median": 1.6749970625832042,
+            "wins": 6,
+            "ratios": [
+              1.7032303227064143,
+              1.6910622660023165,
+              1.6855556510440528,
+              1.6193032067868844,
+              1.6644384741223555,
+              1.6470054046177878
+            ]
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "prior": "0873d3b8d8c6b80d5c62098df9669e5d8a6d4be21f7eb9b09f322283c6f5e71f",
+  "current": "2d1490eed0054bf0339265edbd992968ee8cb8c057297ca1cbdc58c5dea5b9d8",
+  "checks": {
+    "filler": {
+      "tables": 41,
+      "rows_compared_including_rowid": 34358,
+      "export_sha256": "b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e"
+    },
+    "routed_irt": {
+      "tables": 41,
+      "rows_compared_including_rowid": 33214,
+      "export_sha256": "25b0c2d5ec93463ef0c2b935ee86086a2602bd97a666c71843bc6f373dab8960"
+    },
+    "instance_branches": {
+      "tables": 41,
+      "rows_compared_including_rowid": 5590,
+      "export_sha256": "12dbfc7b0eb619b16605d25c171b9171c429d21323e01ea6a5d2907fe3582aed"
+    }
+  }
+}

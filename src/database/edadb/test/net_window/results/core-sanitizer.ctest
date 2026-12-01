@@ -1,0 +1,78 @@
+[OUTPUT] 
+Internal ctest changing into directory: /tmp/edadb-multiroot.vQKcXY/exceptions-final/sanitizer
+
+[HANDLER_VERBOSE_OUTPUT] 
+UpdateCTestConfiguration  from :/tmp/edadb-multiroot.vQKcXY/exceptions-final/sanitizer/DartConfiguration.tcl
+
+UpdateCTestConfiguration  from :/tmp/edadb-multiroot.vQKcXY/exceptions-final/sanitizer/DartConfiguration.tcl
+[HANDLER_OUTPUT] 
+Test project /tmp/edadb-multiroot.vQKcXY/exceptions-final/sanitizer
+
+[HANDLER_VERBOSE_OUTPUT] 
+Constructing a list of tests
+
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 4
+[HANDLER_OUTPUT] 
+    Start 4: DbDuckdbNestedRoot
+
+[HANDLER_VERBOSE_OUTPUT] 
+
+4: Test command: /tmp/edadb-multiroot.vQKcXY/exceptions-final/sanitizer/bin/DbDuckdbNestedRoot
+
+4: Test timeout computed to be: 10000000
+4: DuckDB nested append packed_root: {"exception_type":"Constraint","exception_message":"Failed to append: PRIMARY KEY or UNIQUE constraint violation: duplicate key \"1\""}
+4: DuckDB nested append packed_root: duplicate nested local primary key
+4: DuckDB nested append packed_root: duplicate nested local primary key
+4: DuckDB append packed_root: {"exception_type":"Constraint","exception_message":"Failed to append: PRIMARY KEY or UNIQUE constraint violation: duplicate key \"1\""}
+4: DuckDB append packed_root: {"exception_type":"Constraint","exception_message":"Failed to append: PRIMARY KEY or UNIQUE constraint violation: duplicate key \"1, 9\""}
+4: DuckDB append packed_root: {"exception_type":"Constraint","exception_message":"Failed to append: PRIMARY KEY or UNIQUE constraint violation: duplicate key \"1, 4, 6\""}
+4: ==828703==Processing thread 828490.
+4: ==828703==Stack at 0x7ffe952fe000-0x7ffe95afe000 (SP = 0x7ffe95afc498).
+4: ==828703==TLS at 0x7f754501c000-0x7f754501fd80.
+4: multi-root insertGenerated
+4: 131 small roots: visible at 32/65/129 = 0/64/128; tail and ordered payload verified
+4: byte window: visible after 4 x 384 KiB = 3; oversized 2 MiB + 7 byte leaf and tail round-tripped
+4: DuckDB nested append packed_root: {"exception_type":"Constraint","exception_message":"Failed to append: PRIMARY KEY or UNIQUE constraint violation: duplicate key \"1\""}
+4: DuckDB nested append packed_root: nested toShadow failed
+4: DuckDB nested append packed_root: injected fill failure
+4: fill threw std::runtime_error at index 67: returned false; visible roots 65 -> 1
+4: EDADB generated insert: producer failed
+4: fill threw nonstd at index 67: returned false; visible roots 65 -> 1
+4: DuckDB nested append packed_root: {"exception_type":"Constraint","exception_message":"Failed to append: Duplicate key \"id: 1\" violates primary key constraint."}
+4: cross-batch PK and conversion failures rolled back; autocommit retained 3 roots
+4: multi-root insertVector(values)
+4: 131 small roots: visible at 32/65/129 = 0/64/128; tail and ordered payload verified
+4: byte window: visible after 4 x 384 KiB = 3; oversized 2 MiB + 7 byte leaf and tail round-tripped
+4: DuckDB nested append packed_root: {"exception_type":"Constraint","exception_message":"Failed to append: PRIMARY KEY or UNIQUE constraint violation: duplicate key \"1\""}
+4: DuckDB nested append packed_root: nested toShadow failed
+4: DuckDB nested append packed_root: {"exception_type":"Constraint","exception_message":"Failed to append: Duplicate key \"id: 1\" violates primary key constraint."}
+4: cross-batch PK and conversion failures rolled back; autocommit retained 3 roots
+4: multi-root insertVector(pointers)
+4: 131 small roots: visible at 32/65/129 = 0/64/128; tail and ordered payload verified
+4: byte window: visible after 4 x 384 KiB = 3; oversized 2 MiB + 7 byte leaf and tail round-tripped
+4: DuckDB nested append packed_root: {"exception_type":"Constraint","exception_message":"Failed to append: PRIMARY KEY or UNIQUE constraint violation: duplicate key \"1\""}
+4: DuckDB nested append packed_root: nested toShadow failed
+4: DuckDB nested append packed_root: {"exception_type":"Constraint","exception_message":"Failed to append: Duplicate key \"id: 1\" violates primary key constraint."}
+4: ==829020==Processing thread 828489.
+4: ==829020==Stack at 0x7ffe952fe000-0x7ffe95afe000 (SP = 0x7ffe95afc498).
+4: ==829020==TLS at 0x7f754501c000-0x7f754501fd80.
+4: cross-batch PK and conversion failures rolled back; autocommit retained 3 roots
+[HANDLER_OUTPUT] 
+1/1 Test #4: DbDuckdbNestedRoot ...............
+   Passed    2.81 sec
+[HANDLER_VERBOSE_OUTPUT] 
+
+The following tests passed:
+
+	DbDuckdbNestedRoot
+[HANDLER_OUTPUT] 
+
+100% tests passed, 0 tests failed out of 1
+
+
+Total Test time (real) =   2.81 sec

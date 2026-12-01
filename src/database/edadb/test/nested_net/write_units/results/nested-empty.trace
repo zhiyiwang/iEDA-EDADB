@@ -1,0 +1,11 @@
+725205 pwrite64(3</tmp/net-unit.os8QOHFQ/traced-nested-empty.db>, "\224"..., 4096, 0) = 4096 <0.000045>
+725205 pwrite64(3</tmp/net-unit.os8QOHFQ/traced-nested-empty.db>, "7"..., 4096, 4096) = 4096 <0.000029>
+725205 pwrite64(3</tmp/net-unit.os8QOHFQ/traced-nested-empty.db>, "7"..., 4096, 8192) = 4096 <0.000027>
+725205 fsync(3</tmp/net-unit.os8QOHFQ/traced-nested-empty.db>) = 0 <0.035765>
+725205 fsync(4</tmp/net-unit.os8QOHFQ/traced-nested-empty.db.wal>) = 0 <0.030522>
+725205 fsync(4</tmp/net-unit.os8QOHFQ/traced-nested-empty.db.wal>) = 0 <0.032363>
+725205 pwrite64(3</tmp/net-unit.os8QOHFQ/traced-nested-empty.db>, "\265"..., 262144, 12288) = 262144 <0.000546>
+725205 fsync(3</tmp/net-unit.os8QOHFQ/traced-nested-empty.db>) = 0 <0.040475>
+725205 pwrite64(3</tmp/net-unit.os8QOHFQ/traced-nested-empty.db>, "\274"..., 4096, 4096) = 4096 <0.000027>
+725205 fsync(3</tmp/net-unit.os8QOHFQ/traced-nested-empty.db>) = 0 <0.033300>
+725205 unlink("/tmp/net-unit.os8QOHFQ/traced-nested-empty.db.wal") = 0 <0.000075>

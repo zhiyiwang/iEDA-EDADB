@@ -1,0 +1,73 @@
+{
+  "candidate": {
+    "path": "/tmp/storage-block-duck-v1/iEDA",
+    "sha256": "4e037a3ac1a664d1df9441de6ee8d3075c98005ca08be2dee9aa790fc2641000"
+  },
+  "build": {
+    "path": "/tmp/storage-block-duck-v1/build.json",
+    "sha256": "3839b0a9153a24d40b2ffefad4d40a52b48a4e3c3002241280205fce238915af"
+  },
+  "source": {
+    "path": "/tmp/ieda-core-relational.c96GGbgb/fixtures/pin_branches.def",
+    "sha256": "56f27ee24ce780ca8bb894e98dd8ace4121444ecb5f3cad6a4aab31ffef531eb"
+  },
+  "cpu": 0,
+  "ld_preload": null,
+  "runs": {
+    "stack": {
+      "block_env": "16384",
+      "returncode": 0,
+      "tcl_write_returned": true,
+      "log": {
+        "path": "/tmp/storage-block-close-stack-reviewed-v1/stack/write.log",
+        "sha256": "97879547ca16e8464e22ac1761752ac34c98a89134a00b3de8d4b4c16648daa3"
+      },
+      "signal_and_stack": [
+        "Thread 1 \"iEDA\" received signal SIGSEGV, Segmentation fault.",
+        "#0  0x00007f09dd738b69 in duckdb::Value::operator=(duckdb::Value const&) () from /home/zhiyiwang/cs/db/duckdb/sources/v1.5.6/libduckdb.so",
+        "#1  0x00007f09ddd7ad8b in duckdb::UserSettingsMap::TryGetSetting(unsigned long, duckdb::Value&) const () from /home/zhiyiwang/cs/db/duckdb/sources/v1.5.6/libduckdb.so",
+        "#2  0x00007f09ddd7adb0 in duckdb::GlobalUserSettings::TryGetSetting(unsigned long, duckdb::Value&) const () from /home/zhiyiwang/cs/db/duckdb/sources/v1.5.6/libduckdb.so",
+        "#3  0x00007f09ddd39b49 in duckdb::Settings::TryGetSettingInternal(duckdb::DBConfig const&, unsigned long, duckdb::Value&) () from /home/zhiyiwang/cs/db/duckdb/sources/v1.5.6/libduckdb.so",
+        "#4  0x00007f09ddf48295 in duckdb::ColumnDataCheckpointer::DetectBestCompressionMethod() () from /home/zhiyiwang/cs/db/duckdb/sources/v1.5.6/libduckdb.so",
+        "#5  0x00007f09ddf4be9f in duckdb::ColumnDataCheckpointer::WriteToDisk() () from /home/zhiyiwang/cs/db/duckdb/sources/v1.5.6/libduckdb.so",
+        "#6  0x00007f09ddf51818 in duckdb::StandardColumnData::Checkpoint(duckdb::RowGroup const&, duckdb::ColumnCheckpointInfo&, duckdb::BaseStatistics const&) () from /home/zhiyiwang/cs/db/duckdb/sources/v1.5.6/libduckdb.so",
+        "#7  0x00007f09ddf44899 in duckdb::StructColumnData::Checkpoint(duckdb::RowGroup const&, duckdb::ColumnCheckpointInfo&, duckdb::BaseStatistics const&) () from /home/zhiyiwang/cs/db/duckdb/sources/v1.5.6/libduckdb.so",
+        "#8  0x00007f09ddf513da in duckdb::ListColumnData::Checkpoint(duckdb::RowGroup const&, duckdb::ColumnCheckpointInfo&, duckdb::BaseStatistics const&) () from /home/zhiyiwang/cs/db/duckdb/sources/v1.5.6/libduckdb.so",
+        "#9  0x00007f09ddf44899 in duckdb::StructColumnData::Checkpoint(duckdb::RowGroup const&, duckdb::ColumnCheckpointInfo&, duckdb::BaseStatistics const&) () from /home/zhiyiwang/cs/db/duckdb/sources/v1.5.6/libduckdb.so",
+        "#10 0x00007f09ddefc444 in duckdb::ColumnData::Checkpoint(duckdb::RowGroup const&, duckdb::ColumnCheckpointInfo&) () from /home/zhiyiwang/cs/db/duckdb/sources/v1.5.6/libduckdb.so",
+        "#11 0x00007f09ddf5cdae in duckdb::RowGroup::CheckpointColumn(duckdb::RowGroup const&, unsigned long, duckdb::RowGroupWriteInfo&, duckdb::RowGroupWriteData&) () from /home/zhiyiwang/cs/db/duckdb/sources/v1.5.6/libduckdb.so",
+        "#12 0x00007f09ddf5e764 in duckdb::RowGroup::WriteToDisk(duckdb::RowGroupWriter&) () from /home/zhiyiwang/cs/db/duckdb/sources/v1.5.6/libduckdb.so",
+        "#13 0x00007f09ddf81adf in duckdb::CheckpointTask::ExecuteTask() () from /home/zhiyiwang/cs/db/duckdb/sources/v1.5.6/libduckdb.so",
+        "#14 0x00007f09dddcffdb in duckdb::BaseExecutorTask::Execute(duckdb::TaskExecutionMode) () from /home/zhiyiwang/cs/db/duckdb/sources/v1.5.6/libduckdb.so",
+        "#15 0x00007f09dddd1dee in duckdb::TaskExecutor::WorkOnTasks() () from /home/zhiyiwang/cs/db/duckdb/sources/v1.5.6/libduckdb.so",
+        "#16 0x00007f09ddf692fe in duckdb::RowGroupCollection::Checkpoint(duckdb::TableDataWriter&, duckdb::TableStatistics&) () from /home/zhiyiwang/cs/db/duckdb/sources/v1.5.6/libduckdb.so",
+        "#17 0x00007f09ddfaf394 in duckdb::DataTable::Checkpoint(duckdb::TableDataWriter&, duckdb::Serializer&) () from /home/zhiyiwang/cs/db/duckdb/sources/v1.5.6/libduckdb.so",
+        "#18 0x00007f09ddf9cd9a in duckdb::SingleFileCheckpointWriter::WriteTable(duckdb::TableCatalogEntry&, duckdb::Serializer&) () from /home/zhiyiwang/cs/db/duckdb/sources/v1.5.6/libduckdb.so",
+        "#19 0x00007f09ddfc6496 in duckdb::SingleFileCheckpointWriter::CreateCheckpoint() () from /home/zhiyiwang/cs/db/duckdb/sources/v1.5.6/libduckdb.so",
+        "#20 0x00007f09ddfb1bf9 in duckdb::SingleFileStorageManager::CreateCheckpoint(duckdb::QueryContext, duckdb::CheckpointOptions) () from /home/zhiyiwang/cs/db/duckdb/sources/v1.5.6/libduckdb.so",
+        "#21 0x00007f09ddd6670b in duckdb::AttachedDatabase::Close(duckdb::DatabaseCloseAction) () from /home/zhiyiwang/cs/db/duckdb/sources/v1.5.6/libduckdb.so",
+        "#22 0x00007f09ddd6725d in duckdb::DatabaseManager::ResetDatabases() () from /home/zhiyiwang/cs/db/duckdb/sources/v1.5.6/libduckdb.so",
+        "#23 0x00007f09ddd6bbfc in duckdb::DatabaseInstance::~DatabaseInstance() () from /home/zhiyiwang/cs/db/duckdb/sources/v1.5.6/libduckdb.so",
+        "#24 0x00007f09dcd3df2a in std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release_last_use_cold() () from /home/zhiyiwang/cs/db/duckdb/sources/v1.5.6/libduckdb.so",
+        "#25 0x000055ba7fe6fc16 in edadb::DbManagerImpl<(edadb::DbBackendType)2>::~DbManagerImpl () at /usr/include/c++/10/bits/unique_ptr.h:85",
+        "#26 0x00007f09dbd38425 in __run_exit_handlers (status=0, listp=0x7f09dbf0d838 <__exit_funcs>, run_list_atexit=run_list_atexit@entry=true, run_dtors=run_dtors@entry=true) at ./stdlib/exit.c:113",
+        "#27 0x00007f09dbd385a0 in __GI_exit (status=<optimized out>) at ./stdlib/exit.c:143",
+        "#28 0x000055ba7f8a6092 in tcl::CmdFlowExit::exec (this=0x7ffd2c462280) at /home/zhiyiwang/cs/arch/eda/iEDA-EDADB/src/interface/tcl/tcl_flow/tcl_flow.cpp:48",
+        "#29 0x000055ba7fc38633 in CmdProc (clientData=0x7ffd2c462280, interp=0x55ba90fe3d68, objc=-1862386320, objv=0x55ba90fe2e30) at /home/zhiyiwang/cs/arch/eda/iEDA-EDADB/src/utility/tcl/ScriptEngine.cc:404",
+        "#30 0x000055ba8044c262 in TclNRRunCallbacks ()",
+        "#31 0x000055ba8044d549 in TclEvalEx ()",
+        "#32 0x000055ba80502f39 in Tcl_FSEvalFileEx ()",
+        "#33 0x000055ba805114c4 in Tcl_MainEx ()",
+        "#34 0x000055ba7f884dec in main (argc=742793856, argv=0x55ba90fe3d68) at /home/zhiyiwang/cs/arch/eda/iEDA-EDADB/src/utility/tcl/UserShell.cc:56"
+      ],
+      "candidate.db": {
+        "path": "/tmp/storage-block-close-stack-reviewed-v1/stack/candidate.db",
+        "sha256": "d4ffbab357062193a727c0cbabd1b159527c3252649d25765baf681c09bc9119"
+      },
+      "candidate.db.wal": {
+        "path": "/tmp/storage-block-close-stack-reviewed-v1/stack/candidate.db.wal",
+        "sha256": "b28bbe96723cdd435aeee9480c0f1d23ce6ad325c5db2a5923fe468f64795f23"
+      }
+    }
+  }
+}

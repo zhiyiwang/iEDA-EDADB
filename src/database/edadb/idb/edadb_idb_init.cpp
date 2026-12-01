@@ -141,6 +141,10 @@ int initReadDb(const char* edadb_path) {
 
 
 int initWriteDb(const char* edadb_path) {
+    return initWriteDb(edadb_path, false);
+}
+
+int initWriteDb(const char* edadb_path, bool keep_schema_transaction) {
     EDADB_IDB_DEBUG_STREAM << "[EDADB-IDB] initWriteDb path=" << edadb_path << std::endl;
     EDADB_IDB_DEBUG_STREAM << "[EDADB-IDB] core api=DbTableOp primitive-vector target=3077132" << std::endl;
     {
@@ -172,7 +176,8 @@ int initWriteDb(const char* edadb_path) {
         return -1;
     }
 
-    if (!stage_timing::observe("schema.commit", [] { return edadb::commitTransaction(); })) {
+    if (!keep_schema_transaction &&
+        !stage_timing::observe("schema.commit", [] { return edadb::commitTransaction(); })) {
         std::cerr << "Error: failed to commit schema transaction" << std::endl;
         if (!edadb::rollbackTransaction()) {
             std::cerr << "Error: failed to rollback schema transaction" << std::endl;

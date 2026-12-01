@@ -1,0 +1,57 @@
+round	route	phase	ms	canonical_def_sha256
+0	native	native_def_read	75.763	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+0	native	native_def_write	9.036	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+0	sqlite	edadb_write	381.106	
+0	sqlite	edadb_read	125.697	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+0	append	edadb_write	1779.16	
+0	append	edadb_read	173.538	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+0	hybrid	edadb_write	4597.758	
+0	hybrid	edadb_read	173.729	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+1	sqlite	edadb_write	389.434	
+1	sqlite	edadb_read	130.661	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+1	hybrid	edadb_write	4618.673	
+1	hybrid	edadb_read	173.133	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+1	native	native_def_read	76.372	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+1	native	native_def_write	8.548	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+1	append	edadb_write	1778.207	
+1	append	edadb_read	174.228	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+2	hybrid	edadb_write	4597.362	
+2	hybrid	edadb_read	172.767	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+2	append	edadb_write	1797.323	
+2	append	edadb_read	173.862	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+2	sqlite	edadb_write	367.209	
+2	sqlite	edadb_read	126.667	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+2	native	native_def_read	75.85	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+2	native	native_def_write	8.568	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+3	append	edadb_write	1783.608	
+3	append	edadb_read	172.822	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+3	native	native_def_read	76.387	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+3	native	native_def_write	8.604	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+3	hybrid	edadb_write	4555.069	
+3	hybrid	edadb_read	173.22	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+3	sqlite	edadb_write	392.712	
+3	sqlite	edadb_read	126.361	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+4	native	native_def_read	75.659	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+4	native	native_def_write	8.534	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+4	sqlite	edadb_write	372.357	
+4	sqlite	edadb_read	125.635	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+4	append	edadb_write	1789.361	
+4	append	edadb_read	172.758	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+4	hybrid	edadb_write	4596.91	
+4	hybrid	edadb_read	173.078	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+5	sqlite	edadb_write	416.51	
+5	sqlite	edadb_read	134.945	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+5	hybrid	edadb_write	4616.374	
+5	hybrid	edadb_read	173.235	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+5	native	native_def_read	75.193	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+5	native	native_def_write	8.555	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+5	append	edadb_write	1806.803	
+5	append	edadb_read	173.439	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+6	hybrid	edadb_write	4597.39	
+6	hybrid	edadb_read	173.317	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+6	append	edadb_write	1808.337	
+6	append	edadb_read	172.948	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+6	sqlite	edadb_write	425.436	
+6	sqlite	edadb_read	136.63	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+6	native	native_def_read	72.075	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+6	native	native_def_write	8.56	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e

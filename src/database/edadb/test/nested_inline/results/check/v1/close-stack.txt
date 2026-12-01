@@ -1,0 +1,30 @@
+Thread 1 "graph" received signal SIGSEGV, Segmentation fault.
+#0  0x00007fbe0636fb69 in duckdb::Value::operator=(duckdb::Value const&) () from /home/zhiyiwang/cs/db/duckdb/sources/v1.5.6/libduckdb.so
+#1  0x00007fbe069b1d8b in duckdb::UserSettingsMap::TryGetSetting(unsigned long, duckdb::Value&) const () from /home/zhiyiwang/cs/db/duckdb/sources/v1.5.6/libduckdb.so
+#2  0x00007fbe069b1db0 in duckdb::GlobalUserSettings::TryGetSetting(unsigned long, duckdb::Value&) const () from /home/zhiyiwang/cs/db/duckdb/sources/v1.5.6/libduckdb.so
+#3  0x00007fbe06970b49 in duckdb::Settings::TryGetSettingInternal(duckdb::DBConfig const&, unsigned long, duckdb::Value&) () from /home/zhiyiwang/cs/db/duckdb/sources/v1.5.6/libduckdb.so
+#4  0x00007fbe06b7f295 in duckdb::ColumnDataCheckpointer::DetectBestCompressionMethod() () from /home/zhiyiwang/cs/db/duckdb/sources/v1.5.6/libduckdb.so
+#5  0x00007fbe06b82e9f in duckdb::ColumnDataCheckpointer::WriteToDisk() () from /home/zhiyiwang/cs/db/duckdb/sources/v1.5.6/libduckdb.so
+#6  0x00007fbe06b88818 in duckdb::StandardColumnData::Checkpoint(duckdb::RowGroup const&, duckdb::ColumnCheckpointInfo&, duckdb::BaseStatistics const&) () from /home/zhiyiwang/cs/db/duckdb/sources/v1.5.6/libduckdb.so
+#7  0x00007fbe06b33444 in duckdb::ColumnData::Checkpoint(duckdb::RowGroup const&, duckdb::ColumnCheckpointInfo&) () from /home/zhiyiwang/cs/db/duckdb/sources/v1.5.6/libduckdb.so
+#8  0x00007fbe06b93dae in duckdb::RowGroup::CheckpointColumn(duckdb::RowGroup const&, unsigned long, duckdb::RowGroupWriteInfo&, duckdb::RowGroupWriteData&) () from /home/zhiyiwang/cs/db/duckdb/sources/v1.5.6/libduckdb.so
+#9  0x00007fbe06b95764 in duckdb::RowGroup::WriteToDisk(duckdb::RowGroupWriter&) () from /home/zhiyiwang/cs/db/duckdb/sources/v1.5.6/libduckdb.so
+#10 0x00007fbe06bb8adf in duckdb::CheckpointTask::ExecuteTask() () from /home/zhiyiwang/cs/db/duckdb/sources/v1.5.6/libduckdb.so
+#11 0x00007fbe06a06fdb in duckdb::BaseExecutorTask::Execute(duckdb::TaskExecutionMode) () from /home/zhiyiwang/cs/db/duckdb/sources/v1.5.6/libduckdb.so
+#12 0x00007fbe06a08dee in duckdb::TaskExecutor::WorkOnTasks() () from /home/zhiyiwang/cs/db/duckdb/sources/v1.5.6/libduckdb.so
+#13 0x00007fbe06ba02fe in duckdb::RowGroupCollection::Checkpoint(duckdb::TableDataWriter&, duckdb::TableStatistics&) () from /home/zhiyiwang/cs/db/duckdb/sources/v1.5.6/libduckdb.so
+#14 0x00007fbe06be6394 in duckdb::DataTable::Checkpoint(duckdb::TableDataWriter&, duckdb::Serializer&) () from /home/zhiyiwang/cs/db/duckdb/sources/v1.5.6/libduckdb.so
+#15 0x00007fbe06bd3d9a in duckdb::SingleFileCheckpointWriter::WriteTable(duckdb::TableCatalogEntry&, duckdb::Serializer&) () from /home/zhiyiwang/cs/db/duckdb/sources/v1.5.6/libduckdb.so
+#16 0x00007fbe06bfd496 in duckdb::SingleFileCheckpointWriter::CreateCheckpoint() () from /home/zhiyiwang/cs/db/duckdb/sources/v1.5.6/libduckdb.so
+#17 0x00007fbe06be8bf9 in duckdb::SingleFileStorageManager::CreateCheckpoint(duckdb::QueryContext, duckdb::CheckpointOptions) () from /home/zhiyiwang/cs/db/duckdb/sources/v1.5.6/libduckdb.so
+#18 0x00007fbe0699d70b in duckdb::AttachedDatabase::Close(duckdb::DatabaseCloseAction) () from /home/zhiyiwang/cs/db/duckdb/sources/v1.5.6/libduckdb.so
+#19 0x00007fbe0699e25d in duckdb::DatabaseManager::ResetDatabases() () from /home/zhiyiwang/cs/db/duckdb/sources/v1.5.6/libduckdb.so
+#20 0x00007fbe069a2bfc in duckdb::DatabaseInstance::~DatabaseInstance() () from /home/zhiyiwang/cs/db/duckdb/sources/v1.5.6/libduckdb.so
+#21 0x00007fbe05974f2a in std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release_last_use_cold() () from /home/zhiyiwang/cs/db/duckdb/sources/v1.5.6/libduckdb.so
+#22 0x0000563dbf58e116 in edadb::DbManagerImpl<(edadb::DbBackendType)2>::~DbManagerImpl() ()
+#23 0x00007fbe049b3425 in __run_exit_handlers (status=0, listp=0x7fbe04b88838 <__exit_funcs>, run_list_atexit=run_list_atexit@entry=true, run_dtors=run_dtors@entry=true) at ./stdlib/exit.c:113
+#24 0x00007fbe049b35a0 in __GI_exit (status=<optimized out>) at ./stdlib/exit.c:143
+#25 0x00007fbe04997d97 in __libc_start_call_main (main=main@entry=0x563dbf558e20 <main>, argc=argc@entry=33, argv=argv@entry=0x7fff1d48e998) at ../sysdeps/nptl/libc_start_call_main.h:74
+#26 0x00007fbe04997e40 in __libc_start_main_impl (main=0x563dbf558e20 <main>, argc=33, argv=0x7fff1d48e998, init=<optimized out>, fini=<optimized out>, rtld_fini=<optimized out>, stack_end=0x7fff1d48e988) at ../csu/libc-start.c:392
+#27 0x0000563dbf55e8e5 in _start ()
+[Inferior 1 (process 932104) exited normally]

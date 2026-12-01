@@ -1,0 +1,5 @@
+692821 fsync(35</tmp/def-throughput.1PHQie2q/sync/0-duckdb-write-sync.db>) = 0
+692821 fsync(36</tmp/def-throughput.1PHQie2q/sync/0-duckdb-write-sync.db.wal>) = 0
+692821 fsync(36</tmp/def-throughput.1PHQie2q/sync/0-duckdb-write-sync.db.wal>) = 0
+692821 fsync(35</tmp/def-throughput.1PHQie2q/sync/0-duckdb-write-sync.db>) = 0
+692821 fsync(35</tmp/def-throughput.1PHQie2q/sync/0-duckdb-write-sync.db>) = 0

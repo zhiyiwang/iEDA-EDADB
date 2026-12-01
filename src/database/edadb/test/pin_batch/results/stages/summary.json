@@ -1,0 +1,990 @@
+{
+  "filler": {
+    "write": {
+      "ms": {
+        "pairs": [
+          1,
+          2,
+          3
+        ],
+        "median": {
+          "control": 688.855,
+          "candidate": 591.297
+        },
+        "median_control_minus_candidate": 119.26400000000001,
+        "candidate_lower": 3,
+        "control_over_candidate": [
+          1.1941120558326064,
+          1.1649898443590954,
+          1.3644818555483307
+        ],
+        "median_paired_ratio": 1.1941120558326064
+      },
+      "process_peak_rss_kib": {
+        "pairs": [
+          1,
+          2,
+          3
+        ],
+        "median": {
+          "control": 289176,
+          "candidate": 289012
+        },
+        "median_control_minus_candidate": 132,
+        "candidate_lower": 3,
+        "control_over_candidate": [
+          1.0004567284403416,
+          1.0000414353194662,
+          1.0026628942331697
+        ],
+        "median_paired_ratio": 1.0004567284403416
+      },
+      "STAGE.init.ms": {
+        "pairs": [
+          1,
+          2,
+          3
+        ],
+        "median": {
+          "control": 62.375366,
+          "candidate": 62.684452
+        },
+        "median_control_minus_candidate": 0.686591,
+        "candidate_lower": 2,
+        "control_over_candidate": [
+          1.046218047818301,
+          0.9606692385396028,
+          1.0114873562386457
+        ],
+        "median_paired_ratio": 1.0114873562386457
+      },
+      "STAGE.create.ms": {
+        "pairs": [
+          1,
+          2,
+          3
+        ],
+        "median": {
+          "control": 42.704304,
+          "candidate": 42.571472
+        },
+        "median_control_minus_candidate": 0.1328320000000005,
+        "candidate_lower": 2,
+        "control_over_candidate": [
+          1.204429212094849,
+          1.003120211582066,
+          0.9873901448394157
+        ],
+        "median_paired_ratio": 1.003120211582066
+      },
+      "STAGE.write.ms": {
+        "pairs": [
+          1,
+          2,
+          3
+        ],
+        "median": {
+          "control": 583.713392,
+          "candidate": 483.729312
+        },
+        "median_control_minus_candidate": 107.68993100000006,
+        "candidate_lower": 3,
+        "control_over_candidate": [
+          1.2114701855605627,
+          1.2066942761574886,
+          1.4575348017035672
+        ],
+        "median_paired_ratio": 1.2114701855605627
+      },
+      "STAGE.other.ms": {
+        "pairs": [
+          1,
+          2,
+          3
+        ],
+        "median": {
+          "control": 0.001149,
+          "candidate": 0.001238
+        },
+        "median_control_minus_candidate": -0.00020399999999999997,
+        "candidate_lower": 1,
+        "control_over_candidate": [
+          0.6445880452342488,
+          0.8492239467849224,
+          2.021181716833891
+        ],
+        "median_paired_ratio": 0.8492239467849224
+      },
+      "STAGE.command.ms": {
+        "pairs": [
+          1,
+          2,
+          3
+        ],
+        "median": {
+          "control": 688.794211,
+          "candidate": 591.231213
+        },
+        "median_control_minus_candidate": 119.258283,
+        "candidate_lower": 3,
+        "control_over_candidate": [
+          1.1941215457943168,
+          1.165016656520805,
+          1.364508291313805
+        ],
+        "median_paired_ratio": 1.1941215457943168
+      },
+      "DETAIL.adapter.init.ms": {
+        "pairs": [
+          1,
+          2,
+          3
+        ],
+        "median": {
+          "control": 105.080104,
+          "candidate": 105.103492
+        },
+        "median_control_minus_candidate": 0.14745200000000125,
+        "candidate_lower": 2,
+        "control_over_candidate": [
+          1.1100709479757342,
+          0.9774814014766188,
+          1.0014377591581798
+        ],
+        "median_paired_ratio": 1.0014377591581798
+      },
+      "DETAIL.schema.begin.ms": {
+        "pairs": [
+          1,
+          2,
+          3
+        ],
+        "median": {
+          "control": 0.144475,
+          "candidate": 0.144271
+        },
+        "median_control_minus_candidate": 0.00020399999999998197,
+        "candidate_lower": 2,
+        "control_over_candidate": [
+          1.0014140055867082,
+          0.9987912301664491,
+          1.0123164083230525
+        ],
+        "median_paired_ratio": 1.0014140055867082
+      },
+      "DETAIL.schema.tables.ms": {
+        "pairs": [
+          1,
+          2,
+          3
+        ],
+        "median": {
+          "control": 18.908394,
+          "candidate": 18.885061
+        },
+        "median_control_minus_candidate": 0.02785700000000091,
+        "candidate_lower": 2,
+        "control_over_candidate": [
+          1.0014754347294255,
+          0.9970086938030012,
+          1.0015934551430463
+        ],
+        "median_paired_ratio": 1.0014754347294255
+      },
+      "DETAIL.schema.commit.ms": {
+        "pairs": [
+          1,
+          2,
+          3
+        ],
+        "median": {
+          "control": 23.730961,
+          "candidate": 23.541004
+        },
+        "median_control_minus_candidate": 0.1899569999999997,
+        "candidate_lower": 2,
+        "control_over_candidate": [
+          1.369493393435782,
+          1.00806919704869,
+          0.9758967478710302
+        ],
+        "median_paired_ratio": 1.00806919704869
+      },
+      "DETAIL.adapter.transaction.begin.ms": {
+        "pairs": [
+          1,
+          2,
+          3
+        ],
+        "median": {
+          "control": 0.167905,
+          "candidate": 0.169129
+        },
+        "median_control_minus_candidate": -0.0012240000000000029,
+        "candidate_lower": 1,
+        "control_over_candidate": [
+          0.9927629206108947,
+          0.9908395403720062,
+          1.0274431294734603
+        ],
+        "median_paired_ratio": 0.9927629206108947
+      },
+      "DETAIL.adapter.root.Design.ms": {
+        "pairs": [
+          1,
+          2,
+          3
+        ],
+        "median": {
+          "control": 1.417168,
+          "candidate": 1.40583
+        },
+        "median_control_minus_candidate": 0.01133800000000007,
+        "candidate_lower": 3,
+        "control_over_candidate": [
+          1.0065775851211667,
+          1.0080649865204185,
+          1.0488154110107484
+        ],
+        "median_paired_ratio": 1.0080649865204185
+      },
+      "DETAIL.adapter.root.Die.ms": {
+        "pairs": [
+          1,
+          2,
+          3
+        ],
+        "median": {
+          "control": 1.928416,
+          "candidate": 1.924153
+        },
+        "median_control_minus_candidate": 0.004262999999999906,
+        "candidate_lower": 2,
+        "control_over_candidate": [
+          0.9962931368747576,
+          1.0022155202834702,
+          1.0307174054891088
+        ],
+        "median_paired_ratio": 1.0022155202834702
+      },
+      "DETAIL.adapter.root.Row.ms": {
+        "pairs": [
+          1,
+          2,
+          3
+        ],
+        "median": {
+          "control": 1.732873,
+          "candidate": 1.726889
+        },
+        "median_control_minus_candidate": 0.008437000000000028,
+        "candidate_lower": 2,
+        "control_over_candidate": [
+          1.004892614164863,
+          0.9957188910231057,
+          1.006940215045833
+        ],
+        "median_paired_ratio": 1.004892614164863
+      },
+      "DETAIL.adapter.root.TrackGrid.ms": {
+        "pairs": [
+          1,
+          2,
+          3
+        ],
+        "median": {
+          "control": 3.381468,
+          "candidate": 3.361689
+        },
+        "median_control_minus_candidate": 0.013558000000000181,
+        "candidate_lower": 3,
+        "control_over_candidate": [
+          1.0040341033180338,
+          1.0017410284599053,
+          1.0095371701546454
+        ],
+        "median_paired_ratio": 1.0040341033180338
+      },
+      "DETAIL.adapter.root.GCellGrid.ms": {
+        "pairs": [
+          1,
+          2,
+          3
+        ],
+        "median": {
+          "control": 0.64408,
+          "candidate": 0.644515
+        },
+        "median_control_minus_candidate": 0.0009230000000000071,
+        "candidate_lower": 2,
+        "control_over_candidate": [
+          1.0030596650194334,
+          1.001436582583265,
+          0.9969429847304021
+        ],
+        "median_paired_ratio": 1.001436582583265
+      },
+      "DETAIL.adapter.root.Via.ms": {
+        "pairs": [
+          1,
+          2,
+          3
+        ],
+        "median": {
+          "control": 2.734619,
+          "candidate": 2.748691
+        },
+        "median_control_minus_candidate": -0.017117999999999967,
+        "candidate_lower": 1,
+        "control_over_candidate": [
+          0.9937719594096787,
+          0.9914207497925339,
+          1.0103736651373325
+        ],
+        "median_paired_ratio": 0.9937719594096787
+      },
+      "DETAIL.adapter.root.Instance.ms": {
+        "pairs": [
+          1,
+          2,
+          3
+        ],
+        "median": {
+          "control": 40.982906,
+          "candidate": 40.850381
+        },
+        "median_control_minus_candidate": -0.018276999999997656,
+        "candidate_lower": 1,
+        "control_over_candidate": [
+          1.0044307007154825,
+          0.999552586792275,
+          0.9990979310311286
+        ],
+        "median_paired_ratio": 0.999552586792275
+      },
+      "DETAIL.adapter.root.Pin.ms": {
+        "pairs": [
+          1,
+          2,
+          3
+        ],
+        "median": {
+          "control": 186.929499,
+          "candidate": 8.414566
+        },
+        "median_control_minus_candidate": 178.47713800000002,
+        "candidate_lower": 3,
+        "control_over_candidate": [
+          22.229371255062652,
+          22.21498993530979,
+          22.085651791954717
+        ],
+        "median_paired_ratio": 22.21498993530979
+      },
+      "DETAIL.adapter.root.Blockage.ms": {
+        "pairs": [
+          1,
+          2,
+          3
+        ],
+        "median": {
+          "control": 0.000699,
+          "candidate": 0.000623
+        },
+        "median_control_minus_candidate": 0.00014399999999999992,
+        "candidate_lower": 2,
+        "control_over_candidate": [
+          0.957345971563981,
+          1.2594594594594593,
+          1.6918138041733548
+        ],
+        "median_paired_ratio": 1.2594594594594593
+      },
+      "DETAIL.adapter.root.Region.ms": {
+        "pairs": [
+          1,
+          2,
+          3
+        ],
+        "median": {
+          "control": 0.000158,
+          "candidate": 0.000192
+        },
+        "median_control_minus_candidate": -3.400000000000001e-05,
+        "candidate_lower": 0,
+        "control_over_candidate": [
+          0.7526881720430108,
+          0.8229166666666666,
+          0.9504504504504505
+        ],
+        "median_paired_ratio": 0.8229166666666666
+      },
+      "DETAIL.adapter.root.Slot.ms": {
+        "pairs": [
+          1,
+          2,
+          3
+        ],
+        "median": {
+          "control": 0.00026,
+          "candidate": 0.000208
+        },
+        "median_control_minus_candidate": 3.9e-05,
+        "candidate_lower": 3,
+        "control_over_candidate": [
+          1.1989795918367347,
+          1.7067307692307694,
+          1.171171171171171
+        ],
+        "median_paired_ratio": 1.1989795918367347
+      },
+      "DETAIL.adapter.root.Group.ms": {
+        "pairs": [
+          1,
+          2,
+          3
+        ],
+        "median": {
+          "control": 0.000199,
+          "candidate": 0.00014
+        },
+        "median_control_minus_candidate": 5.9000000000000025e-05,
+        "candidate_lower": 3,
+        "control_over_candidate": [
+          1.1654676258992807,
+          1.4966442953020136,
+          1.4214285714285717
+        ],
+        "median_paired_ratio": 1.4214285714285717
+      },
+      "DETAIL.adapter.root.Fill.ms": {
+        "pairs": [
+          1,
+          2,
+          3
+        ],
+        "median": {
+          "control": 0.000327,
+          "candidate": 0.000247
+        },
+        "median_control_minus_candidate": 1.399999999999996e-05,
+        "candidate_lower": 3,
+        "control_over_candidate": [
+          1.0432900432900434,
+          1.0447284345047922,
+          1.493927125506073
+        ],
+        "median_paired_ratio": 1.0447284345047922
+      },
+      "DETAIL.adapter.root.SpecialNet.ms": {
+        "pairs": [
+          1,
+          2,
+          3
+        ],
+        "median": {
+          "control": 18.684531,
+          "candidate": 18.733636
+        },
+        "median_control_minus_candidate": -0.04116000000000142,
+        "candidate_lower": 1,
+        "control_over_candidate": [
+          0.9977973600107498,
+          0.9973787790047804,
+          1.0067447722193141
+        ],
+        "median_paired_ratio": 0.9977973600107498
+      },
+      "DETAIL.adapter.root.Net.ms": {
+        "pairs": [
+          1,
+          2,
+          3
+        ],
+        "median": {
+          "control": 40.866262,
+          "candidate": 40.779321
+        },
+        "median_control_minus_candidate": 0.038865999999998735,
+        "candidate_lower": 3,
+        "control_over_candidate": [
+          1.003804440124822,
+          1.0008073699902946,
+          1.0009503492752432
+        ],
+        "median_paired_ratio": 1.0009503492752432
+      },
+      "DETAIL.adapter.transaction.commit.ms": {
+        "pairs": [
+          1,
+          2,
+          3
+        ],
+        "median": {
+          "control": 284.453253,
+          "candidate": 362.939629
+        },
+        "median_control_minus_candidate": -71.03711199999998,
+        "candidate_lower": 1,
+        "control_over_candidate": [
+          0.8172167627976445,
+          0.7837481230246146,
+          1.015495294400409
+        ],
+        "median_paired_ratio": 0.8172167627976445
+      }
+    },
+    "read": {
+      "ms": {
+        "pairs": [
+          1,
+          2,
+          3
+        ],
+        "median": {
+          "control": 172.782,
+          "candidate": 174.362
+        },
+        "median_control_minus_candidate": -2.0859999999999843,
+        "candidate_lower": 1,
+        "control_over_candidate": [
+          0.9773402461545521,
+          0.988071002127319,
+          1.0097205914138672
+        ],
+        "median_paired_ratio": 0.988071002127319
+      },
+      "process_peak_rss_kib": {
+        "pairs": [
+          1,
+          2,
+          3
+        ],
+        "median": {
+          "control": 284896,
+          "candidate": 284916
+        },
+        "median_control_minus_candidate": -124,
+        "candidate_lower": 1,
+        "control_over_candidate": [
+          1.0005194513470637,
+          0.9995647778963329,
+          0.999088218378712
+        ],
+        "median_paired_ratio": 0.9995647778963329
+      },
+      "STAGE.init.ms": {
+        "pairs": [
+          1,
+          2,
+          3
+        ],
+        "median": {
+          "control": 45.605958,
+          "candidate": 47.935608
+        },
+        "median_control_minus_candidate": -0.7717950000000044,
+        "candidate_lower": 1,
+        "control_over_candidate": [
+          0.95048422041502,
+          0.9840470037265721,
+          1.0011296579567106
+        ],
+        "median_paired_ratio": 0.9840470037265721
+      },
+      "STAGE.create.ms": {
+        "pairs": [
+          1,
+          2,
+          3
+        ],
+        "median": {
+          "control": 0.0,
+          "candidate": 0.0
+        },
+        "median_control_minus_candidate": 0.0,
+        "candidate_lower": 0
+      },
+      "STAGE.read.ms": {
+        "pairs": [
+          1,
+          2,
+          3
+        ],
+        "median": {
+          "control": 120.405833,
+          "candidate": 121.616726
+        },
+        "median_control_minus_candidate": -1.2940260000000023,
+        "candidate_lower": 1,
+        "control_over_candidate": [
+          0.9876704294769455,
+          0.989367070671791,
+          1.0119221189979521
+        ],
+        "median_paired_ratio": 0.989367070671791
+      },
+      "STAGE.other.ms": {
+        "pairs": [
+          1,
+          2,
+          3
+        ],
+        "median": {
+          "control": 0.000466,
+          "candidate": 0.000496
+        },
+        "median_control_minus_candidate": 4.7000000000000004e-05,
+        "candidate_lower": 2,
+        "control_over_candidate": [
+          1.1121718377088305,
+          0.6039933444259568,
+          1.495967741935484
+        ],
+        "median_paired_ratio": 1.1121718377088305
+      },
+      "STAGE.command.ms": {
+        "pairs": [
+          1,
+          2,
+          3
+        ],
+        "median": {
+          "control": 167.914287,
+          "candidate": 169.552753
+        },
+        "median_control_minus_candidate": -2.0660589999999956,
+        "candidate_lower": 1,
+        "control_over_candidate": [
+          0.9771575280762324,
+          0.9878524120560768,
+          1.0089693468505054
+        ],
+        "median_paired_ratio": 0.9878524120560768
+      },
+      "DETAIL.adapter.helper_init.ms": {
+        "pairs": [
+          1,
+          2,
+          3
+        ],
+        "median": {
+          "control": 9.8e-05,
+          "candidate": 7.3e-05
+        },
+        "median_control_minus_candidate": 1.799999999999999e-05,
+        "candidate_lower": 3,
+        "control_over_candidate": [
+          1.4848484848484846,
+          1.1636363636363636,
+          1.1506849315068493
+        ],
+        "median_paired_ratio": 1.1636363636363636
+      },
+      "DETAIL.adapter.init.ms": {
+        "pairs": [
+          1,
+          2,
+          3
+        ],
+        "median": {
+          "control": 45.605202,
+          "candidate": 47.93502
+        },
+        "median_control_minus_candidate": -0.7719009999999997,
+        "candidate_lower": 1,
+        "control_over_candidate": [
+          0.9504801082799174,
+          0.9840445709650841,
+          1.0011305557807477
+        ],
+        "median_paired_ratio": 0.9840445709650841
+      },
+      "DETAIL.adapter.root.Design.ms": {
+        "pairs": [
+          1,
+          2,
+          3
+        ],
+        "median": {
+          "control": 2.026937,
+          "candidate": 2.034366
+        },
+        "median_control_minus_candidate": -0.009387999999999952,
+        "candidate_lower": 1,
+        "control_over_candidate": [
+          0.9953897339570059,
+          0.9890982124766652,
+          1.0078112787964408
+        ],
+        "median_paired_ratio": 0.9953897339570059
+      },
+      "DETAIL.adapter.root.Die.ms": {
+        "pairs": [
+          1,
+          2,
+          3
+        ],
+        "median": {
+          "control": 2.127541,
+          "candidate": 2.126346
+        },
+        "median_control_minus_candidate": -0.007064999999999877,
+        "candidate_lower": 1,
+        "control_over_candidate": [
+          0.9966773986924048,
+          0.9885644694240926,
+          1.0046214309612784
+        ],
+        "median_paired_ratio": 0.9966773986924048
+      },
+      "DETAIL.adapter.root.Row.ms": {
+        "pairs": [
+          1,
+          2,
+          3
+        ],
+        "median": {
+          "control": 1.864559,
+          "candidate": 1.884644
+        },
+        "median_control_minus_candidate": -0.027386999999999828,
+        "candidate_lower": 1,
+        "control_over_candidate": [
+          0.985120797349526,
+          0.9855244282870653,
+          1.0030384975567652
+        ],
+        "median_paired_ratio": 0.9855244282870653
+      },
+      "DETAIL.adapter.root.TrackGrid.ms": {
+        "pairs": [
+          1,
+          2,
+          3
+        ],
+        "median": {
+          "control": 2.623258,
+          "candidate": 2.633714
+        },
+        "median_control_minus_candidate": -0.009777999999999842,
+        "candidate_lower": 1,
+        "control_over_candidate": [
+          0.9962873721292441,
+          0.9960053595992677,
+          1.0002820418914486
+        ],
+        "median_paired_ratio": 0.9962873721292441
+      },
+      "DETAIL.adapter.root.GCellGrid.ms": {
+        "pairs": [
+          1,
+          2,
+          3
+        ],
+        "median": {
+          "control": 2.227173,
+          "candidate": 2.217292
+        },
+        "median_control_minus_candidate": 0.004408999999999885,
+        "candidate_lower": 2,
+        "control_over_candidate": [
+          1.0019884616009078,
+          0.9974561693044728,
+          1.0094965764629167
+        ],
+        "median_paired_ratio": 1.0019884616009078
+      },
+      "DETAIL.adapter.root.Via.ms": {
+        "pairs": [
+          1,
+          2,
+          3
+        ],
+        "median": {
+          "control": 4.626958,
+          "candidate": 4.599905
+        },
+        "median_control_minus_candidate": 0.027053000000000438,
+        "candidate_lower": 2,
+        "control_over_candidate": [
+          0.9959825597876845,
+          1.005881208416261,
+          1.0265792052909135
+        ],
+        "median_paired_ratio": 1.005881208416261
+      },
+      "DETAIL.adapter.root.Region.ms": {
+        "pairs": [
+          1,
+          2,
+          3
+        ],
+        "median": {
+          "control": 0.640715,
+          "candidate": 0.639834
+        },
+        "median_control_minus_candidate": -7.199999999996098e-05,
+        "candidate_lower": 1,
+        "control_over_candidate": [
+          0.9998872173384545,
+          0.995350376257558,
+          1.0017832750369626
+        ],
+        "median_paired_ratio": 0.9998872173384545
+      },
+      "DETAIL.adapter.root.Instance.ms": {
+        "pairs": [
+          1,
+          2,
+          3
+        ],
+        "median": {
+          "control": 39.714489,
+          "candidate": 40.248015
+        },
+        "median_control_minus_candidate": -0.5335260000000019,
+        "candidate_lower": 1,
+        "control_over_candidate": [
+          0.9812471513861165,
+          0.9867440419111352,
+          1.0120058936100391
+        ],
+        "median_paired_ratio": 0.9867440419111352
+      },
+      "DETAIL.adapter.root.Pin.ms": {
+        "pairs": [
+          1,
+          2,
+          3
+        ],
+        "median": {
+          "control": 7.557117,
+          "candidate": 7.602905
+        },
+        "median_control_minus_candidate": -0.051290999999999976,
+        "candidate_lower": 1,
+        "control_over_candidate": [
+          0.9923502105543616,
+          0.9932537628709026,
+          1.0041799622415806
+        ],
+        "median_paired_ratio": 0.9932537628709026
+      },
+      "DETAIL.adapter.root.Blockage.ms": {
+        "pairs": [
+          1,
+          2,
+          3
+        ],
+        "median": {
+          "control": 1.032671,
+          "candidate": 1.029766
+        },
+        "median_control_minus_candidate": 0.0029049999999999354,
+        "candidate_lower": 3,
+        "control_over_candidate": [
+          1.0028210292435369,
+          1.0006197763955393,
+          1.0094169393777217
+        ],
+        "median_paired_ratio": 1.0028210292435369
+      },
+      "DETAIL.adapter.root.Slot.ms": {
+        "pairs": [
+          1,
+          2,
+          3
+        ],
+        "median": {
+          "control": 0.686675,
+          "candidate": 0.690733
+        },
+        "median_control_minus_candidate": -0.003490000000000104,
+        "candidate_lower": 1,
+        "control_over_candidate": [
+          1.0032433333918507,
+          0.9941250816161962,
+          0.9950309179418032
+        ],
+        "median_paired_ratio": 0.9950309179418032
+      },
+      "DETAIL.adapter.root.Group.ms": {
+        "pairs": [
+          1,
+          2,
+          3
+        ],
+        "median": {
+          "control": 0.625514,
+          "candidate": 0.627295
+        },
+        "median_control_minus_candidate": 0.001715000000000022,
+        "candidate_lower": 2,
+        "control_over_candidate": [
+          1.0027492830222555,
+          0.9910915052843499,
+          1.0037478379390876
+        ],
+        "median_paired_ratio": 1.0027492830222555
+      },
+      "DETAIL.adapter.root.Fill.ms": {
+        "pairs": [
+          1,
+          2,
+          3
+        ],
+        "median": {
+          "control": 0.711058,
+          "candidate": 0.722764
+        },
+        "median_control_minus_candidate": -0.0013139999999999263,
+        "candidate_lower": 1,
+        "control_over_candidate": [
+          1.0013327127211815,
+          0.998181979179926,
+          0.9775968477479298
+        ],
+        "median_paired_ratio": 0.998181979179926
+      },
+      "DETAIL.adapter.root.SpecialNet.ms": {
+        "pairs": [
+          1,
+          2,
+          3
+        ],
+        "median": {
+          "control": 19.435133,
+          "candidate": 19.452445
+        },
+        "median_control_minus_candidate": -0.1865780000000008,
+        "candidate_lower": 1,
+        "control_over_candidate": [
+          0.9899286696351024,
+          0.9904912471700352,
+          1.0052101469331736
+        ],
+        "median_paired_ratio": 0.9904912471700352
+      },
+      "DETAIL.adapter.root.Net.ms": {
+        "pairs": [
+          1,
+          2,
+          3
+        ],
+        "median": {
+          "control": 34.512167,
+          "candidate": 34.929195
+        },
+        "median_control_minus_candidate": -0.42931600000000003,
+        "candidate_lower": 1,
+        "control_over_candidate": [
+          0.9877089638052065,
+          0.9872682150061354,
+          1.0192020159297301
+        ],
+        "median_paired_ratio": 0.9877089638052065
+      }
+    }
+  }
+}

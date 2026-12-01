@@ -1,0 +1,87 @@
+{
+  "physical_checks": [
+    {
+      "fixture": "iPL_filler_result",
+      "round": 6,
+      "counts": {
+        "iNetSD": 677,
+        "iNetSD__io_pin_name_list_sd___edadb_primitive_vector": 54,
+        "iNetSD__instance_pin_list_sd_iNetPinRef": 1730,
+        "iNetSD__wire_list_sd_iRegWireSD": 677,
+        "iNetSD__wire_list_sd_iRegWireSD__segment_list_sd_iRegWireSegSD": 8997,
+        "iNetSD__wire_list_sd_iRegWireSD__segment_list_sd_iRegWireSegSD__via_ref_list_sd_iRegViaRef": 3716,
+        "iNetSD__wire_list_sd_iRegWireSD__segment_list_sd_iRegWireSegSD__point_list_sd_iCoordSD": 14256,
+        "iNetSD__wire_list_sd_iRegWireSD__segment_list_sd_iRegWireSegSD__virtual_point_index_list_sd___edadb_primitive_vector": 0
+      },
+      "total": 30107,
+      "all_fields_and_multiplicities": "PASS",
+      "original_product_checked": true,
+      "original_product_sha256": "9422f83ff212bae31a7f6aa53dca9f44da769351524ad277522f9e98dac2cfa8"
+    },
+    {
+      "fixture": "iRT_result",
+      "round": 6,
+      "counts": {
+        "iNetSD": 677,
+        "iNetSD__io_pin_name_list_sd___edadb_primitive_vector": 54,
+        "iNetSD__instance_pin_list_sd_iNetPinRef": 1730,
+        "iNetSD__wire_list_sd_iRegWireSD": 677,
+        "iNetSD__wire_list_sd_iRegWireSD__segment_list_sd_iRegWireSegSD": 8997,
+        "iNetSD__wire_list_sd_iRegWireSD__segment_list_sd_iRegWireSegSD__via_ref_list_sd_iRegViaRef": 3716,
+        "iNetSD__wire_list_sd_iRegWireSD__segment_list_sd_iRegWireSegSD__point_list_sd_iCoordSD": 14256,
+        "iNetSD__wire_list_sd_iRegWireSD__segment_list_sd_iRegWireSegSD__virtual_point_index_list_sd___edadb_primitive_vector": 0
+      },
+      "total": 30107,
+      "all_fields_and_multiplicities": "PASS",
+      "original_product_checked": false,
+      "original_product_sha256": null
+    },
+    {
+      "fixture": "net",
+      "round": 1,
+      "counts": {
+        "iNetSD": 678,
+        "iNetSD__io_pin_name_list_sd___edadb_primitive_vector": 55,
+        "iNetSD__instance_pin_list_sd_iNetPinRef": 1730,
+        "iNetSD__wire_list_sd_iRegWireSD": 677,
+        "iNetSD__wire_list_sd_iRegWireSD__segment_list_sd_iRegWireSegSD": 8997,
+        "iNetSD__wire_list_sd_iRegWireSD__segment_list_sd_iRegWireSegSD__via_ref_list_sd_iRegViaRef": 3717,
+        "iNetSD__wire_list_sd_iRegWireSD__segment_list_sd_iRegWireSegSD__point_list_sd_iCoordSD": 14257,
+        "iNetSD__wire_list_sd_iRegWireSD__segment_list_sd_iRegWireSegSD__virtual_point_index_list_sd___edadb_primitive_vector": 2
+      },
+      "total": 30113,
+      "all_fields_and_multiplicities": "PASS",
+      "original_product_checked": false,
+      "original_product_sha256": null
+    }
+  ],
+  "diagnostic_fixtures": {
+    "edge": {
+      "net": {
+        "path": "/tmp/ordered-paths-multi.rrZiklOU/net.def",
+        "sha256": "60f528e53c3f4e593414942c62de58ea8a87a2de6e3d749166c671abd2d3c24f",
+        "canonical": "0f99e8f8c4841e5da36d2cfee3e5e5a62e10c75886485292ec9d231c6ef376e2",
+        "graph": "GRAPH\t1785\t3717\t2",
+        "nets": 678,
+        "dependencies": "094c635632d3b8dc149d4f315a248bf9ff586470afc87103a4b9541210f17883",
+        "backlinks": "91eb6b30e883f5e0be1a4f7f0137de74fd50263349c5b8827d1aa5f7bad44430"
+      }
+    },
+    "empty": {
+      "dependencies": {
+        "path": "/tmp/net-snapshot.kmugNOI9/formal-v2/iPL_filler_result/dependencies.def",
+        "sha256": "58070db3ac453a1167b8e723f6d38e5bcbdb7a8718dd14282c9ab58758dc0321",
+        "canonical": "fb63fc630efcbcba16bcf29024ee53731249836025f6c9cf6aa83f0a0490ad20",
+        "graph": "GRAPH\t0\t0\t0",
+        "nets": 0,
+        "dependencies": "58070db3ac453a1167b8e723f6d38e5bcbdb7a8718dd14282c9ab58758dc0321",
+        "backlinks": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "negative_control": {
+    "change": "disposable copy: UPDATE Net SET xtalk = xtalk + 1 WHERE ord=0",
+    "expected": "audit exit nonzero",
+    "observed": "ValueError: physical record difference in iNetSD"
+  }
+}

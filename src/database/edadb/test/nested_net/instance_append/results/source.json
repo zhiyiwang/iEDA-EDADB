@@ -1,0 +1,33 @@
+{
+  "ieda_head": "071d1e7fd5f7af2f19192903f9e273293017db2f",
+  "core_gitlink": "03b43ee471467e8318510500d980721cddb8596b",
+  "core_checkout": "03b43ee471467e8318510500d980721cddb8596b",
+  "work": "/tmp/instance-appender.H5p9D1tX",
+  "source_and_evidence_sha256": {
+    "src/database/manager/builder/def_builder/duckdb_instance_append.h": "f1a108f2ea3f5ce765d8efed5599d872e2f54e17fdf8e824c485aaf051f9aa58",
+    "src/database/manager/builder/def_builder/def_write_edadb.cpp": "c240d906454edc5e201ecbe0266b13f3b8c76c75b7cb9986b7dc40c52b3a8a13",
+    "src/database/edadb/test/nested_net/build_command.py": "46b78944fb9727f9da1fd21d82768b8067cd03eb6036e3c24c6d6821802b70e1",
+    "src/database/edadb/test/nested_net/snapshot.cpp": "f3e61c80def8a1a788dff14cada9aced11b61317ecc80ffd653f2c9bcf708589",
+    "src/database/edadb/test/nested_net/store.cpp": "5a49b272c67507f776baccac48f6e9934fddd75c3b4226c07b2eb28029ae8800",
+    "src/database/edadb/test/nested_net/command_compare.py": "1bfa2382ed3b43bec08c313df365ef968e0b4511adfad230f2a2d4a5dafd7add",
+    "src/database/edadb/test/nested_net/instance_append/diagnose.py": "253a981f7b0531359debd448b00e866d9fdff273851f3710a2bada111f6f5fd2",
+    "src/database/edadb/test/nested_net/instance_append/summarize.py": "aa8397d9bc872d6962c9ab14117b56c8f07222d0f4c45a59f28ccc2ae46be27a",
+    "/tmp/instance-appender.H5p9D1tX/release/def_write_edadb.cpp": "d331d5fc7514352bfc23684600167455d6ad5da5dff6915028d109d345bf0dab",
+    "/tmp/instance-appender.H5p9D1tX/release/def_read_edadb.cpp": "676af500c9a8ce8b2aa230e7309feb58b886e6af89e6f9009629da52fd568878",
+    "/tmp/net-first.hVmLU1vu/candidate/store.o": "03b15fc50c67a4df5bb955e230e8cccdd75b83edee0f17eee8015904c4e34cab",
+    "/tmp/instance-appender.H5p9D1tX/diag/stages.tsv": "b755faab575bd06710c5c97aa7b65b1f44b4c98844b2371f63527737e02c242a",
+    "/tmp/instance-appender.H5p9D1tX/checks/audit.json": "a5814217bc67b7f80e0f53576b8cecb6214e781cfe3acc863a541adbf13750a3"
+  },
+  "rss_kib": {
+    "0": [
+      295388,
+      295616,
+      295312
+    ],
+    "1": [
+      293600,
+      292776,
+      293848
+    ]
+  }
+}

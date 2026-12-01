@@ -1,0 +1,193 @@
+{
+  "status": "PASS",
+  "output_sha256": {
+    "samples.tsv": "0dbe5c07387646999ce4a270af882a9ca434a5c9b4561a0de964931e7bcdd0f7",
+    "summary.json": "eed5b0d9467609752f7db86e7e6c219b1e764e1b3fdd03cd45780c49238bf4ce",
+    "schema.json": "e5b5158c55e45b11d12b915b1d2fab5505c84d0f8a79563c1666f6f9557a0fe3",
+    "stages.tsv": "ba093cd81122d2a643505a5f6bc398710998921fc829e361f873f824c608173d"
+  },
+  "host": "cherry13",
+  "cpu": 2,
+  "mode": "stages",
+  "duckdb_threads": 1,
+  "read_mode": "ordered",
+  "warmup_pairs_per_design": 0,
+  "measured_pairs_per_design": 3,
+  "ms_scope": "Synchronous Tcl command only",
+  "rss_scope": "Whole iEDA process peak KiB",
+  "inputs": {
+    "filler": {
+      "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/design/sky130_gcd/result/iPL_filler_result.def",
+      "sha256": "b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e",
+      "native_export_sha256": "b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e"
+    }
+  },
+  "nested_root_on_create": "iNetSD",
+  "instance_window": 128,
+  "binaries": {
+    "control": {
+      "path": "/tmp/instance-window-duck-v1/iEDA",
+      "sha256": "42c5486ff41172255c298a4042bd58f8db7b6a093393509bbe485fc70eb68fed"
+    },
+    "candidate": {
+      "path": "/tmp/net-window-duck-v2/iEDA",
+      "sha256": "acbe87178231963c2a23aa9af111eb2bd4ea2a46298b68bff722f108c7a2764b"
+    }
+  },
+  "duck_sql": {
+    "path": "/tmp/ieda-compare.LaZAQ4aa/duck-sql",
+    "sha256": "a6647b32062527b5ae3c4c1730a493215fefeecee2943917f343a0f3135acdf6"
+  },
+  "drivers_and_lefs": [
+    {
+      "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/edadb/performance/benchmark.tcl",
+      "sha256": "3c980c473568778644cb2b0b1c47aa8d1fd2e466b1d933a579157075b2039b7f"
+    },
+    {
+      "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/design/sky130_gcd/script/DB_script/db_path_setting.tcl",
+      "sha256": "2a3d11ac65ab26c8af2a9b4b8c22cf29e8dd7f946577b76815d70a07077626c3"
+    },
+    {
+      "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/design/sky130_gcd/script/DB_script/db_init_lef.tcl",
+      "sha256": "08d9b4040209c67f2803dce2274679c493da18fd40542c3b42030bd29b08d265"
+    },
+    {
+      "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_fd_sc_hs.tlef",
+      "sha256": "d7009fddb01fa25da59518d2f9faae3a370b22765ddcdec740e7f1f1d7565f2d"
+    },
+    {
+      "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_fd_sc_hs_merged.lef",
+      "sha256": "bcf8e2f0c90417b4002d2b96b348e63c806d69f6d44b9a465e0c830215b67a5a"
+    },
+    {
+      "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__com_bus_slice_10um.lef",
+      "sha256": "c065383d90d03b51ef668b7365d22d6f21ae166e48b9edf9e3fb84dcceb270aa"
+    },
+    {
+      "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__com_bus_slice_1um.lef",
+      "sha256": "9ac6a3eb359dd01736c8b61e9cce85916b6b98f019b1e5a70afd233a4544dc02"
+    },
+    {
+      "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__com_bus_slice_20um.lef",
+      "sha256": "73ef9cd0bc842387651cd23f2fdcf67a5d02cd54dafc4e0a68149aa845b9c9e3"
+    },
+    {
+      "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__com_bus_slice_5um.lef",
+      "sha256": "f9a57aa9d08c810aa00210d83a2b6f1af4399066bb913ed8f97ee94775b4aae3"
+    },
+    {
+      "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__connect_vcchib_vccd_and_vswitch_vddio_slice_20um.lef",
+      "sha256": "a3ee8e1a7ffc85fdc66e746be38c504d48cfe56494d9df5033723250f4e0d75c"
+    },
+    {
+      "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__corner_pad.lef",
+      "sha256": "1b9662f541e766c11c8b49a433a8323d58520a5e0f7e79dfe17adf8db09d2c9a"
+    },
+    {
+      "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__disconnect_vccd_slice_5um.lef",
+      "sha256": "30285b1654c3979da37a4f91464b297004695aa895892facd0a9ee7d476543f0"
+    },
+    {
+      "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__disconnect_vdda_slice_5um.lef",
+      "sha256": "1653a1cee8113a1d1d9714675afd6ea655bd833daba3c5ae3cdde061e28fd63e"
+    },
+    {
+      "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__gpiov2_pad_wrapped.lef",
+      "sha256": "3f8d9d1ffcebc30905b097f04bf15f4f639bda87bc01acf5c6ace07067f8ae86"
+    },
+    {
+      "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__vccd_hvc_pad.lef",
+      "sha256": "461a54b32e681c19b07858d747fea8a5671c7d1a2f7e786adcd16452d0bdf041"
+    },
+    {
+      "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__vccd_lvc_pad.lef",
+      "sha256": "83c327e195be7f3231cde50401fb88e67aa7f74649ce0196b9be390988251368"
+    },
+    {
+      "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__vdda_hvc_pad.lef",
+      "sha256": "dc028ce17aa6c6f7c4f777349d53ed73a7e152a0ba240ae87f8de8dbafbf147a"
+    },
+    {
+      "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__vdda_lvc_pad.lef",
+      "sha256": "133fde41c2246ab14830e4f503403b0c7bd472ccadeafca950b700181ea4025b"
+    },
+    {
+      "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__vddio_hvc_pad.lef",
+      "sha256": "37810952fe28c0a032157f6f3724a9d6b833177c99efc2258529a5597b664dc1"
+    },
+    {
+      "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__vddio_lvc_pad.lef",
+      "sha256": "b8173aa10f3e8865c6969b32f5b401250bcd84f2d337680a34ffa3afdc2e40fc"
+    },
+    {
+      "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__vssa_hvc_pad.lef",
+      "sha256": "5315bf0b16ef2de1ac1f2289c1cab7a8064c871875c6a393c38d72ecd59040c4"
+    },
+    {
+      "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__vssa_lvc_pad.lef",
+      "sha256": "3eae3394979f79194b117913693a2bafe1688bf016df38935b7be28e34e4f0a9"
+    },
+    {
+      "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__vssd_hvc_pad.lef",
+      "sha256": "14ee0e64390b7adf42c92becb3b33491dc74b2ce43a0382b926a7c2d65b6aa40"
+    },
+    {
+      "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__vssd_lvc_pad.lef",
+      "sha256": "609570f315a358cf06e81ae8d77dfa54be1d1e7b9453b8eb7f710e0f5e2c2b9f"
+    },
+    {
+      "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__vssio_hvc_pad.lef",
+      "sha256": "b2443f861b604a78f47ca73bc0baeddcdbc134ec1fefa5db76a1b58839a17452"
+    },
+    {
+      "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__vssio_lvc_pad.lef",
+      "sha256": "bcffae369c900b7f8d5e222163feffc59b30da24561dd2d3f9753558a41a334e"
+    },
+    {
+      "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_fd_io__top_xres4v2.lef",
+      "sha256": "796daa30ea00d37ca9a4b72ff927e6efa4ff3c10af5abe6c83bece4b551deb1a"
+    },
+    {
+      "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130io_fill.lef",
+      "sha256": "8c398d048875934de75cd3c0054b8049390c4d33afee84b9ca72b4acac58df83"
+    },
+    {
+      "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_sram_1rw1r_128x256_8.lef",
+      "sha256": "42f81fdaaf205a3f8c7f0584baafbe14e1476e9cc57ec64d5ee6876b52c6e0f9"
+    },
+    {
+      "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_sram_1rw1r_44x64_8.lef",
+      "sha256": "d7b002a00fb84d9b141740265e58daa9f2b235763585b104746fc9230c4de706"
+    },
+    {
+      "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_sram_1rw1r_64x256_8.lef",
+      "sha256": "c9595eb37f760421fb3854d199ded5e8ae484f8e9cf71242e90212f9bbc3ccd9"
+    },
+    {
+      "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_sram_1rw1r_80x64_8.lef",
+      "sha256": "04be2587d50423b211e1472bf7ca3f1e86431a75c11bb0f1b89a92071b55e2aa"
+    },
+    {
+      "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/src/database/edadb/test/instance_window/time_pairs.py",
+      "sha256": "23abe0068f1571c409a9fa36f2c0a9f570a107e01ef9de8e7c885c4491fd4a63"
+    },
+    {
+      "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/src/database/edadb/test/net_window/time_pairs.py",
+      "sha256": "7a998c98fb49693c86aea519093bf54305d63da2ce90b9f890763884815d635e"
+    }
+  ],
+  "provenance": [
+    {
+      "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/src/database/edadb/test/instance_window/results/formal/manifest.json",
+      "sha256": "706ba59c53532526a678626221839239b6dac682d97530cf59ab0672ba7a20a4"
+    },
+    {
+      "path": "/tmp/net-window-duck-v2/build.json",
+      "sha256": "3b1b80ddd9e65917dc01f0c5a3e25ded430814205e5723d23de0fff5c22d89c0"
+    },
+    {
+      "path": "/tmp/net-window-check-v1/manifest.json",
+      "sha256": "bd823f62e8fcde22b95b8f89e0c7ceccc15121dc3cc8d9926bc9db8af15ad147"
+    }
+  ]
+}

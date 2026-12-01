@@ -1,0 +1,88 @@
+{
+  "phase": "timing",
+  "status": "PASS",
+  "hashes": {
+    "native": "de00f3c2306292c1a7c557948dcce302d4911c042b5bbb267ffa32683f80edf3",
+    "sqlite": "7cb13938db7fb70ef7691f950b865c2aaf2453a4327002eff82d5d6463349a88",
+    "duckdb": "a6edf634785e8a2ceddcc5a2732cb3653836dd6866723d05fc223b0cbfcd9859",
+    "candidate": "7e35b3c1fc8ed4430d548d89aa34b31295a260941cd80ddd40d44424a975ac81"
+  },
+  "paths": {
+    "native": "/tmp/ieda-compare.LaZAQ4aa/bin-native/iEDA",
+    "sqlite": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/bin-release/iEDA",
+    "duckdb": "/tmp/edadb-sky130-duckdb-20261117/bin/iEDA",
+    "candidate": "/tmp/ieda-core-relational.c96GGbgb/final-fp64/iEDA"
+  },
+  "input": "b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e",
+  "driver": "3c980c473568778644cb2b0b1c47aa8d1fd2e466b1d933a579157075b2039b7f",
+  "cpu": 2,
+  "duck_threads": 1,
+  "result": {
+    "write": {
+      "median_ms": {
+        "native": 8.539,
+        "sqlite": 450.903,
+        "duckdb": 25050.681,
+        "candidate": 7313.538
+      },
+      "candidate_over_baseline": {
+        "native": [
+          861.1253973860826,
+          857.720998017955,
+          854.9387516102588,
+          860.6913407821229,
+          852.2369813095098
+        ],
+        "sqlite": [
+          16.196733873110926,
+          16.74551467943786,
+          16.19044894356436,
+          13.283099256906887,
+          17.530618215934286
+        ],
+        "duckdb": [
+          0.2929146111985758,
+          0.29360795804328593,
+          0.29184379737755134,
+          0.295055967413637,
+          0.28941249142089187
+        ]
+      }
+    },
+    "read": {
+      "median_ms": {
+        "native": 72.459,
+        "sqlite": 126.603,
+        "duckdb": 270.189,
+        "candidate": 271.407
+      },
+      "candidate_over_baseline": {
+        "native": [
+          3.612417222946198,
+          3.695853172406156,
+          3.766298465210513,
+          3.580537974683544,
+          3.741136366772934
+        ],
+        "sqlite": [
+          2.150458730121035,
+          2.109096940830786,
+          2.138241550460884,
+          2.089763125086577,
+          2.1440695393571247
+        ],
+        "duckdb": [
+          1.0060698757878987,
+          0.9882637709159142,
+          1.007367624024764,
+          0.9746352493584337,
+          1.0020626864457842
+        ]
+      }
+    }
+  },
+  "raw_directory": "/tmp/ieda-core-relational.c96GGbgb/paired-fp64",
+  "files_sha256": {
+    "samples.tsv": "ce395cfe0e6a9cd7ce6cf21aa3e70e8f0cbd8fb8153c6ebaf82505178ca9f07f"
+  }
+}

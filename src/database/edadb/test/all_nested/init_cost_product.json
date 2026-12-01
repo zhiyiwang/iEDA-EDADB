@@ -1,0 +1,198 @@
+[
+  {
+    "index": 1,
+    "design": "filler",
+    "original": {
+      "path": "/tmp/cost-now-1221/1-filler/design.db",
+      "sha256": "c8900474aeaae4e762ff8333b49081c0c806eeeadd3b9118d1f1dee2f20f9bec"
+    },
+    "db": {
+      "path": "/tmp/init-cost-APwSNd0J/filler.db",
+      "sha256": "c8900474aeaae4e762ff8333b49081c0c806eeeadd3b9118d1f1dee2f20f9bec"
+    },
+    "log": {
+      "path": "/tmp/init-cost-APwSNd0J/1/read.log",
+      "sha256": "0f10a12ab987e3c43fbc70465691d3d9832914da8966a56e591382ba269869c9"
+    },
+    "probe": {
+      "path": "/tmp/init-cost-APwSNd0J/probe.so",
+      "sha256": "8394301165cf62918f3bea0f6b4794c82f54b6887db10dbd23259348cf5b7412"
+    },
+    "clocks": {
+      "launch_ns": 1913412701235036,
+      "setup_cpu": 2,
+      "timed_cpu": 2,
+      "ready_observed_ns": 1913422886633392,
+      "pinned_threads": 1,
+      "barrier_ns": 1913422886815317,
+      "release_ns": 1913422886819927,
+      "exit_ns": 1913423059124289,
+      "launch_to_exit_ms": 10357.889253,
+      "release_to_exit_ms": 172.304362,
+      "peak_rss_kib": 285068
+    },
+    "records": [
+      "EDADB_BENCH_CONFIG\tduckdb\tthreads\t1",
+      "EDADB_STAGE\tread\tinit\tns\t40771475",
+      "EDADB_STAGE\tread\tcreate\tns\t0",
+      "EDADB_STAGE\tread\tread\tns\t105044262",
+      "EDADB_STAGE\tread\tother\tns\t537",
+      "EDADB_STAGE\tread\tcommand\tns\t145816274",
+      "EDADB_DETAIL\tread\tadapter.helper_init\tns\t121\t1",
+      "EDADB_DETAIL\tread\tadapter.init\tns\t40770537\t1",
+      "EDADB_PERF\tedadb_read\t150448",
+      "INIT_SOURCE\t/tmp/init-cost-APwSNd0J/filler.db\t/home/zhiyiwang/cs/db/duckdb/sources/v1.5.6/libduckdb.so\t1",
+      "INIT_CALL\topen\t1913422887740918\t1913422924198011",
+      "INIT_CALL\tconnection\t1913422924200428\t1913422924224167",
+      "INIT_CALL\tset\t1913422924239187\t1913422926616590",
+      "INIT_CALL\tverify\t1913422926625901\t1913422927444606"
+    ]
+  },
+  {
+    "index": 2,
+    "design": "routed_irt",
+    "original": {
+      "path": "/tmp/cost-now-1221/2-routed_irt/design.db",
+      "sha256": "2c0e0af3babf1a5c29e587ab8ded84d55c19e12b74431392cea108687470a664"
+    },
+    "db": {
+      "path": "/tmp/init-cost-APwSNd0J/routed_irt.db",
+      "sha256": "2c0e0af3babf1a5c29e587ab8ded84d55c19e12b74431392cea108687470a664"
+    },
+    "log": {
+      "path": "/tmp/init-cost-APwSNd0J/2/read.log",
+      "sha256": "2ee1d9b5426331b355c313ec02b2b8d55046f25898ddc671838c9a5cce2fbaf2"
+    },
+    "probe": {
+      "path": "/tmp/init-cost-APwSNd0J/probe.so",
+      "sha256": "8394301165cf62918f3bea0f6b4794c82f54b6887db10dbd23259348cf5b7412"
+    },
+    "clocks": {
+      "launch_ns": 1913423186019860,
+      "setup_cpu": 2,
+      "timed_cpu": 2,
+      "ready_observed_ns": 1913433448234015,
+      "pinned_threads": 1,
+      "barrier_ns": 1913433448472063,
+      "release_ns": 1913433448480152,
+      "exit_ns": 1913433604198129,
+      "launch_to_exit_ms": 10418.178269,
+      "release_to_exit_ms": 155.717977,
+      "peak_rss_kib": 285156
+    },
+    "records": [
+      "EDADB_BENCH_CONFIG\tduckdb\tthreads\t1",
+      "EDADB_STAGE\tread\tinit\tns\t41256409",
+      "EDADB_STAGE\tread\tcreate\tns\t0",
+      "EDADB_STAGE\tread\tread\tns\t88759008",
+      "EDADB_STAGE\tread\tother\tns\t627",
+      "EDADB_STAGE\tread\tcommand\tns\t130016044",
+      "EDADB_DETAIL\tread\tadapter.helper_init\tns\t88\t1",
+      "EDADB_DETAIL\tread\tadapter.init\tns\t41255547\t1",
+      "EDADB_PERF\tedadb_read\t133813",
+      "INIT_SOURCE\t/tmp/init-cost-APwSNd0J/routed_irt.db\t/home/zhiyiwang/cs/db/duckdb/sources/v1.5.6/libduckdb.so\t1",
+      "INIT_CALL\topen\t1913433449407394\t1913433486219255",
+      "INIT_CALL\tconnection\t1913433486222373\t1913433486247518",
+      "INIT_CALL\tset\t1913433486263375\t1913433488743249",
+      "INIT_CALL\tverify\t1913433488752561\t1913433489597838"
+    ]
+  },
+  {
+    "index": 3,
+    "design": "filler",
+    "original": {
+      "path": "/tmp/cost-now-1221/1-filler/design.db",
+      "sha256": "c8900474aeaae4e762ff8333b49081c0c806eeeadd3b9118d1f1dee2f20f9bec"
+    },
+    "db": {
+      "path": "/tmp/init-cost-APwSNd0J/filler.db",
+      "sha256": "c8900474aeaae4e762ff8333b49081c0c806eeeadd3b9118d1f1dee2f20f9bec"
+    },
+    "log": {
+      "path": "/tmp/init-cost-APwSNd0J/3/read.log",
+      "sha256": "0cda747787e1cdf8b66eabdfde2da6dabaec02ab22d96454dd7b9c261b92d4cf"
+    },
+    "probe": {
+      "path": "/tmp/init-cost-APwSNd0J/probe.so",
+      "sha256": "8394301165cf62918f3bea0f6b4794c82f54b6887db10dbd23259348cf5b7412"
+    },
+    "clocks": {
+      "launch_ns": 1913433717327710,
+      "setup_cpu": 2,
+      "timed_cpu": 2,
+      "ready_observed_ns": 1913443943642322,
+      "pinned_threads": 1,
+      "barrier_ns": 1913443943827158,
+      "release_ns": 1913443943831576,
+      "exit_ns": 1913444116715222,
+      "launch_to_exit_ms": 10399.387512,
+      "release_to_exit_ms": 172.883646,
+      "peak_rss_kib": 284320
+    },
+    "records": [
+      "EDADB_BENCH_CONFIG\tduckdb\tthreads\t1",
+      "EDADB_STAGE\tread\tinit\tns\t41193584",
+      "EDADB_STAGE\tread\tcreate\tns\t0",
+      "EDADB_STAGE\tread\tread\tns\t104910960",
+      "EDADB_STAGE\tread\tother\tns\t602",
+      "EDADB_STAGE\tread\tcommand\tns\t146105146",
+      "EDADB_DETAIL\tread\tadapter.helper_init\tns\t139\t1",
+      "EDADB_DETAIL\tread\tadapter.init\tns\t41192728\t1",
+      "EDADB_PERF\tedadb_read\t150756",
+      "INIT_SOURCE\t/tmp/init-cost-APwSNd0J/filler.db\t/home/zhiyiwang/cs/db/duckdb/sources/v1.5.6/libduckdb.so\t1",
+      "INIT_CALL\topen\t1913443944765628\t1913443981556059",
+      "INIT_CALL\tconnection\t1913443981558457\t1913443981582715",
+      "INIT_CALL\tset\t1913443981600473\t1913443984028032",
+      "INIT_CALL\tverify\t1913443984037494\t1913443984856162"
+    ]
+  },
+  {
+    "index": 4,
+    "design": "filler",
+    "original": {
+      "path": "/tmp/cost-now-1221/1-filler/design.db",
+      "sha256": "c8900474aeaae4e762ff8333b49081c0c806eeeadd3b9118d1f1dee2f20f9bec"
+    },
+    "db": {
+      "path": "/tmp/init-cost-APwSNd0J/filler.db",
+      "sha256": "c8900474aeaae4e762ff8333b49081c0c806eeeadd3b9118d1f1dee2f20f9bec"
+    },
+    "log": {
+      "path": "/tmp/init-cost-APwSNd0J/4/read.log",
+      "sha256": "a0bc423b265d75a94b9f35c5a0d95dd2b495c8f82d3ceb408ca48bc784ed4ec7"
+    },
+    "probe": {
+      "path": "/tmp/init-cost-APwSNd0J/probe.so",
+      "sha256": "8394301165cf62918f3bea0f6b4794c82f54b6887db10dbd23259348cf5b7412"
+    },
+    "clocks": {
+      "launch_ns": 1913444229101563,
+      "setup_cpu": 2,
+      "timed_cpu": 2,
+      "ready_observed_ns": 1913454556055415,
+      "pinned_threads": 1,
+      "barrier_ns": 1913454556329802,
+      "release_ns": 1913454556334254,
+      "exit_ns": 1913454729008453,
+      "launch_to_exit_ms": 10499.90689,
+      "release_to_exit_ms": 172.674199,
+      "peak_rss_kib": 284472
+    },
+    "records": [
+      "EDADB_BENCH_CONFIG\tduckdb\tthreads\t1",
+      "EDADB_STAGE\tread\tinit\tns\t40872933",
+      "EDADB_STAGE\tread\tcreate\tns\t0",
+      "EDADB_STAGE\tread\tread\tns\t104956111",
+      "EDADB_STAGE\tread\tother\tns\t390",
+      "EDADB_STAGE\tread\tcommand\tns\t145829434",
+      "EDADB_DETAIL\tread\tadapter.helper_init\tns\t121\t1",
+      "EDADB_DETAIL\tread\tadapter.init\tns\t40872002\t1",
+      "EDADB_PERF\tedadb_read\t150508",
+      "INIT_SOURCE\t/tmp/init-cost-APwSNd0J/filler.db\t/home/zhiyiwang/cs/db/duckdb/sources/v1.5.6/libduckdb.so\t1",
+      "INIT_CALL\topen\t1913454557258067\t1913454593789764",
+      "INIT_CALL\tconnection\t1913454593792129\t1913454593815240",
+      "INIT_CALL\tset\t1913454593829865\t1913454596233048",
+      "INIT_CALL\tverify\t1913454596241972\t1913454597050346"
+    ]
+  }
+]

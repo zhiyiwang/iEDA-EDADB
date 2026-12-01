@@ -1,0 +1,18 @@
+{
+  "fixture": "physical",
+  "round": 4,
+  "counts": {
+    "iNetSD": 677,
+    "iNetSD__io_pin_name_list_sd___edadb_primitive_vector": 54,
+    "iNetSD__instance_pin_list_sd_iNetPinRef": 1730,
+    "iNetSD__wire_list_sd_iRegWireSD": 677,
+    "iNetSD__wire_list_sd_iRegWireSD__segment_list_sd_iRegWireSegSD": 8997,
+    "iNetSD__wire_list_sd_iRegWireSD__segment_list_sd_iRegWireSegSD__via_ref_list_sd_iRegViaRef": 3716,
+    "iNetSD__wire_list_sd_iRegWireSD__segment_list_sd_iRegWireSegSD__point_list_sd_iCoordSD": 14256,
+    "iNetSD__wire_list_sd_iRegWireSD__segment_list_sd_iRegWireSegSD__virtual_point_index_list_sd___edadb_primitive_vector": 0
+  },
+  "total": 30107,
+  "all_fields_and_multiplicities": "PASS",
+  "original_product_checked": true,
+  "original_product_sha256": "9422f83ff212bae31a7f6aa53dca9f44da769351524ad277522f9e98dac2cfa8"
+}

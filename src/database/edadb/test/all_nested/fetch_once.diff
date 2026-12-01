@@ -1,0 +1,77 @@
+--- a/include/edadb/backend/duckdb/DbStatement4Duckdb.h
++++ b/include/edadb/backend/duckdb/DbStatement4Duckdb.h
+@@ -168,13 +168,23 @@
+     }
+     template <typename T>
+     std::enable_if_t<std::is_arithmetic_v<T>, bool> fetchColumn(int index, T *value) {
++        bool present;
++        return fetchNullableColumn(index, value, present) && (present || fail("NULL fetched as a value"));
++    }
++    bool fetchColumn(int index, std::string *value) {
++        bool present;
++        return fetchNullableColumn(index, value, present) && (present || fail("NULL fetched as a string"));
++    }
++    template <typename T>
++    bool fetchNullableColumn(int index, T *value, bool &present) {
+         // sqlite3_column_* counterpart: read a typed cell at (column, row).
+         // Range-check integral conversions before changing the caller's value.
+         if (!value || !validColumn(index)) return fail("column is not readable");
+         try {
+             const auto cell = chunk->GetValue(index, row);
+-            if (cell.IsNull()) return fail("NULL fetched as a value");
+-            if constexpr (std::is_same_v<T, bool>) *value = cell.GetValue<bool>();
++            present = !cell.IsNull();
++            if (!present) return true;
++            if constexpr (std::is_same_v<T, std::string> || std::is_same_v<T, bool>) *value = cell.GetValue<T>();
+             else if constexpr (std::is_floating_point_v<T>) {
+                 if constexpr (std::is_same_v<T, float>) *value = cell.GetValue<float>();
+                 else *value = static_cast<T>(cell.GetValue<double>());
+@@ -191,15 +201,6 @@
+             return true;
+         } catch (const std::exception &e) { return fail(e.what()); }
+     }
+-    bool fetchColumn(int index, std::string *value) {
+-        if (!value || !validColumn(index)) return fail("column is not readable");
+-        try {
+-            const auto cell = chunk->GetValue(index, row);
+-            if (cell.IsNull()) return fail("NULL fetched as a string");
+-            *value = cell.GetValue<std::string>();
+-            return true;
+-        } catch (const std::exception &e) { return fail(e.what()); }
+-    }
+ 
+ private:
+     // sqlite3_bind_* is represented by a 1-based bind API over this 0-based array.
+--- a/include/edadb/backend/duckdb/DbTableOpSelect4Duckdb.h
++++ b/include/edadb/backend/duckdb/DbTableOpSelect4Duckdb.h
+@@ -100,20 +100,16 @@
+         using TypeTrait = TypeInfoTrait<DefType>;
+         CppType* cpp_val_ptr = TypeTrait::getCppPtr2Fetch(elem);
+ 
+-        const bool not_null = !this->dbstmt.fetchNull(read_idx);
+-        if (not_null) {
+-            if constexpr (std::is_enum_v<CppType>) {
+-                using U = std::underlying_type_t<CppType>;
+-                U tmp{};
+-                if (!this->dbstmt.fetchColumn(read_idx, &tmp)) {
+-                    status = -1;
+-                } else {
+-                    *cpp_val_ptr = static_cast<CppType>(tmp);
+-                }
+-            } else {
+-                if (!this->dbstmt.fetchColumn(read_idx, cpp_val_ptr)) {
+-                    status = -1;
+-                }
++        bool not_null = true;
++        if constexpr (std::is_enum_v<CppType>) {
++            using U = std::underlying_type_t<CppType>;
++            U tmp{};
++            if (!this->dbstmt.fetchNullableColumn(read_idx, &tmp, not_null)) {
++                status = -1;
++            } else if (not_null) {
++                *cpp_val_ptr = static_cast<CppType>(tmp);
+             }
++        } else if (!this->dbstmt.fetchNullableColumn(read_idx, cpp_val_ptr, not_null)) {
++            status = -1;
+         }
+         ++read_idx;

@@ -1,0 +1,22 @@
+Internal ctest changing into directory: /tmp/def-engine.PdZuqgpJ/core-tests
+Test project /tmp/def-engine.PdZuqgpJ/core-tests
+    Start  3: DbManagerLifecycle
+    Start  9: DbSqliteTextKey
+    Start 15: DbTableOpQueryGeneric
+    Start 17: DbTableOpReuse
+    Start 18: DbTableOpSelect
+    Start 25: DbDeepForeignKeys
+    Start 26: DbOrderedReadAll
+    Start 24: DbChildReadTraversal
+1/8 Test  #9: DbSqliteTextKey ..................   Passed    0.04 sec
+2/8 Test #24: DbChildReadTraversal .............   Passed    0.00 sec
+3/8 Test #25: DbDeepForeignKeys ................   Passed    0.14 sec
+4/8 Test #26: DbOrderedReadAll .................   Passed    0.13 sec
+5/8 Test  #3: DbManagerLifecycle ...............   Passed    4.94 sec
+6/8 Test #17: DbTableOpReuse ...................   Passed   19.77 sec
+7/8 Test #18: DbTableOpSelect ..................   Passed  112.70 sec
+8/8 Test #15: DbTableOpQueryGeneric ............   Passed  136.91 sec
+
+100% tests passed, 0 tests failed out of 8
+
+Total Test time (real) = 136.92 sec

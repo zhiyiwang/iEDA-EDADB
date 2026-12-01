@@ -1,0 +1,144 @@
+{
+  "status": "PASS",
+  "identity": {
+    "control": {
+      "path": "/tmp/all-nested-snapshot-v1/iEDA",
+      "sha256": "f28957bdccb572e4c8a20f3bb515f5380090b6633c99eacdbd032229f9f0cff0"
+    },
+    "candidate": {
+      "path": "/tmp/fetch-once.o4fDgCtr/capped/iEDA",
+      "sha256": "e1684547654b59912bc6170b77bc5dcb7567151f6ba6215c9e18605e8dccb49c"
+    },
+    "graph": {
+      "path": "/tmp/fetch-once.o4fDgCtr/capped/graph",
+      "sha256": "d6e1287a3404740eff1c015d818d0054a96f2d90d0ece4595d0821a19b1abd7a"
+    },
+    "build": {
+      "path": "/tmp/fetch-once.o4fDgCtr/capped/build.json",
+      "sha256": "8d594b6e31b66f807a9416e6d3ee77c06cbf786d9534aa2f6671e901210d063e"
+    },
+    "patch": "3d2752d1c62462de7fd27ac751ecfc4bd65b50e996d31b7402905e476d992b6f",
+    "gate": {
+      "path": "/tmp/all-nested-candidate-check-v3/manifest.json",
+      "sha256": "fa5ebcb2e4d76dcf1d5374c1dbb04af565ab6ed6cb697a9b8a8684b21d0b0739"
+    },
+    "inputs": {
+      "filler": {
+        "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/design/sky130_gcd/result/iPL_filler_result.def",
+        "sha256": "b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e",
+        "native_export_sha256": "b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e",
+        "def_bytes": 726155
+      },
+      "routed_irt": {
+        "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/design/sky130_gcd/result/iRT_result.def",
+        "sha256": "f9eb71174bcb296eec2d83b1152c5bb975816432ddf828b1f9a16cfb87085143",
+        "native_export_sha256": "25b0c2d5ec93463ef0c2b935ee86086a2602bd97a666c71843bc6f373dab8960",
+        "def_bytes": 616168
+      }
+    },
+    "db": {
+      "filler": {
+        "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/src/database/edadb/test/all_nested/bench-work/bench-timing-v1-b4/filler-1-all-single-1/design.db",
+        "sha256": "c8900474aeaae4e762ff8333b49081c0c806eeeadd3b9118d1f1dee2f20f9bec"
+      },
+      "routed_irt": {
+        "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/src/database/edadb/test/all_nested/bench-work/bench-timing-v1-b4/routed_irt-1-all-single-1/design.db",
+        "sha256": "2c0e0af3babf1a5c29e587ab8ded84d55c19e12b74431392cea108687470a664"
+      }
+    }
+  },
+  "gate": {
+    "path": "/tmp/fetch-once.o4fDgCtr/gate/gate.json",
+    "sha256": "add92e4f0ee1e8ba47c6d214dbd0c05e0b146dcf4406fdd08b97b20fa6eb1e1e"
+  },
+  "rounds": 4,
+  "cpu": 2,
+  "staging": [
+    0,
+    4
+  ],
+  "coordinator": 6,
+  "driver": {
+    "path": "/tmp/fetch-once.o4fDgCtr/pairs/read.tcl",
+    "sha256": "15c377674e49380a4c0f29c32c61455679385d75b587778d394de111663aed1b"
+  },
+  "runner": {
+    "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/src/database/edadb/test/all_nested/fetch_once.py",
+    "sha256": "9e050b59c9911ac495f9b6ef41b62c996a187c522b912944d7fa47f4d63e804a"
+  },
+  "warmup_pairs_per_fixture": 1,
+  "summary": {
+    "filler": {
+      "tcl_ms": {
+        "control": 149.79399999999998,
+        "candidate": 145.42200000000003,
+        "paired_ratios": [
+          0.9706653676504936,
+          0.9770157267864197,
+          0.9607295737949005,
+          0.9709612571878904
+        ],
+        "paired_median": 0.970813312419192,
+        "wins": 4
+      },
+      "release_to_exit_ms": {
+        "control": 171.758669,
+        "candidate": 167.188316,
+        "paired_ratios": [
+          0.9714851467882455,
+          0.9811698171853842,
+          0.9633894676844078,
+          0.9753025959271174
+        ],
+        "paired_median": 0.9733938713576815,
+        "wins": 4
+      }
+    },
+    "routed_irt": {
+      "tcl_ms": {
+        "control": 131.6135,
+        "candidate": 129.48450000000003,
+        "paired_ratios": [
+          0.9788105589352745,
+          0.9925136202101945,
+          0.9901150210682155,
+          0.9762455137173794
+        ],
+        "paired_median": 0.984462790001745,
+        "wins": 4
+      },
+      "release_to_exit_ms": {
+        "control": 153.0722755,
+        "candidate": 151.211759,
+        "paired_ratios": [
+          0.9847724655045031,
+          0.990795127936789,
+          0.9936896492813199,
+          0.9764021373415148
+        ],
+        "paired_median": 0.9877837967206461,
+        "wins": 4
+      }
+    }
+  },
+  "instance_diagnostic": {
+    "filler": {
+      "control_ms": 40.682468,
+      "candidate_ms": 36.279235,
+      "ratio": 0.8917658338722223
+    },
+    "routed_irt": {
+      "control_ms": 24.148643,
+      "candidate_ms": 22.10453,
+      "ratio": 0.9153528833897623
+    }
+  },
+  "stages": {
+    "path": "/tmp/fetch-once.o4fDgCtr/pairs/stages.tsv",
+    "sha256": "f33f9345e3dc355d62c290a49b4bc5d197f1cf2b2c337668dee6fb063f78f889"
+  },
+  "samples": {
+    "path": "/tmp/fetch-once.o4fDgCtr/pairs/samples.tsv",
+    "sha256": "65fd615d7e6e447afa92bb7ada25cc9228fe60ca624c08189206bfcbc758f59f"
+  }
+}

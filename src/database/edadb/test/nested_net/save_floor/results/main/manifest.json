@@ -1,0 +1,29 @@
+{
+  "host": "cherry13",
+  "kernel": "5.15.0-202-generic",
+  "cpu": 2,
+  "cpu_model": "Intel(R) Xeon(R) CPU E5-2650 v3 @ 2.30GHz",
+  "filesystem": "/tmp   /dev/sdb3[/tmp] ext4   rw,nosuid,nodev,relatime",
+  "work": "/tmp/save-floor-main.PooHeCTD/main",
+  "input": "/tmp/net-first.hVmLU1vu/whole/4-native-native.def",
+  "payload_bytes": 726155,
+  "duckdb": "v1.5.6",
+  "sqlite_verifier": "3.37.2",
+  "warmups": 1,
+  "measured_rounds": 8,
+  "started_utc": "2026-11-30T09:57:47.722372+00:00",
+  "git_head": "071d1e7fd5f7af2f19192903f9e273293017db2f",
+  "sha256": {
+    "/tmp/save-floor.YGXM62nV/save": "08653d23307a8ae792a5b09bb3e934a7888750b56f7f7285685a156f9fb9d2de",
+    "/tmp/net-identity.WmD1Nx/duck-sql": "486d965df12ee2077509ea08ee3239a6d5e0fd1ec3dd2e0b44f7dffec1be105d",
+    "/home/zhiyiwang/cs/db/duckdb/sources/v1.5.6/libduckdb.so": "3f4962cdd266eab2b479a5b5a4a6d063d279b2954ae814ed00385d553b747633",
+    "/usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6": "f5a7fc236f80f3185608d14e9f4dea3e3fd647582e123e8a00f253629fe16830",
+    "/tmp/net-first.hVmLU1vu/whole/4-native-native.def": "b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e",
+    "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/src/database/edadb/test/nested_net/save_floor/save.cpp": "4ff997a3e603bc8c5cf9fae3e5361ea466a67ae6afa831d3a0af143da2867600",
+    "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/src/database/edadb/test/nested_net/save_floor/run.py": "8f177c9a9f1ef4d7ef269d074330733804593df22d274980ab847109adfc0462",
+    "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/src/database/edadb/test/nested_net/save_floor/verify.py": "abd3edd9e48bf5d923ca0a6159deb52eea546501d7507171f76dbd6fa90ce010",
+    "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/src/database/edadb/test/nested_net/first-write/commands.tsv": "be766770ebbf93c2aae3ae4899069def5b991a6a24ab8d42c69239f7a9f47ab2"
+  },
+  "finished_utc": "2026-11-30T09:57:54.051767+00:00",
+  "samples_sha256": "25ec5debfb84acaca7c645b7658720ae5cb74647ecbe2b266fc89a36345bb0c5"
+}

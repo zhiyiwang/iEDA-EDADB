@@ -1,0 +1,14 @@
+[OUTPUT] 
+Internal ctest changing into directory: /tmp/edadb-nested-unit
+
+[HANDLER_OUTPUT] 
+Test project /tmp/edadb-nested-unit
+
+    Start 4: DbDuckdbNestedRoot
+    Start 1: DbDuckdbAppenderContract
+1/2 Test #1: DbDuckdbAppenderContract .........   Passed    0.70 sec
+2/2 Test #4: DbDuckdbNestedRoot ...............   Passed    1.62 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =   1.65 sec

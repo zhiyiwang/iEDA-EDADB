@@ -1,0 +1,17 @@
+scope	phase	reference	median_ms	candidate	paired_speedup	min	max	wins	at_least_1.5	pairs
+net	write	sqlite	367.747	nested-single	1.2969	1.1599	1.4657	8	0	8
+net	write	duckdb	604.488	nested-single	2.1733	2.0371	2.5002	8	8	8
+net	write	nested	349.284	nested-single	1.2559	1.2074	1.2959	8	0	8
+net	write	nested-single	281.939	nested-single	1.0000	1.0000	1.0000	0	0	8
+whole	write	native	8.516	hybrid	0.0019	0.0019	0.0019	0	0	4
+whole	write	sqlite	403.440	hybrid	0.0889	0.0805	0.0955	0	0	4
+whole	write	duckdb	24812.022	hybrid	5.4409	5.4231	5.4832	4	4	4
+whole	write	hybrid	4560.279	hybrid	1.0000	1.0000	1.0000	0	0	4
+net	read	sqlite	89.806	nested-single	1.3447	1.3175	1.3767	8	0	8
+net	read	duckdb	163.102	nested-single	2.4366	2.3716	2.4788	8	8	8
+net	read	nested	66.594	nested-single	0.9975	0.9843	1.0220	3	0	8
+net	read	nested-single	66.740	nested-single	1.0000	1.0000	1.0000	0	0	8
+whole	read	native	75.178	hybrid	0.4290	0.3238	0.4380	0	0	4
+whole	read	sqlite	126.244	hybrid	0.7198	0.5639	0.7374	0	0	4
+whole	read	duckdb	268.062	hybrid	1.5291	1.1992	1.5604	4	3	4
+whole	read	hybrid	175.269	hybrid	1.0000	1.0000	1.0000	0	0	4

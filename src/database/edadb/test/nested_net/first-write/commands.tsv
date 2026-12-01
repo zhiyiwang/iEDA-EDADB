@@ -1,0 +1,41 @@
+round	route	phase	ms	canonical_def_sha256
+0	native	native_def_read	72.325	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+0	native	native_def_write	8.52	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+0	sqlite	edadb_write	356.883	
+0	sqlite	edadb_read	128.084	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+0	hybrid	edadb_write	4620.633	
+0	hybrid	edadb_read	172.954	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+0	duckdb	edadb_write	25077.104	
+0	duckdb	edadb_read	271.364	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+1	sqlite	edadb_write	367.458	
+1	sqlite	edadb_read	125.727	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+1	duckdb	edadb_write	24811.626	
+1	duckdb	edadb_read	268.187	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+1	native	native_def_read	75.297	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+1	native	native_def_write	8.483	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+1	hybrid	edadb_write	4566.159	
+1	hybrid	edadb_read	178.191	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+2	duckdb	edadb_write	24808.5	
+2	duckdb	edadb_read	268.487	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+2	hybrid	edadb_write	4524.485	
+2	hybrid	edadb_read	172.062	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+2	sqlite	edadb_write	388.227	
+2	sqlite	edadb_read	126.877	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+2	native	native_def_read	75.371	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+2	native	native_def_write	8.513	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+3	hybrid	edadb_write	4588.408	
+3	hybrid	edadb_read	223.439	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+3	native	native_def_read	72.34	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+3	native	native_def_write	8.526	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+3	duckdb	edadb_write	24883.414	
+3	duckdb	edadb_read	267.937	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+3	sqlite	edadb_write	438.134	
+3	sqlite	edadb_read	125.99	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+4	native	native_def_read	75.06	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+4	native	native_def_write	8.519	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+4	sqlite	edadb_write	418.654	
+4	sqlite	edadb_read	126.499	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+4	hybrid	edadb_write	4554.4	
+4	hybrid	edadb_read	172.346	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e
+4	duckdb	edadb_write	24812.419	
+4	duckdb	edadb_read	267.695	b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e

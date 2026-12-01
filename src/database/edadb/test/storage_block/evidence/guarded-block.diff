@@ -1,0 +1,28 @@
+--- a/include/edadb/backend/duckdb/DbManager4Duckdb.h
++++ b/include/edadb/backend/duckdb/DbManager4Duckdb.h
+@@ -1,6 +1,7 @@
+ #pragma once
+ 
+ #include <duckdb.hpp>
++#include <cstdlib>
+ #include <memory>
+ #include <string>
+ #include "edadb/DbManager.h"
+@@ -30,7 +31,16 @@
+         try {
+             if (std::string(duckdb::DuckDB::LibraryVersion()) != "v1.5.6")
+                 return fail("EDADB relational backend requires DuckDB v1.5.6");
+-            auto candidate = std::make_unique<duckdb::DuckDB>(path.c_str());
++            std::unique_ptr<duckdb::DuckDB> candidate;
++            if (const char *size = std::getenv("EDADB_DUCKDB_BLOCK_SIZE")) {
++                if (std::string(size) != "65536" && std::string(size) != "262144")
++                    return fail("EDADB_DUCKDB_BLOCK_SIZE must be 65536 or 262144 bytes");
++                duckdb::DBConfig config;
++                config.SetOptionByName("default_block_size", duckdb::Value(size));
++                candidate = std::make_unique<duckdb::DuckDB>(path.c_str(), &config);
++            } else {
++                candidate = std::make_unique<duckdb::DuckDB>(path.c_str());
++            }
+             auto session = std::make_shared<duckdb::Connection>(*candidate);
+             database = std::move(candidate);
+             connection = std::move(session);

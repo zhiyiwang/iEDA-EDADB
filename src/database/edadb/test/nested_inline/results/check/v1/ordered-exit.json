@@ -1,0 +1,12 @@
+{
+  "process_exit": -11,
+  "signal": "SIGSEGV",
+  "session_markers": 1,
+  "log": {
+    "path": "/tmp/nested-inline-v1-close-receipt-fpbjbjic/ordered.log",
+    "sha256": "c571f6b12d6abcbb69b2c83c1e4ab7c6bee9d5e6d90f8aa3a1196612cabee2a8"
+  },
+  "tcl_ok": 1,
+  "after_flush_injection": null,
+  "last_observed_flush": null
+}

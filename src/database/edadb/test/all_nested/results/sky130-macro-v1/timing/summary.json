@@ -1,0 +1,114 @@
+[
+  {
+    "fixture": "filler",
+    "role": "native",
+    "command": "read",
+    "full_ms": 74.325,
+    "data_ms": null
+  },
+  {
+    "fixture": "filler",
+    "role": "native",
+    "command": "write",
+    "full_ms": 9.8005,
+    "data_ms": null
+  },
+  {
+    "fixture": "filler",
+    "role": "sqlite",
+    "command": "read",
+    "full_ms": 128.15949999999998,
+    "data_ms": 123.575413
+  },
+  {
+    "fixture": "filler",
+    "role": "sqlite",
+    "command": "write",
+    "full_ms": 408.9775,
+    "data_ms": 215.077018
+  },
+  {
+    "fixture": "filler",
+    "role": "rel",
+    "command": "read",
+    "full_ms": 253.5555,
+    "data_ms": 201.628938
+  },
+  {
+    "fixture": "filler",
+    "role": "rel",
+    "command": "write",
+    "full_ms": 3910.746,
+    "data_ms": 3396.9104079999997
+  },
+  {
+    "fixture": "filler",
+    "role": "all",
+    "command": "read",
+    "full_ms": 144.844,
+    "data_ms": 100.756397
+  },
+  {
+    "fixture": "filler",
+    "role": "all",
+    "command": "write",
+    "full_ms": 403.671,
+    "data_ms": 99.96777999999998
+  },
+  {
+    "fixture": "routed_irt",
+    "role": "native",
+    "command": "read",
+    "full_ms": 64.116,
+    "data_ms": null
+  },
+  {
+    "fixture": "routed_irt",
+    "role": "native",
+    "command": "write",
+    "full_ms": 8.6515,
+    "data_ms": null
+  },
+  {
+    "fixture": "routed_irt",
+    "role": "sqlite",
+    "command": "read",
+    "full_ms": 116.263,
+    "data_ms": 112.75512
+  },
+  {
+    "fixture": "routed_irt",
+    "role": "sqlite",
+    "command": "write",
+    "full_ms": 419.366,
+    "data_ms": 216.859002
+  },
+  {
+    "fixture": "routed_irt",
+    "role": "rel",
+    "command": "read",
+    "full_ms": 237.45600000000002,
+    "data_ms": 186.240368
+  },
+  {
+    "fixture": "routed_irt",
+    "role": "rel",
+    "command": "write",
+    "full_ms": 3889.241,
+    "data_ms": 3366.0871939999997
+  },
+  {
+    "fixture": "routed_irt",
+    "role": "all",
+    "command": "read",
+    "full_ms": 128.97750000000002,
+    "data_ms": 85.426343
+  },
+  {
+    "fixture": "routed_irt",
+    "role": "all",
+    "command": "write",
+    "full_ms": 391.25350000000003,
+    "data_ms": 82.216691
+  }
+]

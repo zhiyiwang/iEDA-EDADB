@@ -1,0 +1,24 @@
+2026-11-30T20:49:02,300574191+08:00
+03b43ee471467e8318510500d980721cddb8596b
+ M include/edadb.h
+ M include/edadb/StoreProperty.h
+ M include/edadb/backend/duckdb/DbStatement4Duckdb.h
+ M include/edadb/backend/duckdb/DbTableOpCreate4Duckdb.h
+ M include/edadb/backend/duckdb/DbTableOpInsert4Duckdb.h
+ M include/edadb/backend/duckdb/DbTableOpQueryGeneric4Duckdb.h
+ M include/edadb/backend/duckdb/DbTableOpSelect4Duckdb.h
+ M include/edadb/backend/duckdb/SqlStatement4Duckdb.h
+ M md/duckdb-relational-cpp-api-plan.md
+ M md/edadb_orm_test_matrix.md
+?? include/edadb/backend/duckdb/DbAppendBatch.h
+?? include/edadb/backend/duckdb/DbNestedFields.h
+?? include/edadb/backend/duckdb/DbNestedLayout.h
+?? include/edadb/backend/duckdb/DbNestedRead.h
+?? include/edadb/backend/duckdb/DbNestedWrite.h
+?? md/experiments/relational-appender-20261130/
+?? test/duckdb/DbDuckdbAppenderContract.cpp
+?? test/duckdb/DbDuckdbAppenderMappedColumns.cpp
+?? test/duckdb/DbDuckdbNestedRoot.cpp
+2026-11-30 20:45:29.978661601 +0800 include/edadb.h
+2026-11-30 20:45:30.030662046 +0800 include/edadb/backend/duckdb/DbTableOpInsert4Duckdb.h
+4fc725be9082866513032d82c55f2317aa65cb8eabeaa92e8542c11f5522c99e  /tmp/edadb-multiroot.vQKcXY/exceptions-final/production.sha256

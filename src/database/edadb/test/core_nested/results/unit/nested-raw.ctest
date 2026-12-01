@@ -1,0 +1,8 @@
+Internal ctest changing into directory: /tmp/edadb-nested-unit
+Test project /tmp/edadb-nested-unit
+    Start 4: DbDuckdbNestedRoot
+1/1 Test #4: DbDuckdbNestedRoot ...............   Passed    3.32 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   3.32 sec

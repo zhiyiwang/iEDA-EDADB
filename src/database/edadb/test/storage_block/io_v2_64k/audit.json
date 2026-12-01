@@ -1,0 +1,151 @@
+{
+  "binary": {
+    "path": "/tmp/storage-block-duck-v2/iEDA",
+    "sha256": "1ffc21f1a88d432eea7ed3734f329c504d85b43e49a5daad275a0ae7f02015e0"
+  },
+  "build": {
+    "path": "/tmp/storage-block-duck-v2/build.json",
+    "sha256": "041298ced4a544207cd11995150f87cf652f18ced01febc4aeb56e84f26b1c4a"
+  },
+  "runner": {
+    "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/src/database/edadb/test/storage_block/io_run.py",
+    "sha256": "45085c10c7c664d4a4c1efb04f85c4937593a6dccade2be6e74c5555907fdcd8"
+  },
+  "cpu": [
+    16
+  ],
+  "preload": {
+    "path": "/tmp/storage-io-64k-v2/io_bound.so",
+    "sha256": "8129571e16a5f635dcda41c79e0345f7c3e87e52e99eb4c5e90ad737d61f70ab"
+  },
+  "source": {
+    "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/src/database/edadb/test/storage_block/io_bound.cpp",
+    "sha256": "8547db6d59d25576b18c9cc9114da6de935344d5bc8f1c7be325e131730dd381"
+  },
+  "driver": {
+    "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/edadb/performance/benchmark.tcl",
+    "sha256": "3c980c473568778644cb2b0b1c47aa8d1fd2e466b1d933a579157075b2039b7f"
+  },
+  "samples": {
+    "filler": {
+      "input": {
+        "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/design/sky130_gcd/result/iPL_filler_result.def",
+        "sha256": "b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e"
+      },
+      "argv": [
+        "strace",
+        "-ff",
+        "--seccomp-bpf",
+        "-qq",
+        "-ttt",
+        "-T",
+        "-yy",
+        "-s",
+        "96",
+        "-e",
+        "trace=write,writev,pwrite64,pwritev,pwritev2,fsync,fdatasync,msync,syncfs,sync_file_range,close,ftruncate,fallocate,unlink,unlinkat,rename,renameat,renameat2,io_setup,io_submit,io_uring_setup,io_uring_enter,copy_file_range,sendfile,splice,exit_group",
+        "-E",
+        "LD_PRELOAD=/tmp/storage-io-64k-v2/io_bound.so",
+        "-o",
+        "/tmp/storage-io-64k-v2/filler/sys",
+        "/tmp/storage-block-duck-v2/iEDA",
+        "-script",
+        "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/edadb/performance/benchmark.tcl"
+      ],
+      "db": "/tmp/storage-io-64k-v2/filler/design.db",
+      "db_bytes": 3747840,
+      "log": {
+        "path": "/tmp/storage-io-64k-v2/filler/write.log",
+        "sha256": "f4927a671b7d20f1b1ad45cf914242d738bc7a820dc1635a538879d2ded00997"
+      },
+      "env": {
+        "EDADB_BENCH_DUCKDB_THREADS": "1",
+        "IEDA_EDADB_READ_MODE": "ordered",
+        "EDADB_DB_PATH": "/tmp/storage-io-64k-v2/filler/design.db",
+        "EDADB_DUCKDB_NESTED_ROOT": "iNetSD",
+        "EDADB_STAGE_TIMING": "1",
+        "INPUT_DEF": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/design/sky130_gcd/result/iPL_filler_result.def",
+        "PERF_MODE": "write",
+        "EDADB_DUCKDB_BLOCK_SIZE": "65536"
+      },
+      "traced_tids": 40,
+      "io_tids": [
+        872321
+      ],
+      "exit_us": 1796047624163185,
+      "marker_tid": 872321,
+      "tcl_perf_emitted_us": 1796047621583354,
+      "other_fd_sync": [],
+      "block_bytes": 65536,
+      "total_blocks": 57,
+      "used_blocks": 57,
+      "free_blocks": 0
+    },
+    "routed_irt": {
+      "input": {
+        "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/design/sky130_gcd/result/iRT_result.def",
+        "sha256": "f9eb71174bcb296eec2d83b1152c5bb975816432ddf828b1f9a16cfb87085143"
+      },
+      "argv": [
+        "strace",
+        "-ff",
+        "--seccomp-bpf",
+        "-qq",
+        "-ttt",
+        "-T",
+        "-yy",
+        "-s",
+        "96",
+        "-e",
+        "trace=write,writev,pwrite64,pwritev,pwritev2,fsync,fdatasync,msync,syncfs,sync_file_range,close,ftruncate,fallocate,unlink,unlinkat,rename,renameat,renameat2,io_setup,io_submit,io_uring_setup,io_uring_enter,copy_file_range,sendfile,splice,exit_group",
+        "-E",
+        "LD_PRELOAD=/tmp/storage-io-64k-v2/io_bound.so",
+        "-o",
+        "/tmp/storage-io-64k-v2/routed_irt/sys",
+        "/tmp/storage-block-duck-v2/iEDA",
+        "-script",
+        "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/edadb/performance/benchmark.tcl"
+      ],
+      "db": "/tmp/storage-io-64k-v2/routed_irt/design.db",
+      "db_bytes": 3682304,
+      "log": {
+        "path": "/tmp/storage-io-64k-v2/routed_irt/write.log",
+        "sha256": "a4fac1d046a59dfc34b2ea2986ad3b7a458d3bf6162f5ff148c8946d145de652"
+      },
+      "env": {
+        "EDADB_BENCH_DUCKDB_THREADS": "1",
+        "IEDA_EDADB_READ_MODE": "ordered",
+        "EDADB_DB_PATH": "/tmp/storage-io-64k-v2/routed_irt/design.db",
+        "EDADB_DUCKDB_NESTED_ROOT": "iNetSD",
+        "EDADB_STAGE_TIMING": "1",
+        "INPUT_DEF": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/design/sky130_gcd/result/iRT_result.def",
+        "PERF_MODE": "write",
+        "EDADB_DUCKDB_BLOCK_SIZE": "65536"
+      },
+      "traced_tids": 40,
+      "io_tids": [
+        872824
+      ],
+      "exit_us": 1796047634982624,
+      "marker_tid": 872824,
+      "tcl_perf_emitted_us": 1796047634770708,
+      "other_fd_sync": [],
+      "block_bytes": 65536,
+      "total_blocks": 56,
+      "used_blocks": 56,
+      "free_blocks": 0
+    }
+  },
+  "status": "PASS",
+  "duck_sql": {
+    "path": "/tmp/ieda-compare.LaZAQ4aa/duck-sql",
+    "sha256": "a6647b32062527b5ae3c4c1730a493215fefeecee2943917f343a0f3135acdf6"
+  },
+  "sha256": {
+    "routed_irt.strace.gz": "e5c6c5c98b2a45002c58f439cc3b60bc544079531bded1ad8f1ea40dc14e4901",
+    "events.tsv": "1af78b4d4329a92cd94a383dcd1958f06beae187c14fbf8d0e3362e424435bfa",
+    "filler.strace.gz": "0bb05ddc499ce5d3ec54cb3a25541f328a44cd8aaf43907012e73cf0650f9262",
+    "edges.tsv": "12e345638f2f0e7e2dc996515043e962fd89d282e3e574db263458e2d2efe8cc",
+    "summary.tsv": "fcf35ae92b8068739f1020a100a3e1473cb5e3bc750e5e913b213adc8b800a2f"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "build_sha256": "cc7833975dde3d700f2a0f2e6a15c61d52a9f8a1a9c0e4ec40ff004d58ce24f3",
+  "writer_sha256": "fe16ecd7a9add4c843e3fbd4bbf028c7ecb759369a029f810bc8cd75812a1bcb",
+  "fixture_sha256": "30ee65c2fb7cd1a8ab07b77190cb4fb2ee0809eec08f4f6ed0bfffa5f53c79b8",
+  "driver_source_sha256": "87ba6852153c80905536a17bcf57137ed6b9b6cc6a7ce8a72732a724321520c5",
+  "exit": 0,
+  "assertions": [
+    "PASS owned successive files",
+    "PASS borrowed same file",
+    "PASS borrowed memory"
+  ]
+}

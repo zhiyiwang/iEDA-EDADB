@@ -1,0 +1,86 @@
+{
+  "files": [
+    {
+      "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/src/database/edadb/test/all_nested/fetch_once_test.cpp",
+      "sha256": "50deea70d0e901d32b89ce0bca7e1f47dacb8e71e1d5611f1b9289b1dc5cbb81"
+    },
+    {
+      "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/src/database/edadb/core/test/duckdb/DbDuckdbStatement.cpp",
+      "sha256": "bc14b0d2101f9d6f8f8b1373affdd159d83b05372720ad2aad9ef9f6695a092d"
+    }
+  ],
+  "commands": [
+    [
+      "g++-10",
+      "-std=c++17",
+      "-O2",
+      "-DNDEBUG",
+      "-DEDADB_BACKEND_DUCKDB=1",
+      "-DEDADB_ENABLE_PROFILING=0",
+      "-I/tmp/all-nested-snapshot-v1/source/src/database/edadb/core/include",
+      "-I/home/zhiyiwang/cs/db/duckdb/sources/v1.5.6",
+      "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/src/database/edadb/test/all_nested/fetch_once_test.cpp",
+      "-L/home/zhiyiwang/cs/db/duckdb/sources/v1.5.6",
+      "-Wl,-rpath,/home/zhiyiwang/cs/db/duckdb/sources/v1.5.6",
+      "-lduckdb",
+      "-o",
+      "/tmp/fetch-once.o4fDgCtr/tests/control-fetch_once_test",
+      "-Wl,--wrap=_ZNK6duckdb9DataChunk8GetValueEmm"
+    ],
+    [
+      "g++-10",
+      "-std=c++17",
+      "-O2",
+      "-DNDEBUG",
+      "-DEDADB_BACKEND_DUCKDB=1",
+      "-DEDADB_ENABLE_PROFILING=0",
+      "-I/tmp/fetch-once.o4fDgCtr/capped/source/src/database/edadb/core/include",
+      "-I/home/zhiyiwang/cs/db/duckdb/sources/v1.5.6",
+      "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/src/database/edadb/test/all_nested/fetch_once_test.cpp",
+      "-L/home/zhiyiwang/cs/db/duckdb/sources/v1.5.6",
+      "-Wl,-rpath,/home/zhiyiwang/cs/db/duckdb/sources/v1.5.6",
+      "-lduckdb",
+      "-o",
+      "/tmp/fetch-once.o4fDgCtr/tests/candidate-fetch_once_test",
+      "-Wl,--wrap=_ZNK6duckdb9DataChunk8GetValueEmm"
+    ],
+    [
+      "g++-10",
+      "-std=c++17",
+      "-O2",
+      "-DNDEBUG",
+      "-DEDADB_BACKEND_DUCKDB=1",
+      "-DEDADB_ENABLE_PROFILING=0",
+      "-I/tmp/fetch-once.o4fDgCtr/capped/source/src/database/edadb/core/include",
+      "-I/home/zhiyiwang/cs/db/duckdb/sources/v1.5.6",
+      "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/src/database/edadb/core/test/duckdb/DbDuckdbStatement.cpp",
+      "-L/home/zhiyiwang/cs/db/duckdb/sources/v1.5.6",
+      "-Wl,-rpath,/home/zhiyiwang/cs/db/duckdb/sources/v1.5.6",
+      "-lduckdb",
+      "-o",
+      "/tmp/fetch-once.o4fDgCtr/tests/candidate-DbDuckdbStatement"
+    ]
+  ],
+  "products": {
+    "control-fetch_once_test": {
+      "path": "/tmp/fetch-once.o4fDgCtr/tests/control-fetch_once_test",
+      "sha256": "75ef5ce35fa88d945308ad3bdf4e2a2b8a7b897276ebe91b5cc5ea7e221cc992"
+    },
+    "candidate-fetch_once_test": {
+      "path": "/tmp/fetch-once.o4fDgCtr/tests/candidate-fetch_once_test",
+      "sha256": "13ae8c712580d474daa886c6d8d6b903ea0a8a8937687c95b0e6ed4f53771c6f"
+    },
+    "candidate-DbDuckdbStatement": {
+      "path": "/tmp/fetch-once.o4fDgCtr/tests/candidate-DbDuckdbStatement",
+      "sha256": "2201d2f31322bb268e0f8aabcd35ca20ace973ccee1903d24d405918ee006b75"
+    }
+  },
+  "control": {
+    "src/database/edadb/core/include/edadb/backend/duckdb/DbStatement4Duckdb.h": "e130aece5ee3e3327a7739264686e889dc618f70a37350a75ffe8a74a5d15763",
+    "src/database/edadb/core/include/edadb/backend/duckdb/DbTableOpSelect4Duckdb.h": "1e39c495c7c2f797c554791979d0888d7a9cd0d9054af31bd6e324274396ce56"
+  },
+  "candidate": {
+    "src/database/edadb/core/include/edadb/backend/duckdb/DbStatement4Duckdb.h": "88387f2da9ef05efaf717c2f010a12289fdf2c716a4a481cf246ce547b183652",
+    "src/database/edadb/core/include/edadb/backend/duckdb/DbTableOpSelect4Duckdb.h": "dcf34cb37f6d0e110bec88c08d7d28017e3faf8ad3e72b1b4709abaf7657763f"
+  }
+}

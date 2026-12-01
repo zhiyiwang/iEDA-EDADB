@@ -1,0 +1,25 @@
+{
+  "binary_sha256": "23777da7f0c7a16e33baf3116e2b1c0fddd10513c9a13e86ad69bb427a13181b",
+  "input_sha256": "30ee65c2fb7cd1a8ab07b77190cb4fb2ee0809eec08f4f6ed0bfffa5f53c79b8",
+  "runs": {
+    "observe": {
+      "code": -11,
+      "pb_ok": 1,
+      "db": true,
+      "wal": true,
+      "markers": [
+        "TAC_BEFORE mode=observe status=0 connected=1"
+      ]
+    },
+    "close": {
+      "code": 0,
+      "pb_ok": 1,
+      "db": true,
+      "wal": false,
+      "markers": [
+        "TAC_BEFORE mode=close status=0 connected=1",
+        "TAC_AFTER close=1 connected=0"
+      ]
+    }
+  }
+}

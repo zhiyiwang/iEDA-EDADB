@@ -1,0 +1,103 @@
+{
+  "sqlite": {
+    "export": {
+      "path": "/tmp/sky130-macro-miqxwf4h/7-routed_irt-sqlite/export.def",
+      "sha256": "25b0c2d5ec93463ef0c2b935ee86086a2602bd97a666c71843bc6f373dab8960"
+    },
+    "layout": {
+      "table_count": 41,
+      "sqlite_master_sha256": "a1ac53ab4978518e9f0d7ef83144e0e87ccbb4c16bb8f322fb8d87aab6bb105f"
+    },
+    "bytes": 2797568,
+    "path": "/tmp/sky130-macro-miqxwf4h/7-routed_irt-sqlite/design.db"
+  },
+  "rel": {
+    "export": {
+      "path": "/tmp/sky130-macro-miqxwf4h/7-routed_irt-rel/export.def",
+      "sha256": "25b0c2d5ec93463ef0c2b935ee86086a2602bd97a666c71843bc6f373dab8960"
+    },
+    "layout": {
+      "table_count": 41,
+      "payload_roots": ""
+    },
+    "counts": {
+      "iBlockageSD": 0,
+      "iBlockageSD__rect_list_sd_IdbRectSD": 0,
+      "iDesign": 1,
+      "iDieSD": 1,
+      "iDieSD_points_sd_iCoordSD": 2,
+      "iFillSD": 0,
+      "iFillSD__coordinate_list_sd_iCoordSD": 0,
+      "iFillSD__rect_list_sd_IdbRectSD": 0,
+      "iGCellGrid": 6,
+      "iGroupSD": 0,
+      "iGroupSD__instance_name_vec_sd___edadb_primitive_vector": 0,
+      "iInstSD": 1460,
+      "iNetSD": 677,
+      "iNetSD__instance_pin_list_sd_iNetPinRef": 1730,
+      "iNetSD__io_pin_name_list_sd___edadb_primitive_vector": 54,
+      "iNetSD__wire_list_sd_iRegWireSD": 677,
+      "iNetSD__wire_list_sd_iRegWireSD__segment_list_sd_iRegWireSegSD": 8997,
+      "iNetSD__wire_list_sd_iRegWireSD__segment_list_sd_iRegWireSegSD__point_list_sd_iCoordSD": 14256,
+      "iNetSD__wire_list_sd_iRegWireSD__segment_list_sd_iRegWireSegSD__via_ref_list_sd_iRegViaRef": 3716,
+      "iNetSD__wire_list_sd_iRegWireSD__segment_list_sd_iRegWireSegSD__virtual_point_index_list_sd___edadb_primitive_vector": 0,
+      "iPinSD": 56,
+      "iPinSD__io_term_sd_iTermSD__port_list_sd_iPortSD": 56,
+      "iPinSD__io_term_sd_iTermSD__port_list_sd_iPortSD__layer_shape_list_sd_iLayerShapeSD": 56,
+      "iPinSD__io_term_sd_iTermSD__port_list_sd_iPortSD__layer_shape_list_sd_iLayerShapeSD__rect_list_sd_IdbRectSD": 56,
+      "iRegion": 0,
+      "iRegion__boudary_list_IdbRectSD": 0,
+      "iRow": 39,
+      "iSlotSD": 0,
+      "iSlotSD__rect_list_sd_IdbRectSD": 0,
+      "iSpecNetSD": 2,
+      "iSpecNetSD__instance_pin_list_sd_iSpecPinRef": 0,
+      "iSpecNetSD__io_pin_name_list_sd___edadb_primitive_vector": 0,
+      "iSpecNetSD__pin_string_list_sd___edadb_primitive_vector": 6,
+      "iSpecNetSD__wire_list_sd_iSpecWireSD": 2,
+      "iSpecNetSD__wire_list_sd_iSpecWireSD__segment_list_sd_iSpecWireSegSD": 639,
+      "iSpecNetSD__wire_list_sd_iSpecWireSD__segment_list_sd_iSpecWireSegSD__point_list_sd_iCoordSD": 697,
+      "iTrackGridSD": 12,
+      "iTrackGridSD__layer_name_vec_sd___edadb_primitive_vector": 12,
+      "iVia": 4,
+      "iVia__master_instance_iViaMasterSD_fixed_layer_shape_list_sd_iLayerShapeSD": 0,
+      "iVia__master_instance_iViaMasterSD_fixed_layer_shape_list_sd_iLayerShapeSD__rect_list_sd_IdbRectSD": 0
+    },
+    "bytes": 16527360
+  },
+  "all": {
+    "export": {
+      "path": "/tmp/sky130-macro-miqxwf4h/7-routed_irt-all/export.def",
+      "sha256": "25b0c2d5ec93463ef0c2b935ee86086a2602bd97a666c71843bc6f373dab8960"
+    },
+    "layout": {
+      "table_count": 15,
+      "payload_roots": "iBlockageSD,iDieSD,iFillSD,iGroupSD,iNetSD,iPinSD,iRegion,iSlotSD,iSpecNetSD,iTrackGridSD,iVia"
+    },
+    "counts": {
+      "iBlockageSD": 0,
+      "iDesign": 1,
+      "iDieSD": 1,
+      "iFillSD": 0,
+      "iGCellGrid": 6,
+      "iGroupSD": 0,
+      "iInstSD": 1460,
+      "iNetSD": 677,
+      "iPinSD": 56,
+      "iRegion": 0,
+      "iRow": 39,
+      "iSlotSD": 0,
+      "iSpecNetSD": 2,
+      "iTrackGridSD": 12,
+      "iVia": 4
+    },
+    "bytes": 5517312
+  },
+  "native": {
+    "export": {
+      "path": "/tmp/sky130-macro-miqxwf4h/7-routed_irt-native/export.def",
+      "sha256": "25b0c2d5ec93463ef0c2b935ee86086a2602bd97a666c71843bc6f373dab8960"
+    },
+    "bytes": 616168
+  }
+}

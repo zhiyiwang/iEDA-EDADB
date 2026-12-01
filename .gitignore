@@ -7,6 +7,10 @@ tags
 
 bin
 build
+/bin-profile/
+/bin-release/
+/build-profile/
+/build-release/
 catboost_info
 *.rpt
 *.idx

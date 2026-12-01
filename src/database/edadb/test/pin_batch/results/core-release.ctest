@@ -1,0 +1,12 @@
+Internal ctest changing into directory: /tmp/pin-batch-core-v1
+Test project /tmp/pin-batch-core-v1
+    Start 1: DbDuckdbAppenderContract
+    Start 2: DbDuckdbAppenderMappedColumns
+    Start 4: DbDuckdbNestedRoot
+1/3 Test #2: DbDuckdbAppenderMappedColumns ....   Passed    0.07 sec
+2/3 Test #1: DbDuckdbAppenderContract .........   Passed    0.44 sec
+3/3 Test #4: DbDuckdbNestedRoot ...............   Passed    1.41 sec
+
+100% tests passed, 0 tests failed out of 3
+
+Total Test time (real) =   1.42 sec

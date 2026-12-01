@@ -1,0 +1,17 @@
+{
+  "binary_sha256": "175e6a386bed72a86747813dd4dd574892f0808c6d66f7b09b0abeba8db8d6f0",
+  "probe_sha256": "505bc09f9a852683f7d50ed65c60293448a19286e03f1dede3106ded38269edd",
+  "edge_input_sha256": "4204f9dbc737c3b8f164dd9ca4bb88ae5a9ed53ce64aa249eebb42d27182bf67",
+  "real_duplicate_rollback_empty_tables_1": 41,
+  "instance_execute_rebind_1": [
+    0,
+    0
+  ],
+  "real_duplicate_rollback_empty_tables_0": 41,
+  "instance_execute_rebind_0": [
+    2604,
+    2604
+  ],
+  "edge_roundtrip_sha256": "b47180130706688725798f882d3f935b4ed6f43dc4a3bd97b9def40c71df6074",
+  "optional_halo_and_route_halo": "both paths PASS"
+}

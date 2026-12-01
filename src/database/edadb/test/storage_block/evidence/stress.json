@@ -1,0 +1,49 @@
+{
+  "binary": {
+    "path": "/tmp/storage-block-duck-v1/iEDA",
+    "sha256": "4e037a3ac1a664d1df9441de6ee8d3075c98005ca08be2dee9aa790fc2641000"
+  },
+  "input": {
+    "path": "/tmp/pin-batch-check-v1/fault-second-batch/stress.def",
+    "sha256": "61b614ea35c733427ee9a287c48a1d98557a27ecf50b256f1a81057fc0a6bf2c"
+  },
+  "driver": {
+    "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/edadb/performance/benchmark.tcl",
+    "sha256": "3c980c473568778644cb2b0b1c47aa8d1fd2e466b1d933a579157075b2039b7f"
+  },
+  "probe": false,
+  "runs": [
+    {
+      "block": 32768,
+      "returncode": -11,
+      "log": {
+        "path": "/tmp/block-stress-serial-v1/b32768.log",
+        "sha256": "626d8b6485a4c114340a81480af24c3b25cd91bb781767634d1fcd7b9929d0c5"
+      }
+    },
+    {
+      "block": 65536,
+      "returncode": -11,
+      "log": {
+        "path": "/tmp/block-stress-serial-v1/b65536.log",
+        "sha256": "4f4aa17c0dd8d8737ee03332c2e6dee0542849cd1d3704a70e3a22f9296f1426"
+      }
+    },
+    {
+      "block": 131072,
+      "returncode": -11,
+      "log": {
+        "path": "/tmp/block-stress-serial-v1/b131072.log",
+        "sha256": "55af3efd43fcd6549eb3f9ff7c2d3cfed74b8c1336832b9b6e014a26711d4508"
+      }
+    },
+    {
+      "block": 262144,
+      "returncode": 0,
+      "log": {
+        "path": "/tmp/block-stress-serial-v1/b262144.log",
+        "sha256": "fea4c22c1cbe6368378a2c2efab299ad2f76c3867509340a6e03f44276502641"
+      }
+    }
+  ]
+}

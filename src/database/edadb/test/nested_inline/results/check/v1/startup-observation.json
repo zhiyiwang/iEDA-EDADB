@@ -1,0 +1,20 @@
+{
+  "observer": {
+    "path": "/tmp/start-one-check-final/startup-observer/observer.so",
+    "sha256": "60e93651658750df99347490dbd360b1526c60b1358914d3ca3bf8c337f27a22"
+  },
+  "exit": 0,
+  "requested_startup_threads": 1,
+  "thread_markers": [
+    "BLOCK_CHECK_BEFORE_SET\t40",
+    "EDADB_BENCH_CONFIG\tduckdb\tthreads\t1"
+  ],
+  "log": {
+    "path": "/tmp/nested-inline-startup-observation-_l28wkrx/read.log",
+    "sha256": "ea32491630cd5d5b5d1c96b0fea0f37825f84eb447ec886d509732ae6cbf7ed9"
+  },
+  "ordered_def": {
+    "path": "/tmp/nested-inline-startup-observation-_l28wkrx/read.def",
+    "sha256": "8c9f405687e17797b6d01259408aa24aece1c0cdad0644684f0fa3d12543e17b"
+  }
+}

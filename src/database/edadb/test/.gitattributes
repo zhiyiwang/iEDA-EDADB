@@ -1,0 +1,23 @@
+# Keep byte-for-byte benchmark receipts, patch context and the historical source fixture.
+all_nested/fetch_once.diff -text -whitespace
+all_nested/results/**/*.tsv -text -whitespace
+core_nested/results/**/*.tsv -text -whitespace
+core_nested/results/**/*.ctest -text -whitespace
+core_relational/results/**/*.tsv -text -whitespace
+def_throughput/engine-results/*.diff -text -whitespace
+def_throughput/engine-results/*.tsv -text -whitespace
+def_throughput/results/*.tsv -text -whitespace
+instance_window/results/**/*.tsv -text -whitespace
+instance_window/results/*.ctest -text -whitespace
+nested_inline/results/**/*.tsv -text -whitespace
+nested_net/first-write/commands.tsv -text -whitespace
+nested_net/instance_append/def_write_edadb.cpp -text -whitespace
+nested_net/instance_append/results/*.tsv -text -whitespace
+net_window/results/**/*.tsv -text -whitespace
+net_window/results/*.ctest -text -whitespace
+pin_batch/commit_results/raw/*.log -text -whitespace
+pin_batch/results/**/*.log -text -whitespace
+pin_batch/results/**/*.tsv -text -whitespace
+pin_batch/results/production.diff -text -whitespace
+storage_block/evidence/*.diff -text -whitespace
+storage_block/evidence/check/**/*.txt -text -whitespace

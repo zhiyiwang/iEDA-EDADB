@@ -1,0 +1,34 @@
+{
+  "native": {
+    "export": {
+      "path": "/tmp/cross-engine-dkqx8fa8/3-filler-native/export.def",
+      "sha256": "b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e"
+    },
+    "bytes": 726155,
+    "path": "/tmp/cross-engine-dkqx8fa8/3-filler-native/export.def"
+  },
+  "duckdb": {
+    "export": {
+      "path": "/tmp/cross-engine-dkqx8fa8/3-filler-duckdb/export.def",
+      "sha256": "b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e"
+    },
+    "layout": {
+      "table_count": 15,
+      "payload_roots": "iBlockageSD,iDieSD,iFillSD,iGroupSD,iNetSD,iPinSD,iRegion,iSlotSD,iSpecNetSD,iTrackGridSD,iVia"
+    },
+    "bytes": 5517312,
+    "path": "/tmp/cross-engine-dkqx8fa8/3-filler-duckdb/design.db"
+  },
+  "sqlite": {
+    "export": {
+      "path": "/tmp/cross-engine-dkqx8fa8/3-filler-sqlite/export.def",
+      "sha256": "b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e"
+    },
+    "layout": {
+      "table_count": 41,
+      "sqlite_master_sha256": "a1ac53ab4978518e9f0d7ef83144e0e87ccbb4c16bb8f322fb8d87aab6bb105f"
+    },
+    "bytes": 2936832,
+    "path": "/tmp/cross-engine-dkqx8fa8/3-filler-sqlite/design.db"
+  }
+}

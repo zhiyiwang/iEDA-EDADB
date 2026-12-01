@@ -1,0 +1,9 @@
+{
+  "reference": "7cb13938db7fb70ef7691f950b865c2aaf2453a4327002eff82d5d6463349a88",
+  "candidate": "08265556e48f824dd121b669adb32c2cec951b5a0621a2c279e0c0b3a833f5ab",
+  "strict_export_fk_schema_and_all_table_rowids": {
+    "filler": 41,
+    "routed_irt": 41,
+    "instance_branches": 41
+  }
+}

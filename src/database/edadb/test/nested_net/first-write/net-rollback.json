@@ -1,0 +1,7 @@
+{
+  "injected_after": "Appender.Close before data COMMIT",
+  "exit": 1,
+  "table_present": 0,
+  "committed_rows": 0,
+  "fresh_file_retry_rows": 677
+}

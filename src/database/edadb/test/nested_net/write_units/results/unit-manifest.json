@@ -1,0 +1,16 @@
+{
+  "host": "cherry13",
+  "cpu": 2,
+  "rounds": 4,
+  "warmups": 1,
+  "sha256": {
+    "/tmp/net-unit.os8QOHFQ/unit-final": "c78ed37600c44bd8f724ab6d588c9118bd79f952807f7a80a7747c534976a3c1",
+    "/tmp/net-first.hVmLU1vu/formal/iPL_filler_result/8-nested-single.db": "570f374d6fc8b3fcea30d285932fb31c897d2a2c9a09bd26d60581e83ae53e14",
+    "/tmp/net-first.hVmLU1vu/whole/4-hybrid.db": "6383752bcd1555d81fa83bb82b8799485400ccdab40f2b824bbbde22aef359a2",
+    "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/src/database/edadb/test/nested_net/sqlite.sql": "3654629759a682a628597afc9c008869a623e9f31666bb6eaa3c50a95b495468",
+    "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/src/database/edadb/test/nested_net/write_units/write_unit.cpp": "d2a125a9f88ab4232e4f27cfef9a7f268d6322eb47a7acd4cc848833c846fec9",
+    "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/src/database/edadb/test/nested_net/store.cpp": "5a49b272c67507f776baccac48f6e9934fddd75c3b4226c07b2eb28029ae8800",
+    "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/src/database/edadb/test/nested_net/write_units/units.py": "964373511ac87d2cb261e0e8ba7dd0199e5dfab277e1f54c3f0bf40a1ba5af27",
+    "/tmp/net-unit.os8QOHFQ/units/units.tsv": "876c174da3c5151efe3b0e5b73b2165811e539b8f773f45db95fb4594510aee6"
+  }
+}

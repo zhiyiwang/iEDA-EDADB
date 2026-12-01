@@ -1,0 +1,26 @@
+{
+  "engine": "DuckDB v1.5.6",
+  "case": "Sky130 GCD iPL_filler_result.def",
+  "unit": "counts only; one fresh write per binary",
+  "old": {
+    "binary": "a6edf634785e8a2ceddcc5a2732cb3653836dd6866723d05fc223b0cbfcd9859",
+    "input": "b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e",
+    "probe": "6464d0e6c36a80287082866887ffcc9f80a08fcaaff835ed2b500a9baa0b5b44",
+    "tables": 41,
+    "stored_rows": 34358,
+    "prepared_inserts": 34358,
+    "successful_appender_flushes": 0,
+    "appended_rows": 0
+  },
+  "new": {
+    "binary": "7e35b3c1fc8ed4430d548d89aa34b31295a260941cd80ddd40d44424a975ac81",
+    "input": "b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e",
+    "probe": "6464d0e6c36a80287082866887ffcc9f80a08fcaaff835ed2b500a9baa0b5b44",
+    "tables": 41,
+    "stored_rows": 34358,
+    "prepared_inserts": 0,
+    "successful_appender_flushes": 6962,
+    "appended_rows": 34358
+  },
+  "probe_source_sha256": "d3cc2592ce7097f2aa99b377bfb834c0458183f651921bc3775a98e37784795e"
+}

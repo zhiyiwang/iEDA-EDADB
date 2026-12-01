@@ -1,0 +1,20 @@
+{
+  "binaries": {
+    "native": "de00f3c2306292c1a7c557948dcce302d4911c042b5bbb267ffa32683f80edf3",
+    "sqlite": "7cb13938db7fb70ef7691f950b865c2aaf2453a4327002eff82d5d6463349a88",
+    "hybrid": "175e6a386bed72a86747813dd4dd574892f0808c6d66f7b09b0abeba8db8d6f0",
+    "append": "175e6a386bed72a86747813dd4dd574892f0808c6d66f7b09b0abeba8db8d6f0"
+  },
+  "source_sha256": "b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e",
+  "driver_sha256": "3c980c473568778644cb2b0b1c47aa8d1fd2e466b1d933a579157075b2039b7f",
+  "commands_sha256": "1ed1dff72b233b27c778f288b740fc2f9ed37208fa52da78dde3a75c459db876",
+  "cpu": 2,
+  "duck_threads": 1,
+  "warmups": 1,
+  "rounds": 6,
+  "hybrid_nested_and_relational_roots": "677:0",
+  "instance_rows_and_symmetric_difference": "2604:0",
+  "failure_process_exit": 1,
+  "rollback_empty_tables": 41,
+  "rollback_total_rows": 0
+}

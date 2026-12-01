@@ -1,0 +1,121 @@
+{
+  "artifacts_sha256": {
+    "audit.json": "31aa5946e3359f53c792fb0636ba75365ef2aecb3c219f2339c8a93d313ae3b0",
+    "commands.tsv": "93e6a71400525b6aa61ff9366ed8fc99190e25fa1e1c84f45320e1153c71a2bb",
+    "duckdb-sync.txt": "fdd6836c9b45017d7dd50900f57a3fd0148f5ee25453d5bfa36fdefc3a8766d2",
+    "duckdb.tsv": "b2fc4ebc3703db7e1054a9d940e72e93b3df975d828d8bbf4259e813d40ee191",
+    "graph.tsv": "8af24050a8854b9cf5a3797b82c9c484a6303ee7f6598f9e335cd74210850dc5",
+    "layers.tsv": "553b8ab390298a9216c0f09ac91fdd551d7be82a33ea1a5f04a77206a0edf63a",
+    "native-sync.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "plans.tsv": "653f4c60dbb5e818ec7cafbdf63fc82b152dd89c76f1930cc88823c5f0caf619",
+    "read-detail.tsv": "baf426d1740c06ee000c1bbef88ccac7d9bcbe083cf83a4238bec51d05b93421",
+    "sqlite-sync.txt": "10990104e39248cc4477b9b18373456b9c5c8492247958a4590174186e4de36c",
+    "sqlite.tsv": "759c2dc9a602cb8a108b226493ca1cedd5be02a0ecb7e8f5f7e7c64a4696d3f3",
+    "statistics.tsv": "d93fc1525038d4964f479d7cff2c8da178bf21f682589a1b8310237bfd7131f6",
+    "write-detail.tsv": "ec4d6552d5e339d6e806fd643de629039782a41f1db35551a77574caefedfa67"
+  },
+  "benchmark_sha256": "3c980c473568778644cb2b0b1c47aa8d1fd2e466b1d933a579157075b2039b7f",
+  "binaries": {
+    "duckdb": {
+      "path": "/tmp/edadb-sky130-duckdb-20261117/bin/iEDA",
+      "sha256": "a6edf634785e8a2ceddcc5a2732cb3653836dd6866723d05fc223b0cbfcd9859"
+    },
+    "native": {
+      "path": "/tmp/ieda-compare.LaZAQ4aa/bin-native/iEDA",
+      "sha256": "de00f3c2306292c1a7c557948dcce302d4911c042b5bbb267ffa32683f80edf3"
+    },
+    "sqlite": {
+      "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/bin-release/iEDA",
+      "sha256": "7cb13938db7fb70ef7691f950b865c2aaf2453a4327002eff82d5d6463349a88"
+    }
+  },
+  "canonical_sha256": "b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e",
+  "catalog": {
+    "duckdb": {
+      "explicit_indexes": 0,
+      "foreign_keys": 26,
+      "primary_keys": 27,
+      "tables": 41,
+      "version": "v1.5.6"
+    },
+    "sqlite": {
+      "explicit_indexes": 13,
+      "foreign_keys": 26,
+      "journal_mode": "delete",
+      "primary_keys": 27,
+      "tables": 41
+    }
+  },
+  "core": "03b43ee471467e8318510500d980721cddb8596b",
+  "cpu": 2,
+  "formal": 5,
+  "host": "cherry13",
+  "input_sha256": "b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e",
+  "lefs_sha256": {
+    "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__com_bus_slice_10um.lef": "c065383d90d03b51ef668b7365d22d6f21ae166e48b9edf9e3fb84dcceb270aa",
+    "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__com_bus_slice_1um.lef": "9ac6a3eb359dd01736c8b61e9cce85916b6b98f019b1e5a70afd233a4544dc02",
+    "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__com_bus_slice_20um.lef": "73ef9cd0bc842387651cd23f2fdcf67a5d02cd54dafc4e0a68149aa845b9c9e3",
+    "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__com_bus_slice_5um.lef": "f9a57aa9d08c810aa00210d83a2b6f1af4399066bb913ed8f97ee94775b4aae3",
+    "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__connect_vcchib_vccd_and_vswitch_vddio_slice_20um.lef": "a3ee8e1a7ffc85fdc66e746be38c504d48cfe56494d9df5033723250f4e0d75c",
+    "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__corner_pad.lef": "1b9662f541e766c11c8b49a433a8323d58520a5e0f7e79dfe17adf8db09d2c9a",
+    "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__disconnect_vccd_slice_5um.lef": "30285b1654c3979da37a4f91464b297004695aa895892facd0a9ee7d476543f0",
+    "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__disconnect_vdda_slice_5um.lef": "1653a1cee8113a1d1d9714675afd6ea655bd833daba3c5ae3cdde061e28fd63e",
+    "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__gpiov2_pad_wrapped.lef": "3f8d9d1ffcebc30905b097f04bf15f4f639bda87bc01acf5c6ace07067f8ae86",
+    "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__vccd_hvc_pad.lef": "461a54b32e681c19b07858d747fea8a5671c7d1a2f7e786adcd16452d0bdf041",
+    "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__vccd_lvc_pad.lef": "83c327e195be7f3231cde50401fb88e67aa7f74649ce0196b9be390988251368",
+    "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__vdda_hvc_pad.lef": "dc028ce17aa6c6f7c4f777349d53ed73a7e152a0ba240ae87f8de8dbafbf147a",
+    "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__vdda_lvc_pad.lef": "133fde41c2246ab14830e4f503403b0c7bd472ccadeafca950b700181ea4025b",
+    "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__vddio_hvc_pad.lef": "37810952fe28c0a032157f6f3724a9d6b833177c99efc2258529a5597b664dc1",
+    "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__vddio_lvc_pad.lef": "b8173aa10f3e8865c6969b32f5b401250bcd84f2d337680a34ffa3afdc2e40fc",
+    "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__vssa_hvc_pad.lef": "5315bf0b16ef2de1ac1f2289c1cab7a8064c871875c6a393c38d72ecd59040c4",
+    "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__vssa_lvc_pad.lef": "3eae3394979f79194b117913693a2bafe1688bf016df38935b7be28e34e4f0a9",
+    "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__vssd_hvc_pad.lef": "14ee0e64390b7adf42c92becb3b33491dc74b2ce43a0382b926a7c2d65b6aa40",
+    "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__vssd_lvc_pad.lef": "609570f315a358cf06e81ae8d77dfa54be1d1e7b9453b8eb7f710e0f5e2c2b9f",
+    "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__vssio_hvc_pad.lef": "b2443f861b604a78f47ca73bc0baeddcdbc134ec1fefa5db76a1b58839a17452",
+    "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_ef_io__vssio_lvc_pad.lef": "bcffae369c900b7f8d5e222163feffc59b30da24561dd2d3f9753558a41a334e",
+    "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_fd_io__top_xres4v2.lef": "796daa30ea00d37ca9a4b72ff927e6efa4ff3c10af5abe6c83bece4b551deb1a",
+    "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_fd_sc_hs.tlef": "d7009fddb01fa25da59518d2f9faae3a370b22765ddcdec740e7f1f1d7565f2d",
+    "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_fd_sc_hs_merged.lef": "bcf8e2f0c90417b4002d2b96b348e63c806d69f6d44b9a465e0c830215b67a5a",
+    "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_sram_1rw1r_128x256_8.lef": "42f81fdaaf205a3f8c7f0584baafbe14e1476e9cc57ec64d5ee6876b52c6e0f9",
+    "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_sram_1rw1r_44x64_8.lef": "d7b002a00fb84d9b141740265e58daa9f2b235763585b104746fc9230c4de706",
+    "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_sram_1rw1r_64x256_8.lef": "c9595eb37f760421fb3854d199ded5e8ae484f8e9cf71242e90212f9bbc3ccd9",
+    "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130_sram_1rw1r_80x64_8.lef": "04be2587d50423b211e1472bf7ca3f1e86431a75c11bb0f1b89a92071b55e2aa",
+    "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/foundry/sky130/lef/sky130io_fill.lef": "8c398d048875934de75cd3c0054b8049390c4d33afee84b9ca72b4acac58df83"
+  },
+  "milestone_manifest_sha256": "f4aa11f6c6326c58266ddd2bbf8f309610dbec523feb0968df59a709dd80708a",
+  "milestone_parent": "071d1e7fd5f7af2f19192903f9e273293017db2f",
+  "probe_sha256": {
+    "duck-sql": "486d965df12ee2077509ea08ee3239a6d5e0fd1ec3dd2e0b44f7dffec1be105d",
+    "net-duckdb": "779c55e1f40f57d94a9d9a85a048b759bb60ad43d4b311f6d86e859c49bea03b",
+    "net-sqlite": "180640517c57e7cac9d19272d71f9b5c5db1b1aec6268c5738d5e96caa4a38ef",
+    "probe-duckdb": "3ffec75553cd434b8be3c50a563a04eede26eb7f9ee99cfa2218c22507c6bca7",
+    "probe-sqlite": "b95cace5b1022454532857ac0099514950945bc4789ed5a28a2c4b785b942435",
+    "trace-duckdb.so": "47229b52e9e54803e263c09fc8444e58daaa8a39f2f2b0a6b26ea4abf7861900",
+    "trace-sqlite.so": "8a06c86a9cc63af72d2a697089abea1bbe1db6b1bd87aa8dcda99ef0582fb49b"
+  },
+  "script_sha256": {
+    "README.md": "d3a4198f384005b35adce4ef182637c32f4c51031ca2144a09db0e965f30bada",
+    "commands.py": "64efb128502ad13d4df3e5e0a982809d7350a7972f5419197e3153fb71f1d1f5",
+    "graph_check.sh": "e142a5d5e54aff904df0b2298aab282a9b8c480c78648d81e90efc9e1d6daf50",
+    "layers.py": "1183b78bf91188d782fea933d8a2c877ca16db5177f3bbe8a7b8b68d2777a0ed",
+    "prepare.sh": "34e3755b70783991a478fe081f1e14dabf1dc8dbac0d12e702dc443e8966c453",
+    "probe.cpp": "bf34f0ee055c8eeaf78e4d0245a642ccc22c286f670fd7035a845b3601f5d106",
+    "publish.py": "d66bd0dfabe711f39b3da4b9abe4595acb191d63b683a8a140e36e1549d13d30"
+  },
+  "sync_calls": {
+    "duckdb": {
+      "fdatasync": 0,
+      "fsync": 5
+    },
+    "native": {
+      "fdatasync": 0,
+      "fsync": 0
+    },
+    "sqlite": {
+      "fdatasync": 10,
+      "fsync": 0
+    }
+  },
+  "warmup": 1,
+  "work": "/tmp/def-throughput.1PHQie2q"
+}

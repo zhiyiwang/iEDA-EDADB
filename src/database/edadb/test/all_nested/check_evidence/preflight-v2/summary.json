@@ -1,0 +1,845 @@
+{
+  "phase": "preflight",
+  "status": "PASS",
+  "reference": {
+    "path": "/tmp/start-one-check-final/manifest.json",
+    "sha256": "f8db334849656f3915173086117d76e3a1bb7ee7e8d2dd6dd9cbca7f27d747f2"
+  },
+  "binary": {
+    "path": "/tmp/nested-inline-duck-v2/iEDA",
+    "sha256": "2def14ca55ce20644e587e69469161f7f591990a6359100ab85945a8eb383876"
+  },
+  "graph": {
+    "path": "/tmp/nested-inline-duck-v2/graph",
+    "sha256": "dea0daf5585ef684b9a1f8826e51aabb1ba552f517f478f9f23d5d8bffde20c3"
+  },
+  "build": {
+    "path": "/tmp/nested-inline-duck-v2/build.json",
+    "sha256": "cc7833975dde3d700f2a0f2e6a15c61d52a9f8a1a9c0e4ec40ff004d58ce24f3"
+  },
+  "locks": [
+    "pin-batch",
+    "net-window-pairs",
+    "all-nested-snapshot"
+  ],
+  "manifest": {
+    "path": "/tmp/all-nested-preflight-check-v1/manifest.json",
+    "sha256": "7338934d065a3b7dfa17d0abe88209de0342f998a032e8a3d6234152fbc291c7"
+  },
+  "cases": {
+    "all-aux_optional": {
+      "fixture": "aux_optional",
+      "status": "PASS",
+      "write_env": {
+        "EDADB_DUCKDB_NESTED_ROOT": "iDesign,iDieSD,iRow,iTrackGridSD,iGCellGrid,iVia,iRegion,iInstSD,iPinSD,iBlockageSD,iSlotSD,iGroupSD,iFillSD,iSpecNetSD,iNetSD"
+      },
+      "exits": {
+        "write": [
+          0,
+          1
+        ],
+        "ordered": [
+          0,
+          1
+        ],
+        "lookup": [
+          0,
+          1
+        ],
+        "graph": [
+          0,
+          1
+        ]
+      },
+      "actual_nested": [
+        "iNetSD",
+        "iPinSD"
+      ],
+      "tables": 31,
+      "selected_collections_not_nested": [
+        "iBlockageSD",
+        "iDieSD",
+        "iFillSD",
+        "iGroupSD",
+        "iRegion",
+        "iSlotSD",
+        "iSpecNetSD",
+        "iTrackGridSD",
+        "iVia"
+      ],
+      "graph": {
+        "trace_sha256": "0e388c7145b663f01551b4120b40a9b6bf52521c6b313d3d6e6089c54ccf63bf",
+        "backlinks": 1780,
+        "virtual": 0,
+        "export_sha256": "8fc1c3032ee3d1b54cac25fe01d1ec966d79d5828021c622be354a9631bb0cb1"
+      }
+    },
+    "all-filler": {
+      "fixture": "filler",
+      "status": "PASS",
+      "write_env": {
+        "EDADB_DUCKDB_NESTED_ROOT": "iDesign,iDieSD,iRow,iTrackGridSD,iGCellGrid,iVia,iRegion,iInstSD,iPinSD,iBlockageSD,iSlotSD,iGroupSD,iFillSD,iSpecNetSD,iNetSD"
+      },
+      "exits": {
+        "write": [
+          0,
+          1
+        ],
+        "ordered": [
+          0,
+          1
+        ],
+        "lookup": [
+          0,
+          1
+        ],
+        "graph": [
+          0,
+          1
+        ]
+      },
+      "actual_nested": [
+        "iNetSD",
+        "iPinSD"
+      ],
+      "tables": 31,
+      "selected_collections_not_nested": [
+        "iBlockageSD",
+        "iDieSD",
+        "iFillSD",
+        "iGroupSD",
+        "iRegion",
+        "iSlotSD",
+        "iSpecNetSD",
+        "iTrackGridSD",
+        "iVia"
+      ],
+      "graph": {
+        "trace_sha256": "0cc751634899e42d2c741705ddfbecb912c536105a6f9b46ee2c2cae28b6125e",
+        "backlinks": 1784,
+        "virtual": 0,
+        "export_sha256": "b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e"
+      }
+    },
+    "all-via_branches": {
+      "fixture": "via_branches",
+      "status": "PASS",
+      "write_env": {
+        "EDADB_DUCKDB_NESTED_ROOT": "iDesign,iDieSD,iRow,iTrackGridSD,iGCellGrid,iVia,iRegion,iInstSD,iPinSD,iBlockageSD,iSlotSD,iGroupSD,iFillSD,iSpecNetSD,iNetSD"
+      },
+      "exits": {
+        "write": [
+          0,
+          1
+        ],
+        "ordered": [
+          0,
+          1
+        ],
+        "lookup": [
+          0,
+          1
+        ],
+        "graph": [
+          0,
+          1
+        ]
+      },
+      "actual_nested": [
+        "iNetSD",
+        "iPinSD"
+      ],
+      "tables": 31,
+      "selected_collections_not_nested": [
+        "iBlockageSD",
+        "iDieSD",
+        "iFillSD",
+        "iGroupSD",
+        "iRegion",
+        "iSlotSD",
+        "iSpecNetSD",
+        "iTrackGridSD",
+        "iVia"
+      ],
+      "graph": {
+        "trace_sha256": "0e388c7145b663f01551b4120b40a9b6bf52521c6b313d3d6e6089c54ccf63bf",
+        "backlinks": 1780,
+        "virtual": 0,
+        "export_sha256": "4cc2608212641c6cb92a14de41a73b9d9d94a550be471374b77b3acf33dd7df3"
+      }
+    },
+    "collections-aux_optional": {
+      "fixture": "aux_optional",
+      "status": "PASS",
+      "write_env": {
+        "EDADB_DUCKDB_NESTED_ROOT": "iDieSD,iTrackGridSD,iVia,iRegion,iPinSD,iBlockageSD,iSlotSD,iGroupSD,iFillSD,iSpecNetSD,iNetSD"
+      },
+      "exits": {
+        "write": [
+          0,
+          1
+        ],
+        "ordered": [
+          0,
+          1
+        ],
+        "lookup": [
+          0,
+          1
+        ],
+        "graph": [
+          0,
+          1
+        ]
+      },
+      "actual_nested": [
+        "iNetSD",
+        "iPinSD"
+      ],
+      "tables": 31,
+      "selected_collections_not_nested": [
+        "iBlockageSD",
+        "iDieSD",
+        "iFillSD",
+        "iGroupSD",
+        "iRegion",
+        "iSlotSD",
+        "iSpecNetSD",
+        "iTrackGridSD",
+        "iVia"
+      ],
+      "graph": {
+        "trace_sha256": "0e388c7145b663f01551b4120b40a9b6bf52521c6b313d3d6e6089c54ccf63bf",
+        "backlinks": 1780,
+        "virtual": 0,
+        "export_sha256": "8fc1c3032ee3d1b54cac25fe01d1ec966d79d5828021c622be354a9631bb0cb1"
+      }
+    },
+    "collections-filler": {
+      "fixture": "filler",
+      "status": "PASS",
+      "write_env": {
+        "EDADB_DUCKDB_NESTED_ROOT": "iDieSD,iTrackGridSD,iVia,iRegion,iPinSD,iBlockageSD,iSlotSD,iGroupSD,iFillSD,iSpecNetSD,iNetSD"
+      },
+      "exits": {
+        "write": [
+          0,
+          1
+        ],
+        "ordered": [
+          0,
+          1
+        ],
+        "lookup": [
+          0,
+          1
+        ],
+        "graph": [
+          0,
+          1
+        ]
+      },
+      "actual_nested": [
+        "iNetSD",
+        "iPinSD"
+      ],
+      "tables": 31,
+      "selected_collections_not_nested": [
+        "iBlockageSD",
+        "iDieSD",
+        "iFillSD",
+        "iGroupSD",
+        "iRegion",
+        "iSlotSD",
+        "iSpecNetSD",
+        "iTrackGridSD",
+        "iVia"
+      ],
+      "graph": {
+        "trace_sha256": "0cc751634899e42d2c741705ddfbecb912c536105a6f9b46ee2c2cae28b6125e",
+        "backlinks": 1784,
+        "virtual": 0,
+        "export_sha256": "b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e"
+      }
+    },
+    "collections-via_branches": {
+      "fixture": "via_branches",
+      "status": "PASS",
+      "write_env": {
+        "EDADB_DUCKDB_NESTED_ROOT": "iDieSD,iTrackGridSD,iVia,iRegion,iPinSD,iBlockageSD,iSlotSD,iGroupSD,iFillSD,iSpecNetSD,iNetSD"
+      },
+      "exits": {
+        "write": [
+          0,
+          1
+        ],
+        "ordered": [
+          0,
+          1
+        ],
+        "lookup": [
+          0,
+          1
+        ],
+        "graph": [
+          0,
+          1
+        ]
+      },
+      "actual_nested": [
+        "iNetSD",
+        "iPinSD"
+      ],
+      "tables": 31,
+      "selected_collections_not_nested": [
+        "iBlockageSD",
+        "iDieSD",
+        "iFillSD",
+        "iGroupSD",
+        "iRegion",
+        "iSlotSD",
+        "iSpecNetSD",
+        "iTrackGridSD",
+        "iVia"
+      ],
+      "graph": {
+        "trace_sha256": "0e388c7145b663f01551b4120b40a9b6bf52521c6b313d3d6e6089c54ccf63bf",
+        "backlinks": 1780,
+        "virtual": 0,
+        "export_sha256": "4cc2608212641c6cb92a14de41a73b9d9d94a550be471374b77b3acf33dd7df3"
+      }
+    },
+    "iBlockageSD": {
+      "fixture": "aux_optional",
+      "status": "PASS",
+      "write_env": {
+        "EDADB_DUCKDB_NESTED_ROOT": "iBlockageSD"
+      },
+      "exits": {
+        "write": [
+          0,
+          1
+        ],
+        "ordered": [
+          0,
+          1
+        ],
+        "lookup": [
+          0,
+          1
+        ],
+        "graph": [
+          0,
+          1
+        ]
+      },
+      "actual_nested": [],
+      "tables": 41,
+      "selected_collections_not_nested": [
+        "iBlockageSD"
+      ],
+      "graph": {
+        "trace_sha256": "0e388c7145b663f01551b4120b40a9b6bf52521c6b313d3d6e6089c54ccf63bf",
+        "backlinks": 1780,
+        "virtual": 0,
+        "export_sha256": "8fc1c3032ee3d1b54cac25fe01d1ec966d79d5828021c622be354a9631bb0cb1"
+      }
+    },
+    "iDesign": {
+      "fixture": "design_fields",
+      "status": "PASS",
+      "write_env": {
+        "EDADB_DUCKDB_NESTED_ROOT": "iDesign"
+      },
+      "exits": {
+        "write": [
+          0,
+          1
+        ],
+        "ordered": [
+          0,
+          1
+        ],
+        "lookup": [
+          0,
+          1
+        ],
+        "graph": [
+          0,
+          1
+        ]
+      },
+      "actual_nested": [],
+      "tables": 41,
+      "selected_collections_not_nested": [],
+      "graph": {
+        "trace_sha256": "0e388c7145b663f01551b4120b40a9b6bf52521c6b313d3d6e6089c54ccf63bf",
+        "backlinks": 1780,
+        "virtual": 0,
+        "export_sha256": "30ee65c2fb7cd1a8ab07b77190cb4fb2ee0809eec08f4f6ed0bfffa5f53c79b8"
+      }
+    },
+    "iDieSD": {
+      "fixture": "die_polygon",
+      "status": "PASS",
+      "write_env": {
+        "EDADB_DUCKDB_NESTED_ROOT": "iDieSD"
+      },
+      "exits": {
+        "write": [
+          0,
+          1
+        ],
+        "ordered": [
+          0,
+          1
+        ],
+        "lookup": [
+          0,
+          1
+        ],
+        "graph": [
+          0,
+          1
+        ]
+      },
+      "actual_nested": [],
+      "tables": 41,
+      "selected_collections_not_nested": [
+        "iDieSD"
+      ],
+      "graph": {
+        "trace_sha256": "0e388c7145b663f01551b4120b40a9b6bf52521c6b313d3d6e6089c54ccf63bf",
+        "backlinks": 1780,
+        "virtual": 0,
+        "export_sha256": "df079c1f1a382d4cb4d789e73f0e36aa6117a97019ce482306eb9dff9eb45879"
+      }
+    },
+    "iFillSD": {
+      "fixture": "aux_optional",
+      "status": "PASS",
+      "write_env": {
+        "EDADB_DUCKDB_NESTED_ROOT": "iFillSD"
+      },
+      "exits": {
+        "write": [
+          0,
+          1
+        ],
+        "ordered": [
+          0,
+          1
+        ],
+        "lookup": [
+          0,
+          1
+        ],
+        "graph": [
+          0,
+          1
+        ]
+      },
+      "actual_nested": [],
+      "tables": 41,
+      "selected_collections_not_nested": [
+        "iFillSD"
+      ],
+      "graph": {
+        "trace_sha256": "0e388c7145b663f01551b4120b40a9b6bf52521c6b313d3d6e6089c54ccf63bf",
+        "backlinks": 1780,
+        "virtual": 0,
+        "export_sha256": "8fc1c3032ee3d1b54cac25fe01d1ec966d79d5828021c622be354a9631bb0cb1"
+      }
+    },
+    "iGCellGrid": {
+      "fixture": "grid_branches",
+      "status": "PASS",
+      "write_env": {
+        "EDADB_DUCKDB_NESTED_ROOT": "iGCellGrid"
+      },
+      "exits": {
+        "write": [
+          0,
+          1
+        ],
+        "ordered": [
+          0,
+          1
+        ],
+        "lookup": [
+          0,
+          1
+        ],
+        "graph": [
+          0,
+          1
+        ]
+      },
+      "actual_nested": [],
+      "tables": 41,
+      "selected_collections_not_nested": [],
+      "graph": {
+        "trace_sha256": "0cc751634899e42d2c741705ddfbecb912c536105a6f9b46ee2c2cae28b6125e",
+        "backlinks": 1784,
+        "virtual": 0,
+        "export_sha256": "7878c227463fd501edcbc2b6f45423e2028f0a66f928fb98cc4392f08bcda0f9"
+      }
+    },
+    "iGroupSD": {
+      "fixture": "group_branches",
+      "status": "PASS",
+      "write_env": {
+        "EDADB_DUCKDB_NESTED_ROOT": "iGroupSD"
+      },
+      "exits": {
+        "write": [
+          0,
+          1
+        ],
+        "ordered": [
+          0,
+          1
+        ],
+        "lookup": [
+          0,
+          1
+        ],
+        "graph": [
+          0,
+          1
+        ]
+      },
+      "actual_nested": [],
+      "tables": 41,
+      "selected_collections_not_nested": [
+        "iGroupSD"
+      ],
+      "graph": {
+        "trace_sha256": "0e388c7145b663f01551b4120b40a9b6bf52521c6b313d3d6e6089c54ccf63bf",
+        "backlinks": 1780,
+        "virtual": 0,
+        "export_sha256": "8fc1c3032ee3d1b54cac25fe01d1ec966d79d5828021c622be354a9631bb0cb1"
+      }
+    },
+    "iInstSD": {
+      "fixture": "instance_branches",
+      "status": "PASS",
+      "write_env": {
+        "EDADB_DUCKDB_NESTED_ROOT": "iInstSD"
+      },
+      "exits": {
+        "write": [
+          0,
+          1
+        ],
+        "ordered": [
+          0,
+          1
+        ],
+        "lookup": [
+          0,
+          1
+        ],
+        "graph": [
+          0,
+          1
+        ]
+      },
+      "actual_nested": [],
+      "tables": 41,
+      "selected_collections_not_nested": [],
+      "graph": {
+        "trace_sha256": "0e388c7145b663f01551b4120b40a9b6bf52521c6b313d3d6e6089c54ccf63bf",
+        "backlinks": 1780,
+        "virtual": 0,
+        "export_sha256": "12dbfc7b0eb619b16605d25c171b9171c429d21323e01ea6a5d2907fe3582aed"
+      }
+    },
+    "iNetSD": {
+      "fixture": "net_branches",
+      "status": "PASS",
+      "write_env": {
+        "EDADB_DUCKDB_NESTED_ROOT": "iNetSD"
+      },
+      "exits": {
+        "write": [
+          0,
+          1
+        ],
+        "ordered": [
+          0,
+          1
+        ],
+        "lookup": [
+          0,
+          1
+        ],
+        "graph": [
+          0,
+          1
+        ]
+      },
+      "actual_nested": [
+        "iNetSD"
+      ],
+      "tables": 34,
+      "selected_collections_not_nested": [],
+      "graph": {
+        "trace_sha256": "99e71be3486bc7dcfd71d4c20897e058ba26a303d02d71ce4dcc5b31d2ad213c",
+        "backlinks": 1785,
+        "virtual": 2,
+        "export_sha256": "4e551da3869f245d4dd1fa39d673f470ee9c1b9a0275cb87d1466503875a2ce0"
+      }
+    },
+    "iPinSD": {
+      "fixture": "pin_branches",
+      "status": "PASS",
+      "write_env": {
+        "EDADB_DUCKDB_NESTED_ROOT": "iPinSD"
+      },
+      "exits": {
+        "write": [
+          0,
+          1
+        ],
+        "ordered": [
+          0,
+          1
+        ],
+        "lookup": [
+          0,
+          1
+        ],
+        "graph": [
+          0,
+          1
+        ]
+      },
+      "actual_nested": [
+        "iPinSD"
+      ],
+      "tables": 38,
+      "selected_collections_not_nested": [],
+      "graph": {
+        "trace_sha256": "0e388c7145b663f01551b4120b40a9b6bf52521c6b313d3d6e6089c54ccf63bf",
+        "backlinks": 1780,
+        "virtual": 0,
+        "export_sha256": "8c9f405687e17797b6d01259408aa24aece1c0cdad0644684f0fa3d12543e17b"
+      }
+    },
+    "iRegion": {
+      "fixture": "group_branches",
+      "status": "PASS",
+      "write_env": {
+        "EDADB_DUCKDB_NESTED_ROOT": "iRegion"
+      },
+      "exits": {
+        "write": [
+          0,
+          1
+        ],
+        "ordered": [
+          0,
+          1
+        ],
+        "lookup": [
+          0,
+          1
+        ],
+        "graph": [
+          0,
+          1
+        ]
+      },
+      "actual_nested": [],
+      "tables": 41,
+      "selected_collections_not_nested": [
+        "iRegion"
+      ],
+      "graph": {
+        "trace_sha256": "0e388c7145b663f01551b4120b40a9b6bf52521c6b313d3d6e6089c54ccf63bf",
+        "backlinks": 1780,
+        "virtual": 0,
+        "export_sha256": "8fc1c3032ee3d1b54cac25fe01d1ec966d79d5828021c622be354a9631bb0cb1"
+      }
+    },
+    "iRow": {
+      "fixture": "default_ipl",
+      "status": "PASS",
+      "write_env": {
+        "EDADB_DUCKDB_NESTED_ROOT": "iRow"
+      },
+      "exits": {
+        "write": [
+          0,
+          1
+        ],
+        "ordered": [
+          0,
+          1
+        ],
+        "lookup": [
+          0,
+          1
+        ],
+        "graph": [
+          0,
+          1
+        ]
+      },
+      "actual_nested": [],
+      "tables": 41,
+      "selected_collections_not_nested": [],
+      "graph": {
+        "trace_sha256": "0e388c7145b663f01551b4120b40a9b6bf52521c6b313d3d6e6089c54ccf63bf",
+        "backlinks": 1780,
+        "virtual": 0,
+        "export_sha256": "26fc1e9ff16bf660c403cb9d3f0a8714be0ffd7a945d20fae76027e6c6d5dd85"
+      }
+    },
+    "iSlotSD": {
+      "fixture": "aux_optional",
+      "status": "PASS",
+      "write_env": {
+        "EDADB_DUCKDB_NESTED_ROOT": "iSlotSD"
+      },
+      "exits": {
+        "write": [
+          0,
+          1
+        ],
+        "ordered": [
+          0,
+          1
+        ],
+        "lookup": [
+          0,
+          1
+        ],
+        "graph": [
+          0,
+          1
+        ]
+      },
+      "actual_nested": [],
+      "tables": 41,
+      "selected_collections_not_nested": [
+        "iSlotSD"
+      ],
+      "graph": {
+        "trace_sha256": "0e388c7145b663f01551b4120b40a9b6bf52521c6b313d3d6e6089c54ccf63bf",
+        "backlinks": 1780,
+        "virtual": 0,
+        "export_sha256": "8fc1c3032ee3d1b54cac25fe01d1ec966d79d5828021c622be354a9631bb0cb1"
+      }
+    },
+    "iSpecNetSD": {
+      "fixture": "special_net_branches",
+      "status": "PASS",
+      "write_env": {
+        "EDADB_DUCKDB_NESTED_ROOT": "iSpecNetSD"
+      },
+      "exits": {
+        "write": [
+          0,
+          1
+        ],
+        "ordered": [
+          0,
+          1
+        ],
+        "lookup": [
+          0,
+          1
+        ],
+        "graph": [
+          0,
+          1
+        ]
+      },
+      "actual_nested": [],
+      "tables": 41,
+      "selected_collections_not_nested": [
+        "iSpecNetSD"
+      ],
+      "graph": {
+        "trace_sha256": "0e388c7145b663f01551b4120b40a9b6bf52521c6b313d3d6e6089c54ccf63bf",
+        "backlinks": 1780,
+        "virtual": 0,
+        "export_sha256": "c6d8249ab316dafbc4e4a411a0118417d685a78030fe2a8d82852b4f0992a9d7"
+      }
+    },
+    "iTrackGridSD": {
+      "fixture": "grid_branches",
+      "status": "PASS",
+      "write_env": {
+        "EDADB_DUCKDB_NESTED_ROOT": "iTrackGridSD"
+      },
+      "exits": {
+        "write": [
+          0,
+          1
+        ],
+        "ordered": [
+          0,
+          1
+        ],
+        "lookup": [
+          0,
+          1
+        ],
+        "graph": [
+          0,
+          1
+        ]
+      },
+      "actual_nested": [],
+      "tables": 41,
+      "selected_collections_not_nested": [
+        "iTrackGridSD"
+      ],
+      "graph": {
+        "trace_sha256": "0cc751634899e42d2c741705ddfbecb912c536105a6f9b46ee2c2cae28b6125e",
+        "backlinks": 1784,
+        "virtual": 0,
+        "export_sha256": "7878c227463fd501edcbc2b6f45423e2028f0a66f928fb98cc4392f08bcda0f9"
+      }
+    },
+    "iVia": {
+      "fixture": "via_branches",
+      "status": "PASS",
+      "write_env": {
+        "EDADB_DUCKDB_NESTED_ROOT": "iVia"
+      },
+      "exits": {
+        "write": [
+          0,
+          1
+        ],
+        "ordered": [
+          0,
+          1
+        ],
+        "lookup": [
+          0,
+          1
+        ],
+        "graph": [
+          0,
+          1
+        ]
+      },
+      "actual_nested": [],
+      "tables": 41,
+      "selected_collections_not_nested": [
+        "iVia"
+      ],
+      "graph": {
+        "trace_sha256": "0e388c7145b663f01551b4120b40a9b6bf52521c6b313d3d6e6089c54ccf63bf",
+        "backlinks": 1780,
+        "virtual": 0,
+        "export_sha256": "4cc2608212641c6cb92a14de41a73b9d9d94a550be471374b77b3acf33dd7df3"
+      }
+    }
+  }
+}

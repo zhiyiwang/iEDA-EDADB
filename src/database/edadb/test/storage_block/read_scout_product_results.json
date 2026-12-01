@@ -1,0 +1,751 @@
+{
+  "status": "PASS",
+  "baseline": {
+    "path": "/tmp/pin-batch-duck-v1/iEDA",
+    "sha256": "e02b41406448fd11d882aa2fc7876d44d65830ea2b884faf7736683e04478d42"
+  },
+  "final": {
+    "path": "/tmp/start-one-duck-final/iEDA",
+    "sha256": "6ff9eaa21928a4d6ff94195c4953b208933521644d67038615c3ad55b4dca344"
+  },
+  "build": {
+    "path": "/tmp/start-one-duck-final/build.json",
+    "sha256": "a5fba60fabf0ca43ef375aca5904f0a219a7debb53a2059975f48b11972b8a47"
+  },
+  "header": {
+    "path": "/tmp/storage-block-src-wu8jm9_l/include/edadb/backend/duckdb/DbManager4Duckdb.h",
+    "sha256": "11794dc978b17442e53e8e30048f34ba66c56672e409f0610fba5c728624d58e"
+  },
+  "fixture": {
+    "path": "/tmp/pin-batch-check-v1/filler/candidate.db",
+    "sha256": "34da5f7cf8ede3bf6b7f7fedba43fccc97d18ae3aa3cf1983210dde70bedc6f0"
+  },
+  "input": {
+    "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/design/sky130_gcd/result/iPL_filler_result.def",
+    "sha256": "b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e"
+  },
+  "driver": {
+    "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/edadb/performance/benchmark.tcl",
+    "sha256": "3c980c473568778644cb2b0b1c47aa8d1fd2e466b1d933a579157075b2039b7f"
+  },
+  "cpu": 17,
+  "observer": {
+    "path": "/tmp/start-one-product-observer-final/observer.so",
+    "sha256": "48ec7bc6088d94de888449288b4e094b62df06f5e7aa5bb6ee68cda66ffa14b7"
+  },
+  "observer_source": {
+    "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/src/database/edadb/test/storage_block/read_scout_product.cpp",
+    "sha256": "4df06bb7795d36ea0bb2b63b8b6434f1dc1312d9a0c779f604ed64f73f2f0ada"
+  },
+  "checker": {
+    "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/src/database/edadb/test/storage_block/read_scout_product.py",
+    "sha256": "950c028194c6f1650c54daff2170d51dde89c4a542e3deec29b33af0ecc10dfe"
+  },
+  "compile": [
+    "g++-10",
+    "-O2",
+    "-std=c++17",
+    "-shared",
+    "-fPIC",
+    "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/src/database/edadb/test/storage_block/read_scout_product.cpp",
+    "-I/home/zhiyiwang/cs/db/duckdb/sources/v1.5.6",
+    "-L/home/zhiyiwang/cs/db/duckdb/sources/v1.5.6",
+    "-Wl,-rpath,/home/zhiyiwang/cs/db/duckdb/sources/v1.5.6",
+    "-lduckdb",
+    "-ldl",
+    "-o",
+    "/tmp/start-one-product-observer-final/observer.so"
+  ],
+  "cases": {
+    "baseline-read": {
+      "command": [
+        "taskset",
+        "-c",
+        "17",
+        "/tmp/pin-batch-duck-v1/iEDA",
+        "-script",
+        "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/edadb/performance/benchmark.tcl"
+      ],
+      "startup_environment": {
+        "EDADB_BENCH_DUCKDB_THREADS": "1"
+      },
+      "mode": "read",
+      "database": "/tmp/pin-batch-check-v1/filler/candidate.db",
+      "created_joined": {
+        "database_open": [
+          39,
+          0
+        ],
+        "connection_open": [
+          39,
+          0
+        ],
+        "late_set": [
+          39,
+          39
+        ],
+        "exit": [
+          39,
+          39
+        ]
+      },
+      "log": {
+        "path": "/tmp/start-one-product-observer-final/baseline-read.log",
+        "sha256": "29da7da6cb0e4c450858e9dbec4ea1388d86858137cc7370876ba1946ab741a4"
+      },
+      "ordered_def": {
+        "path": "/tmp/start-one-product-observer-final/baseline-read.def",
+        "sha256": "b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e"
+      },
+      "snapshots": {
+        "open": "63c2b79348a1f29c6f5ef5f58ae9f95249b794f0e8c233662918b2d201fe779a",
+        "late_set": "cdf56318b2a96bfbb7efbf4c5b535a0d1d29874f93209680dd86afd2e7fc750a"
+      }
+    },
+    "final-read": {
+      "command": [
+        "taskset",
+        "-c",
+        "17",
+        "/tmp/start-one-duck-final/iEDA",
+        "-script",
+        "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/edadb/performance/benchmark.tcl"
+      ],
+      "startup_environment": {
+        "EDADB_DUCKDB_THREADS": "1"
+      },
+      "mode": "read",
+      "database": "/tmp/pin-batch-check-v1/filler/candidate.db",
+      "created_joined": {
+        "database_open": [
+          0,
+          0
+        ],
+        "connection_open": [
+          0,
+          0
+        ],
+        "exit": [
+          0,
+          0
+        ]
+      },
+      "log": {
+        "path": "/tmp/start-one-product-observer-final/final-read.log",
+        "sha256": "8cb5961744bb84aa18a4a9d75b5ede6cc87dd22c49c8c38210cfa98113ef3757"
+      },
+      "ordered_def": {
+        "path": "/tmp/start-one-product-observer-final/final-read.def",
+        "sha256": "b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e"
+      },
+      "snapshots": {
+        "open": "cdf56318b2a96bfbb7efbf4c5b535a0d1d29874f93209680dd86afd2e7fc750a"
+      }
+    },
+    "final-unset": {
+      "command": [
+        "taskset",
+        "-c",
+        "17",
+        "/tmp/start-one-duck-final/iEDA",
+        "-script",
+        "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/edadb/performance/benchmark.tcl"
+      ],
+      "startup_environment": {},
+      "mode": "read",
+      "database": "/tmp/pin-batch-check-v1/filler/candidate.db",
+      "created_joined": {
+        "database_open": [
+          39,
+          0
+        ],
+        "connection_open": [
+          39,
+          0
+        ],
+        "exit": [
+          39,
+          39
+        ]
+      },
+      "log": {
+        "path": "/tmp/start-one-product-observer-final/final-unset.log",
+        "sha256": "5a36f666780c1bea0f64a162cb705a1e1d9505f7bc922640524990b570039088"
+      },
+      "ordered_def": {
+        "path": "/tmp/start-one-product-observer-final/final-unset.def",
+        "sha256": "b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e"
+      },
+      "snapshots": {
+        "open": "63c2b79348a1f29c6f5ef5f58ae9f95249b794f0e8c233662918b2d201fe779a"
+      }
+    },
+    "baseline-write": {
+      "command": [
+        "taskset",
+        "-c",
+        "17",
+        "/tmp/pin-batch-duck-v1/iEDA",
+        "-script",
+        "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/edadb/performance/benchmark.tcl"
+      ],
+      "startup_environment": {
+        "EDADB_BENCH_DUCKDB_THREADS": "1"
+      },
+      "mode": "write",
+      "database": "/tmp/start-one-product-observer-final/write.db",
+      "created_joined": {
+        "database_open": [
+          39,
+          0
+        ],
+        "connection_open": [
+          39,
+          0
+        ],
+        "late_set": [
+          39,
+          39
+        ],
+        "exit": [
+          39,
+          39
+        ]
+      },
+      "log": {
+        "path": "/tmp/start-one-product-observer-final/baseline-write.log",
+        "sha256": "48328575bdcc7cb6734424f56933fd2617145b5d6b866a87c6153b6e932dddf9"
+      },
+      "snapshots": {
+        "open": "ea26de448adb77a22012933df48671baa74501e7783ff859d6beabd9095ac0d4",
+        "late_set": "5504950d78113218da8b54a13506b422415f7f31650535a8cef2f0e8f6e3ffa8"
+      }
+    },
+    "final-write": {
+      "command": [
+        "taskset",
+        "-c",
+        "17",
+        "/tmp/start-one-duck-final/iEDA",
+        "-script",
+        "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/edadb/performance/benchmark.tcl"
+      ],
+      "startup_environment": {
+        "EDADB_DUCKDB_THREADS": "1"
+      },
+      "mode": "write",
+      "database": "/tmp/start-one-product-observer-final/write.db",
+      "created_joined": {
+        "database_open": [
+          0,
+          0
+        ],
+        "connection_open": [
+          0,
+          0
+        ],
+        "exit": [
+          0,
+          0
+        ]
+      },
+      "log": {
+        "path": "/tmp/start-one-product-observer-final/final-write.log",
+        "sha256": "5ef5b101911fa45436d51e032fa6360a969cdefa0d971833e7c76ec85482a1c9"
+      },
+      "snapshots": {
+        "open": "5504950d78113218da8b54a13506b422415f7f31650535a8cef2f0e8f6e3ffa8"
+      }
+    },
+    "final-reopen": {
+      "command": [
+        "taskset",
+        "-c",
+        "17",
+        "/tmp/start-one-duck-final/iEDA",
+        "-script",
+        "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/edadb/performance/benchmark.tcl"
+      ],
+      "startup_environment": {
+        "EDADB_DUCKDB_THREADS": "1"
+      },
+      "mode": "read",
+      "database": "/tmp/start-one-product-observer-final/write.db",
+      "created_joined": {
+        "database_open": [
+          0,
+          0
+        ],
+        "connection_open": [
+          0,
+          0
+        ],
+        "exit": [
+          0,
+          0
+        ]
+      },
+      "log": {
+        "path": "/tmp/start-one-product-observer-final/final-reopen.log",
+        "sha256": "3dfe4339ac7f73bcacaebd499d65dfb827f932525fa7ddc4ff32dd402cb0dc95"
+      },
+      "ordered_def": {
+        "path": "/tmp/start-one-product-observer-final/final-reopen.def",
+        "sha256": "b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e"
+      },
+      "snapshots": {
+        "open": "5504950d78113218da8b54a13506b422415f7f31650535a8cef2f0e8f6e3ffa8"
+      }
+    }
+  },
+  "snapshots": {
+    "63c2b79348a1f29c6f5ef5f58ae9f95249b794f0e8c233662918b2d201fe779a": {},
+    "cdf56318b2a96bfbb7efbf4c5b535a0d1d29874f93209680dd86afd2e7fc750a": {
+      "threads": "1",
+      "worker_threads": "1",
+      "write_buffer_row_group_memory_limit": "10.0 GiB"
+    },
+    "ea26de448adb77a22012933df48671baa74501e7783ff859d6beabd9095ac0d4": {
+      "temp_directory": "/tmp/start-one-product-observer-final/write.db.tmp"
+    },
+    "5504950d78113218da8b54a13506b422415f7f31650535a8cef2f0e8f6e3ffa8": {
+      "temp_directory": "/tmp/start-one-product-observer-final/write.db.tmp",
+      "threads": "1",
+      "worker_threads": "1",
+      "write_buffer_row_group_memory_limit": "10.0 GiB"
+    }
+  },
+  "settings_equal": {
+    "baseline-read.late_set == final-read.open": 159,
+    "baseline-read.open == final-unset.open": 159,
+    "baseline-write.late_set == final-write.open": 159,
+    "final-write.open == final-reopen.open": 159
+  },
+  "physical_block_bytes": [
+    262144,
+    262144
+  ],
+  "tables": {
+    "iBlockageSD": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "iBlockageSD__rect_list_sd_IdbRectSD": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "iDesign": [
+      1,
+      1,
+      0,
+      0
+    ],
+    "iDieSD": [
+      1,
+      1,
+      0,
+      0
+    ],
+    "iDieSD_points_sd_iCoordSD": [
+      2,
+      2,
+      0,
+      0
+    ],
+    "iFillSD": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "iFillSD__coordinate_list_sd_iCoordSD": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "iFillSD__rect_list_sd_IdbRectSD": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "iGCellGrid": [
+      6,
+      6,
+      0,
+      0
+    ],
+    "iGroupSD": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "iGroupSD__instance_name_vec_sd___edadb_primitive_vector": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "iInstSD": [
+      2604,
+      2604,
+      0,
+      0
+    ],
+    "iNetSD": [
+      677,
+      677,
+      0,
+      0
+    ],
+    "iNetSD__instance_pin_list_sd_iNetPinRef": [
+      1730,
+      1730,
+      0,
+      0
+    ],
+    "iNetSD__io_pin_name_list_sd___edadb_primitive_vector": [
+      54,
+      54,
+      0,
+      0
+    ],
+    "iNetSD__wire_list_sd_iRegWireSD": [
+      677,
+      677,
+      0,
+      0
+    ],
+    "iNetSD__wire_list_sd_iRegWireSD__segment_list_sd_iRegWireSegSD": [
+      8997,
+      8997,
+      0,
+      0
+    ],
+    "iNetSD__wire_list_sd_iRegWireSD__segment_list_sd_iRegWireSegSD__point_list_sd_iCoordSD": [
+      14256,
+      14256,
+      0,
+      0
+    ],
+    "iNetSD__wire_list_sd_iRegWireSD__segment_list_sd_iRegWireSegSD__via_ref_list_sd_iRegViaRef": [
+      3716,
+      3716,
+      0,
+      0
+    ],
+    "iNetSD__wire_list_sd_iRegWireSD__segment_list_sd_iRegWireSegSD__virtual_point_index_list_sd___edadb_primitive_vector": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "iPinSD": [
+      56,
+      56,
+      0,
+      0
+    ],
+    "iPinSD__io_term_sd_iTermSD__port_list_sd_iPortSD": [
+      56,
+      56,
+      0,
+      0
+    ],
+    "iPinSD__io_term_sd_iTermSD__port_list_sd_iPortSD__layer_shape_list_sd_iLayerShapeSD": [
+      56,
+      56,
+      0,
+      0
+    ],
+    "iPinSD__io_term_sd_iTermSD__port_list_sd_iPortSD__layer_shape_list_sd_iLayerShapeSD__rect_list_sd_IdbRectSD": [
+      56,
+      56,
+      0,
+      0
+    ],
+    "iRegion": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "iRegion__boudary_list_IdbRectSD": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "iRow": [
+      39,
+      39,
+      0,
+      0
+    ],
+    "iSlotSD": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "iSlotSD__rect_list_sd_IdbRectSD": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "iSpecNetSD": [
+      2,
+      2,
+      0,
+      0
+    ],
+    "iSpecNetSD__instance_pin_list_sd_iSpecPinRef": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "iSpecNetSD__io_pin_name_list_sd___edadb_primitive_vector": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "iSpecNetSD__pin_string_list_sd___edadb_primitive_vector": [
+      6,
+      6,
+      0,
+      0
+    ],
+    "iSpecNetSD__wire_list_sd_iSpecWireSD": [
+      2,
+      2,
+      0,
+      0
+    ],
+    "iSpecNetSD__wire_list_sd_iSpecWireSD__segment_list_sd_iSpecWireSegSD": [
+      639,
+      639,
+      0,
+      0
+    ],
+    "iSpecNetSD__wire_list_sd_iSpecWireSD__segment_list_sd_iSpecWireSegSD__point_list_sd_iCoordSD": [
+      697,
+      697,
+      0,
+      0
+    ],
+    "iTrackGridSD": [
+      12,
+      12,
+      0,
+      0
+    ],
+    "iTrackGridSD__layer_name_vec_sd___edadb_primitive_vector": [
+      12,
+      12,
+      0,
+      0
+    ],
+    "iVia": [
+      4,
+      4,
+      0,
+      0
+    ],
+    "iVia__master_instance_iViaMasterSD_fixed_layer_shape_list_sd_iLayerShapeSD": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "iVia__master_instance_iViaMasterSD_fixed_layer_shape_list_sd_iLayerShapeSD__rect_list_sd_IdbRectSD": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "raw_manifest": {
+    "path": "/tmp/start-one-product-observer-final/manifest.json",
+    "sha256": "0db716a854d0c17bdba010673088f298e26f29968b7067c059280959081a9768"
+  },
+  "settings_reference": {
+    "count": 159,
+    "sha256": "63c2b79348a1f29c6f5ef5f58ae9f95249b794f0e8c233662918b2d201fe779a",
+    "names": [
+      "Calendar",
+      "TimeZone",
+      "__delta_only_variant_encoding_enabled",
+      "access_mode",
+      "allocator_background_threads",
+      "allocator_bulk_deallocation_flush_threshold",
+      "allocator_flush_threshold",
+      "allow_community_extensions",
+      "allow_extensions_metadata_mismatch",
+      "allow_parser_override_extension",
+      "allow_persistent_secrets",
+      "allow_unredacted_secrets",
+      "allow_unsigned_extensions",
+      "allowed_configs",
+      "allowed_directories",
+      "allowed_paths",
+      "arrow_large_buffer_size",
+      "arrow_lossless_conversion",
+      "arrow_output_list_view",
+      "arrow_output_version",
+      "asof_loop_join_threshold",
+      "auto_checkpoint_skip_wal_threshold",
+      "autoinstall_extension_repository",
+      "autoinstall_known_extensions",
+      "autoload_known_extensions",
+      "binary_as_string",
+      "block_allocator_memory",
+      "catalog_error_max_schemas",
+      "checkpoint_threshold",
+      "current_transaction_invalidation_policy",
+      "custom_extension_repository",
+      "custom_profiling_settings",
+      "custom_user_agent",
+      "debug_asof_iejoin",
+      "debug_checkpoint_abort",
+      "debug_checkpoint_scan_sleep_ms",
+      "debug_checkpoint_sleep_ms",
+      "debug_eviction_queue_sleep_micro_seconds",
+      "debug_force_external",
+      "debug_force_no_cross_product",
+      "debug_physical_table_scan_execution_strategy",
+      "debug_skip_checkpoint_on_commit",
+      "debug_verify_blocks",
+      "debug_verify_vector",
+      "debug_window_mode",
+      "default_block_size",
+      "default_collation",
+      "default_null_order",
+      "default_order",
+      "default_secret_storage",
+      "deprecated_using_key_syntax",
+      "disable_database_invalidation",
+      "disable_parquet_prefetching",
+      "disable_timestamptz_casts",
+      "disabled_compression_methods",
+      "disabled_filesystems",
+      "disabled_log_types",
+      "disabled_optimizers",
+      "duckdb_api",
+      "dynamic_or_filter_threshold",
+      "enable_caching_operators",
+      "enable_external_access",
+      "enable_external_file_cache",
+      "enable_fsst_vectors",
+      "enable_geoparquet_conversion",
+      "enable_http_logging",
+      "enable_http_metadata_cache",
+      "enable_logging",
+      "enable_macro_dependencies",
+      "enable_object_cache",
+      "enable_optimistic_write",
+      "enable_profiling",
+      "enable_progress_bar",
+      "enable_progress_bar_print",
+      "enable_view_dependencies",
+      "enabled_log_types",
+      "errors_as_json",
+      "experimental_metadata_reuse",
+      "explain_output",
+      "extension_directories",
+      "extension_directory",
+      "external_threads",
+      "file_search_path",
+      "force_bitpacking_mode",
+      "force_column_metadata_reuse",
+      "force_compression",
+      "force_mbedtls_unsafe",
+      "force_variant_shredding",
+      "geometry_minimum_shredding_size",
+      "home_directory",
+      "http_logging_output",
+      "http_proxy",
+      "http_proxy_password",
+      "http_proxy_username",
+      "ieee_floating_point_ops",
+      "ignore_unknown_crs",
+      "immediate_transaction_mode",
+      "index_scan_max_count",
+      "index_scan_percentage",
+      "integer_division",
+      "lambda_syntax",
+      "late_materialization_max_rows",
+      "lock_configuration",
+      "log_query_path",
+      "logging_level",
+      "logging_mode",
+      "logging_storage",
+      "max_expression_depth",
+      "max_memory",
+      "max_temp_directory_size",
+      "max_vacuum_tasks",
+      "memory_limit",
+      "merge_join_threshold",
+      "nested_loop_join_threshold",
+      "null_order",
+      "old_implicit_casting",
+      "order_by_non_integer_literal",
+      "ordered_aggregate_threshold",
+      "parquet_metadata_cache",
+      "partitioned_write_flush_threshold",
+      "partitioned_write_max_open_files",
+      "password",
+      "perfect_ht_threshold",
+      "pin_threads",
+      "pivot_filter_threshold",
+      "pivot_limit",
+      "prefer_range_joins",
+      "prefetch_all_parquet_files",
+      "preserve_identifier_case",
+      "preserve_insertion_order",
+      "produce_arrow_string_view",
+      "profile_output",
+      "profiling_coverage",
+      "profiling_mode",
+      "profiling_output",
+      "progress_bar_time",
+      "scalar_subquery_error_on_multiple_rows",
+      "scheduler_process_partial",
+      "schema",
+      "search_path",
+      "secret_directory",
+      "storage_block_prefetch",
+      "storage_compatibility_version",
+      "streaming_buffer_size",
+      "temp_directory",
+      "temp_file_encryption",
+      "threads",
+      "user",
+      "username",
+      "vacuum_rebuild_indexes",
+      "validate_external_file_cache",
+      "variant_minimum_shredding_size",
+      "wal_autocheckpoint",
+      "wal_autocheckpoint_entries",
+      "warnings_as_errors",
+      "worker_threads",
+      "write_buffer_row_group_count",
+      "write_buffer_row_group_memory_limit",
+      "zstd_min_string_length"
+    ],
+    "selected_values": {
+      "threads": "40",
+      "worker_threads": "40",
+      "write_buffer_row_group_memory_limit": "502.1 MiB",
+      "default_block_size": "262144"
+    }
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "status": "PASS",
+  "identity": {
+    "control": {
+      "path": "/tmp/all-nested-snapshot-v1/iEDA",
+      "sha256": "f28957bdccb572e4c8a20f3bb515f5380090b6633c99eacdbd032229f9f0cff0"
+    },
+    "candidate": {
+      "path": "/tmp/fetch-once.o4fDgCtr/capped/iEDA",
+      "sha256": "e1684547654b59912bc6170b77bc5dcb7567151f6ba6215c9e18605e8dccb49c"
+    },
+    "graph": {
+      "path": "/tmp/fetch-once.o4fDgCtr/capped/graph",
+      "sha256": "d6e1287a3404740eff1c015d818d0054a96f2d90d0ece4595d0821a19b1abd7a"
+    },
+    "build": {
+      "path": "/tmp/fetch-once.o4fDgCtr/capped/build.json",
+      "sha256": "8d594b6e31b66f807a9416e6d3ee77c06cbf786d9534aa2f6671e901210d063e"
+    },
+    "patch": "3d2752d1c62462de7fd27ac751ecfc4bd65b50e996d31b7402905e476d992b6f",
+    "gate": {
+      "path": "/tmp/all-nested-candidate-check-v3/manifest.json",
+      "sha256": "fa5ebcb2e4d76dcf1d5374c1dbb04af565ab6ed6cb697a9b8a8684b21d0b0739"
+    },
+    "inputs": {
+      "filler": {
+        "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/design/sky130_gcd/result/iPL_filler_result.def",
+        "sha256": "b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e",
+        "native_export_sha256": "b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e",
+        "def_bytes": 726155
+      },
+      "routed_irt": {
+        "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/design/sky130_gcd/result/iRT_result.def",
+        "sha256": "f9eb71174bcb296eec2d83b1152c5bb975816432ddf828b1f9a16cfb87085143",
+        "native_export_sha256": "25b0c2d5ec93463ef0c2b935ee86086a2602bd97a666c71843bc6f373dab8960",
+        "def_bytes": 616168
+      }
+    },
+    "db": {
+      "filler": {
+        "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/src/database/edadb/test/all_nested/bench-work/bench-timing-v1-b4/filler-1-all-single-1/design.db",
+        "sha256": "c8900474aeaae4e762ff8333b49081c0c806eeeadd3b9118d1f1dee2f20f9bec"
+      },
+      "routed_irt": {
+        "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/src/database/edadb/test/all_nested/bench-work/bench-timing-v1-b4/routed_irt-1-all-single-1/design.db",
+        "sha256": "2c0e0af3babf1a5c29e587ab8ded84d55c19e12b74431392cea108687470a664"
+      }
+    }
+  },
+  "units": {
+    "control-fetch_once_test": {
+      "path": "/tmp/fetch-once.o4fDgCtr/gate/control-fetch_once_test.log",
+      "sha256": "e6291fa39c1e73000e2e53161f3305a0e89c08c1156c2b6e801a497a42d70d30"
+    },
+    "candidate-fetch_once_test": {
+      "path": "/tmp/fetch-once.o4fDgCtr/gate/candidate-fetch_once_test.log",
+      "sha256": "7255d4b5d2068ff49f3c276851bf4dda694db349d1181846672beb52b5f2219f"
+    },
+    "candidate-DbDuckdbStatement": {
+      "path": "/tmp/fetch-once.o4fDgCtr/gate/candidate-DbDuckdbStatement.log",
+      "sha256": "b92cd95934ef11c09e23b5ae744235a1de1ffa2c585e1d4c68d6ead738ac4125"
+    }
+  },
+  "cases": {
+    "filler": {
+      "ordered": {
+        "exit": 0,
+        "markers": 1,
+        "log": {
+          "path": "/tmp/fetch-once.o4fDgCtr/gate/filler/ordered.log",
+          "sha256": "eb6748be5bde0c7985ffad6a4847646b02d40ad8fd506147be88741d0b1bad4c"
+        },
+        "errors": [],
+        "def": {
+          "path": "/tmp/fetch-once.o4fDgCtr/gate/filler/ordered.def",
+          "sha256": "b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e"
+        },
+        "instances": 2604,
+        "component_body_sha256": "c65084d02f43a94c9622106785556147bf50cf65df975f8acb8ed93c53e000ce"
+      },
+      "lookup": {
+        "exit": 0,
+        "markers": 1,
+        "log": {
+          "path": "/tmp/fetch-once.o4fDgCtr/gate/filler/lookup.log",
+          "sha256": "6161fd0501d59ea867a7f1b1601ffd1071fabc741dd2c31dd1c356ac255cd0e1"
+        },
+        "errors": [],
+        "def": {
+          "path": "/tmp/fetch-once.o4fDgCtr/gate/filler/lookup.def",
+          "sha256": "b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e"
+        },
+        "instances": 2604,
+        "component_body_sha256": "c65084d02f43a94c9622106785556147bf50cf65df975f8acb8ed93c53e000ce"
+      },
+      "graph": {
+        "exit": 0,
+        "markers": 1,
+        "log": {
+          "path": "/tmp/fetch-once.o4fDgCtr/gate/filler/graph.log",
+          "sha256": "0aba07279fa97e0f3eed3a7ca4dee81fd1a9763d5eefb65834170122a09782cb"
+        },
+        "errors": [],
+        "oracle": {
+          "trace_sha256": "0cc751634899e42d2c741705ddfbecb912c536105a6f9b46ee2c2cae28b6125e",
+          "backlinks": 1784,
+          "virtual": 0,
+          "export_sha256": "b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e"
+        }
+      }
+    },
+    "routed_irt": {
+      "ordered": {
+        "exit": 0,
+        "markers": 1,
+        "log": {
+          "path": "/tmp/fetch-once.o4fDgCtr/gate/routed_irt/ordered.log",
+          "sha256": "5aec3acd3f6f4b001709e464a66e7f4ccfb4a428e4d60484db0eda86f7835e46"
+        },
+        "errors": [],
+        "def": {
+          "path": "/tmp/fetch-once.o4fDgCtr/gate/routed_irt/ordered.def",
+          "sha256": "25b0c2d5ec93463ef0c2b935ee86086a2602bd97a666c71843bc6f373dab8960"
+        },
+        "instances": 1460,
+        "component_body_sha256": "02b0c3557a7af94de5f3c8460a9b9f5210fb0e888f3259398ed2e40002235aae"
+      },
+      "lookup": {
+        "exit": 0,
+        "markers": 1,
+        "log": {
+          "path": "/tmp/fetch-once.o4fDgCtr/gate/routed_irt/lookup.log",
+          "sha256": "0b27130c7649e94f505f25a06a2893de7643f256cff4f9706d8750964fd73303"
+        },
+        "errors": [],
+        "def": {
+          "path": "/tmp/fetch-once.o4fDgCtr/gate/routed_irt/lookup.def",
+          "sha256": "25b0c2d5ec93463ef0c2b935ee86086a2602bd97a666c71843bc6f373dab8960"
+        },
+        "instances": 1460,
+        "component_body_sha256": "02b0c3557a7af94de5f3c8460a9b9f5210fb0e888f3259398ed2e40002235aae"
+      },
+      "graph": {
+        "exit": 0,
+        "markers": 1,
+        "log": {
+          "path": "/tmp/fetch-once.o4fDgCtr/gate/routed_irt/graph.log",
+          "sha256": "a395bd6be112e0ef9f378a6fcd990099b128e24f599fc9bbd742e999848a0e69"
+        },
+        "errors": [],
+        "oracle": {
+          "trace_sha256": "0cc751634899e42d2c741705ddfbecb912c536105a6f9b46ee2c2cae28b6125e",
+          "backlinks": 1784,
+          "virtual": 0,
+          "export_sha256": "25b0c2d5ec93463ef0c2b935ee86086a2602bd97a666c71843bc6f373dab8960"
+        }
+      }
+    }
+  },
+  "test_build": {
+    "path": "/tmp/fetch-once.o4fDgCtr/tests/tests.json",
+    "sha256": "402822e3e71c7cb6e666cc47f90afa57c347296055175d5d86be8e42e79c47bc"
+  }
+}

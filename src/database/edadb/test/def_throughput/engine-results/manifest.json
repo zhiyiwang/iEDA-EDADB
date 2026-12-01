@@ -1,0 +1,53 @@
+{
+  "seed_db_sha256": {
+    "sqlite": "9422f83ff212bae31a7f6aa53dca9f44da769351524ad277522f9e98dac2cfa8",
+    "duckdb": "00e7ccbf86e8cad0d6745e052e25f5adcaa868fa79f19e2fb360b3d2f03b57e0"
+  },
+  "stored_rows": 34358,
+  "full_projection_tables": 34,
+  "text_fk_byte_lengths": {
+    "3": 1432,
+    "5": 893,
+    "7": 77,
+    "8": 71,
+    "9": 1053,
+    "10": 330,
+    "11": 1415,
+    "12": 334,
+    "13": 33,
+    "14": 106,
+    "15": 5879,
+    "17": 11682,
+    "18": 4090,
+    "19": 2278,
+    "20": 1170,
+    "21": 99
+  },
+  "cpu": 2,
+  "duckdb_threads": 1,
+  "warmup": 1,
+  "formal_rounds": 5,
+  "source_def_sha256": "b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e",
+  "ieda_base": "071d1e7fd",
+  "core_base": "03b43ee",
+  "summary_sha256": "334dc1dccbf0d9f7aa0231300314f30915045ad53f5a08fc338d52135b59297c",
+  "binaries": {
+    "native": "de00f3c2306292c1a7c557948dcce302d4911c042b5bbb267ffa32683f80edf3",
+    "sqlite": "7cb13938db7fb70ef7691f950b865c2aaf2453a4327002eff82d5d6463349a88",
+    "duckdb": "a6edf634785e8a2ceddcc5a2732cb3653836dd6866723d05fc223b0cbfcd9859",
+    "candidate": "1490dab68a5864c41e378eb313e216057bbfe958003b33be4668eff9d328b008"
+  },
+  "engine": "6282c54c60a4f348d807dbd10874a8bad68efa7491355a0a15e9dd061dd0c04d",
+  "artifacts": {
+    "samples.tsv": "87fa5885e7bb078c4ee17da50e8f6401c4bdd1f2dc06a6a9b54e00cbf70a8d2e",
+    "audit.tsv": "17ea6471cddb2ccc420dd70f8456acd7c95d529ce3c23d2e57a267e97f40d348",
+    "sqlite.sql": "f0706f29f22b9ed6392051d76c354723d6346fbe5f3be4e4ab65b03366aff8aa",
+    "duckdb.sql": "21689ec988a2a3e0e60c6d85e858e8db3278b7d9a582fed3258fc99607de4902"
+  },
+  "canonical": "b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e",
+  "source": {
+    "engine_suite.py": "0f6966305d0dbc62f2d2242a809c76b1aeabd0e976c11bf3973e7fe3f86eca88",
+    "engine.cpp": "aea513bf204c25e83051cf82437e6505592b05146ce651ba5b1e3f01899895cf",
+    "DbStatement4Sqlite.h": "6c40c1f9f88e1be7d37746daf632b110cf5dfe9d623c16818f2bdf535cee77fe"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "binary": {
+    "path": "/tmp/storage-block-duck-v1/iEDA",
+    "sha256": "4e037a3ac1a664d1df9441de6ee8d3075c98005ca08be2dee9aa790fc2641000"
+  },
+  "input": {
+    "path": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/scripts/design/sky130_gcd/result/iPL_filler_result.def",
+    "sha256": "b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e",
+    "native_export_sha256": "b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e"
+  },
+  "files": [
+    {
+      "block": 262144,
+      "total_blocks": 45,
+      "used_blocks": 45,
+      "free_blocks": 0,
+      "bytes": 11808768
+    },
+    {
+      "block": 131072,
+      "total_blocks": 48,
+      "used_blocks": 48,
+      "free_blocks": 0,
+      "bytes": 6303744
+    },
+    {
+      "block": 65536,
+      "total_blocks": 57,
+      "used_blocks": 57,
+      "free_blocks": 0,
+      "bytes": 3747840
+    },
+    {
+      "block": 32768,
+      "total_blocks": 85,
+      "used_blocks": 85,
+      "free_blocks": 0,
+      "bytes": 2797568
+    },
+    {
+      "block": 16384,
+      "total_blocks": 136,
+      "used_blocks": 136,
+      "free_blocks": 0,
+      "bytes": 2240512
+    }
+  ]
+}

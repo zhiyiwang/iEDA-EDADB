@@ -1,0 +1,73 @@
+round	route	phase	ms	schema_ms	data_ms	close_ms	rows_cells_digest
+0	product:native	native_def_read	72.498				
+0	product:native	native_def_write	8.5				
+0	product:sqlite	edadb_write	407.515				
+0	product:duckdb	edadb_write	25074.018				
+0	product:sqlite	edadb_read	126.01				
+0	product:candidate	edadb_read	120.492				
+0	sqlite:read	read	60.5437				34370,298830,4931622526050321810
+0	sqlite:single	write	564.797	80.1782	484.618	0.220024	
+0	sqlite:multi	write	364.599	80.5309	284.068	0.215251	
+0	duckdb:read	read	91.9966				34370,298830,4931622526050321810
+0	duckdb:append	write	635.884	94.1386	541.745	12.1641	
+0	product:duckdb	edadb_read	267.204				
+1	product:sqlite	edadb_write	372.399				
+1	product:duckdb	edadb_write	25031.86				
+1	product:candidate	edadb_read	120.713				
+1	product:sqlite	edadb_read	126.032				
+1	sqlite:read	read	60.6803				34370,298830,4931622526050321810
+1	sqlite:single	write	355.631	79.7507	275.881	0.220836	
+1	sqlite:multi	write	332.785	81.9335	250.851	0.216305	
+1	duckdb:read	read	92.7556				34370,298830,4931622526050321810
+1	duckdb:append	write	649.362	82.4687	566.894	12.7209	
+1	product:duckdb	edadb_read	267.376				
+1	product:native	native_def_read	75.53				
+1	product:native	native_def_write	8.506				
+2	product:duckdb	edadb_write	24868.618				
+2	product:sqlite	edadb_read	139.159				
+2	product:candidate	edadb_read	136.444				
+2	sqlite:read	read	60.7031				34370,298830,4931622526050321810
+2	sqlite:single	write	363.256	79.1585	284.098	0.217544	
+2	sqlite:multi	write	332.733	81.9184	250.815	0.218192	
+2	duckdb:read	read	92.7114				34370,298830,4931622526050321810
+2	duckdb:append	write	631.952	81.7459	550.206	13.1931	
+2	product:duckdb	edadb_read	267.516				
+2	product:native	native_def_read	75.263				
+2	product:native	native_def_write	8.556				
+2	product:sqlite	edadb_write	350.776				
+3	product:candidate	edadb_read	120.288				
+3	product:sqlite	edadb_read	128.048				
+3	sqlite:read	read	60.8271				34370,298830,4931622526050321810
+3	sqlite:single	write	416.209	81.6928	334.516	0.216976	
+3	sqlite:multi	write	331.689	72.5781	259.111	0.218206	
+3	duckdb:read	read	92.7007				34370,298830,4931622526050321810
+3	duckdb:append	write	689.639	89.3742	600.264	12.5023	
+3	product:duckdb	edadb_read	268.191				
+3	product:native	native_def_read	72.047				
+3	product:native	native_def_write	8.47				
+3	product:sqlite	edadb_write	416.074				
+3	product:duckdb	edadb_write	25065.429				
+4	sqlite:read	read	60.902				34370,298830,4931622526050321810
+4	sqlite:single	write	437.337	103.192	334.145	0.220596	
+4	sqlite:multi	write	557.874	98.5743	459.299	0.220324	
+4	duckdb:read	read	92.2966				34370,298830,4931622526050321810
+4	duckdb:append	write	739.364	97.6534	641.711	12.6113	
+4	product:duckdb	edadb_read	268.028				
+4	product:native	native_def_read	75.303				
+4	product:native	native_def_write	8.488				
+4	product:sqlite	edadb_write	429.937				
+4	product:duckdb	edadb_write	24807.926				
+4	product:sqlite	edadb_read	125.657				
+4	product:candidate	edadb_read	122.239				
+5	sqlite:single	write	421.066	86.9741	334.092	0.218931	
+5	sqlite:multi	write	397.698	80.2798	317.418	0.219679	
+5	duckdb:read	read	92.752				34370,298830,4931622526050321810
+5	duckdb:append	write	730.837	97.4097	633.427	12.7554	
+5	product:duckdb	edadb_read	266.901				
+5	product:native	native_def_read	75.133				
+5	product:native	native_def_write	8.518				
+5	product:sqlite	edadb_write	414.776				
+5	product:duckdb	edadb_write	25057.265				
+5	product:candidate	edadb_read	129.062				
+5	product:sqlite	edadb_read	125.265				
+5	sqlite:read	read	60.9019				34370,298830,4931622526050321810

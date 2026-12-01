@@ -19,5 +19,6 @@ int initReadDb(const char* edadb_path);
  * @return 0 success; <0 fail
  */
 int initWriteDb(const char* edadb_path);
+int initWriteDb(const char* edadb_path, bool keep_schema_transaction);
 
 } // namespace idb::edadb_adapter
