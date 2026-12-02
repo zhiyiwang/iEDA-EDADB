@@ -1,0 +1,28 @@
+{
+  "phase": "fixtures",
+  "status": "PASS",
+  "hashes": {
+    "native": "de00f3c2306292c1a7c557948dcce302d4911c042b5bbb267ffa32683f80edf3",
+    "sqlite": "7cb13938db7fb70ef7691f950b865c2aaf2453a4327002eff82d5d6463349a88",
+    "duckdb": "a6edf634785e8a2ceddcc5a2732cb3653836dd6866723d05fc223b0cbfcd9859",
+    "candidate": "7e35b3c1fc8ed4430d548d89aa34b31295a260941cd80ddd40d44424a975ac81"
+  },
+  "paths": {
+    "native": "/tmp/ieda-compare.LaZAQ4aa/bin-native/iEDA",
+    "sqlite": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/bin-release/iEDA",
+    "duckdb": "/tmp/edadb-sky130-duckdb-20261117/bin/iEDA",
+    "candidate": "/tmp/ieda-core-relational.c96GGbgb/final-fp64/iEDA"
+  },
+  "input": "b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e",
+  "driver": "3c980c473568778644cb2b0b1c47aa8d1fd2e466b1d933a579157075b2039b7f",
+  "cpu": [
+    16,
+    17,
+    18
+  ],
+  "duck_threads": 1,
+  "raw_directory": "/tmp/ieda-core-relational.c96GGbgb/cases-fp64",
+  "files_sha256": {
+    "cases.tsv": "abb724a4eb562092b04ff7ad4e88db428d470b0ccbbbf9d1372dc84aa5ed2a7b"
+  }
+}

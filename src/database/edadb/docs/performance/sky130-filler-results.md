@@ -2,6 +2,8 @@
 
 **原生 DEF 读写最快。** 全量 Ordered 让 DuckDB 的完整读取从 20.74 秒降到 269 毫秒，让 SQLite 从 138 毫秒降到 126 毫秒；它不改变写入。
 
+本页保留 Ordered Scan v1 原始成绩。其后的独立写优化见[关系表 Appender 里程碑](duckdb-relational-appender.md)：同表、同约束、同事务，只更换 DuckDB 写入方式。
+
 ## 1. 怎样测
 
 - 同一份 `iPL_filler_result.def`：726,155 字节，2,604 个 Component、677 个普通 Net。cherry13，Release，固定逻辑 CPU 2，热缓存。各路线串行轮换，预热 1 轮，取 5 轮正式计时的中位数。
