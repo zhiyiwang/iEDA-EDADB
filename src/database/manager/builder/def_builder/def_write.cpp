@@ -424,6 +424,15 @@ int32_t DefWrite::write_via()
       }
 
       writestr(" ;\n");
+    } else if (via_master->is_fix()) {
+      writestr("- %s", via->get_name().c_str());
+      for (auto* fixed : via_master->get_master_fixed_list()) {
+        for (auto* rect : fixed->get_rect_list()) {
+          writestr(" + RECT %s ( %d %d ) ( %d %d )", fixed->get_layer()->get_name().c_str(), rect->get_low_x(), rect->get_low_y(),
+                   rect->get_high_x(), rect->get_high_y());
+        }
+      }
+      writestr(" ;\n");
     }
   }
 
@@ -483,7 +492,9 @@ int32_t DefWrite::write_component()
     string status = IdbEnum::GetInstance()->get_instance_property()->get_status_str(instance->get_status());
     string orient = IdbEnum::GetInstance()->get_site_property()->get_orient_name(instance->get_orient());
 
-    if (instance->has_placed()) {
+    if (instance->get_status() == IdbPlacementStatus::kUnplaced) {
+      writestr("    - %s %s %s + UNPLACED \n", new_inst_name.c_str(), instance->get_cell_master()->get_name().c_str(), type.c_str());
+    } else if (instance->has_placed()) {
       writestr("    - %s %s %s + %s ( %d %d ) %s \n", new_inst_name.c_str(), instance->get_cell_master()->get_name().c_str(), type.c_str(),
                status.c_str(), instance->get_coordinate()->get_x(), instance->get_coordinate()->get_y(), orient.c_str());
     } else {
