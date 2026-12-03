@@ -6,6 +6,11 @@ driver=$(realpath "$(dirname "$0")/physical_roundtrip.tcl")
 export SOURCE=$(realpath "$SOURCE")
 sqlite=$(realpath "$SQLITE_BIN")
 duckdb=$(realpath "$DUCKDB_BIN")
+backends=(sqlite duckdb)
+if [[ -n ${NESTED_BIN:-} ]]; then
+    nested=$(realpath "$NESTED_BIN")
+    backends+=(nested)
+fi
 mkdir "${1:?new output directory}"
 cd "$1"
 export INPUT="$SOURCE/floorplan.def" IEDA_EDADB_READ_MODE=ordered EDADB_STAGE_TIMING=1 EDADB_BENCH_DUCKDB_THREADS=1
@@ -30,8 +35,13 @@ counts "$OUTPUT" > native.counts
 diff -u input.counts native.counts
 INPUT="$PWD/native.def" OUTPUT="$PWD/reopened.def" run reopen "$sqlite" native
 cmp native.def reopened.def
-for backend in sqlite duckdb; do
+for backend in "${backends[@]}"; do
     export DB="$PWD/$backend.db" OUTPUT="$PWD/$backend.def"
+    if [[ $backend == nested ]]; then
+        unset EDADB_DUCKDB_NESTED_ROOT
+        export IEDA_EDADB_SNAPSHOT_TXN=single
+        sha256sum "$nested" >> inputs.sha256
+    fi
     run "$backend-write" "${!backend}" write
     run "$backend-read" "${!backend}" read
     cmp native.def "$OUTPUT"
