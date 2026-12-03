@@ -1,0 +1,60 @@
+{
+  "host": "cherry13",
+  "cpu": 12,
+  "duckdb_threads": 1,
+  "rounds": 1,
+  "warmups": 0,
+  "inputs": {
+    "100mb": {
+      "target_bytes": 100000000,
+      "bytes": 100396389,
+      "seed": "f9eb71174bcb296eec2d83b1152c5bb975816432ddf828b1f9a16cfb87085143",
+      "tiles": 152,
+      "width": 12,
+      "instances": 221920,
+      "pins": 8210,
+      "nets": 102904,
+      "segments": 1367544,
+      "points": 2166912,
+      "sha256": "9b182e5b317f4c12f750178c14939b7b1e2b2d7bd7f230721f8db3543b82f286"
+    }
+  },
+  "driver_sha256": "3c980c473568778644cb2b0b1c47aa8d1fd2e466b1d933a579157075b2039b7f",
+  "runner_sha256": "3d4f1818b4223248044db02df15f5b7de7705ed2e1e3e44f04482373c6148e81",
+  "binaries": {
+    "native": [
+      "/tmp/ieda-compare.LaZAQ4aa/bin-native/iEDA",
+      "de00f3c2306292c1a7c557948dcce302d4911c042b5bbb267ffa32683f80edf3"
+    ],
+    "sqlite": [
+      "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/bin-release/iEDA",
+      "7cb13938db7fb70ef7691f950b865c2aaf2453a4327002eff82d5d6463349a88"
+    ],
+    "before": [
+      "/tmp/ieda-core-relational.c96GGbgb/final-fp64/iEDA",
+      "7e35b3c1fc8ed4430d548d89aa34b31295a260941cd80ddd40d44424a975ac81"
+    ],
+    "after": [
+      "/tmp/appender-family-bench.ywzn33s6/iEDA",
+      "04daf8e7090f2b5b8b875247f87fb4ac42c5a66ff70501702b35041e1c5bc71b"
+    ]
+  },
+  "schedule": [
+    [
+      "100mb",
+      "native"
+    ],
+    [
+      "100mb",
+      "after"
+    ],
+    [
+      "100mb",
+      "sqlite"
+    ],
+    [
+      "100mb",
+      "before"
+    ]
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "binary": "04daf8e7090f2b5b8b875247f87fb4ac42c5a66ff70501702b35041e1c5bc71b",
+  "input": "b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e",
+  "probe": "6464d0e6c36a80287082866887ffcc9f80a08fcaaff835ed2b500a9baa0b5b44",
+  "tables": 41,
+  "stored_rows": 34358,
+  "prepared_inserts": 0,
+  "successful_appender_flushes": 111,
+  "appended_rows": 34358
+}

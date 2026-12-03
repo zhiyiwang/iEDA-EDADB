@@ -1,0 +1,21 @@
+{
+  "ieda_parent": "8349924ff2ffa16f135e81400cdbeb0d66c3e302",
+  "core_parent": "116a80548b08366be94031fc7597f4d5d27f3629",
+  "modified_sources_sha256": {
+    "src/database/manager/builder/def_builder/def_write_edadb.cpp": "d1d59cb5814d75bd4f0712c0055e9ac9e71060ad9eb9e1701087d6339c0f5660",
+    "src/database/edadb/core/include/edadb.h": "684483680ef9a4e67b034d5f66f4ebe3094457800a035d700dd3204ca1650281",
+    "src/database/edadb/core/include/edadb/backend/duckdb/DbTableOpInsert4Duckdb.h": "d71e9adf2638afc246c3083a9708cbc062b2d4d4d78fb306363d31d19da88709",
+    "src/database/edadb/core/test/shared/DbGeneratedInsert.cpp": "26954e2355f931d447de8726784e79ed5ed0299c42a9e89e38f3defb11c95e65",
+    "src/database/edadb/test/core_relational/failure_retry.tcl": "40340a956216ae59c87a6ad2b953b1c6f760c0f483c51118790f82fcf6f4a9f2"
+  },
+  "passed_focused_release_ctest": {
+    "duck": [
+      "DbDuckdbAppenderContract",
+      "DbDuckdbAppenderMappedColumns",
+      "DbGeneratedInsert"
+    ],
+    "sqlite": [
+      "DbGeneratedInsert"
+    ]
+  }
+}

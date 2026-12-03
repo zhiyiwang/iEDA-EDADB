@@ -1,0 +1,139 @@
+{
+  "milestone": "milestone/ieda-edadb-duckdb-relational-appender-v2",
+  "host": "cherry13",
+  "date": "2026-12-03",
+  "core_commit": "95e5083375ebd52ea634043f54aae2198126dcff",
+  "def_writer_sha256": "2cd5a9550062c8653add4b13e9f7888c82073fe9417beb9f7dd4a7f6b65fd789",
+  "runner_sha256": "a7f23ea33fda36eb15ef429be48d505549b87521c23b52bcaf8c94b9d033781e",
+  "read_samples_sha256": "312dcd1808bd04374e7197a9ac8ad2f5b4c7581235a473898640db48abc0ec20",
+  "core_release_ctest_passed": {
+    "SQLITE": [
+      "DbChildReadTraversal",
+      "DbDeepForeignKeys",
+      "DbGeneratedInsert",
+      "DbOrderedReadAll",
+      "DbReadExceptionOwnership",
+      "DbTableOpReuse"
+    ],
+    "DUCKDB": [
+      "DbDeepForeignKeys",
+      "DbDuckdbAppenderContract",
+      "DbDuckdbAppenderMappedColumns",
+      "DbDuckdbFailureBoundaries",
+      "DbDuckdbOwnedReplacement",
+      "DbDuckdbRelationalOracle",
+      "DbDuckdbShadowContract",
+      "DbDuckdbStatement",
+      "DbGeneratedInsert",
+      "DbOrderedReadAll",
+      "DbReadExceptionOwnership"
+    ]
+  },
+  "sqlite_adapter_fault": {
+    "status": "PASS",
+    "fault_mode": "insert",
+    "rollback_all_tables_empty": true,
+    "same_process_retry": true,
+    "strict_def_equal": true,
+    "input_sha256": "b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e"
+  },
+  "duckdb_retry_trigger": "Pre-existing output file rejected; the duplicate-PK rollback is tested separately in a fresh database.",
+  "binaries": {
+    "sqlite": "a3f965a27094ef30c51750bd46f705f2c67c9731a99f03d2a085164780dae776",
+    "duckdb": "fb4f47fd18037d98e4533b4fae12fe926bc9ab604f8dbe188105e58af2cda805"
+  },
+  "cases": {
+    "default_ipl": {
+      "input": "26fc1e9ff16bf660c403cb9d3f0a8714be0ffd7a945d20fae76027e6c6d5dd85",
+      "native": "26fc1e9ff16bf660c403cb9d3f0a8714be0ffd7a945d20fae76027e6c6d5dd85",
+      "sqlite": "26fc1e9ff16bf660c403cb9d3f0a8714be0ffd7a945d20fae76027e6c6d5dd85",
+      "duckdb": "26fc1e9ff16bf660c403cb9d3f0a8714be0ffd7a945d20fae76027e6c6d5dd85"
+    },
+    "design_fields": {
+      "input": "30ee65c2fb7cd1a8ab07b77190cb4fb2ee0809eec08f4f6ed0bfffa5f53c79b8",
+      "native": "30ee65c2fb7cd1a8ab07b77190cb4fb2ee0809eec08f4f6ed0bfffa5f53c79b8",
+      "sqlite": "30ee65c2fb7cd1a8ab07b77190cb4fb2ee0809eec08f4f6ed0bfffa5f53c79b8",
+      "duckdb": "30ee65c2fb7cd1a8ab07b77190cb4fb2ee0809eec08f4f6ed0bfffa5f53c79b8"
+    },
+    "design_fallback": {
+      "input": "684e33c77a8a76e316fa57f7b7b4dc9a6e934d06450d0e9c3c8bbf96e23e2ef5",
+      "native": "26fc1e9ff16bf660c403cb9d3f0a8714be0ffd7a945d20fae76027e6c6d5dd85",
+      "sqlite": "26fc1e9ff16bf660c403cb9d3f0a8714be0ffd7a945d20fae76027e6c6d5dd85",
+      "duckdb": "26fc1e9ff16bf660c403cb9d3f0a8714be0ffd7a945d20fae76027e6c6d5dd85"
+    },
+    "die_polygon": {
+      "input": "df079c1f1a382d4cb4d789e73f0e36aa6117a97019ce482306eb9dff9eb45879",
+      "native": "df079c1f1a382d4cb4d789e73f0e36aa6117a97019ce482306eb9dff9eb45879",
+      "sqlite": "df079c1f1a382d4cb4d789e73f0e36aa6117a97019ce482306eb9dff9eb45879",
+      "duckdb": "df079c1f1a382d4cb4d789e73f0e36aa6117a97019ce482306eb9dff9eb45879"
+    },
+    "aux_optional": {
+      "input": "2210abfc9307c0b6230e97d6a05cc0f690be703ed2d0e405ac17a43ddc4833ae",
+      "native": "8fc1c3032ee3d1b54cac25fe01d1ec966d79d5828021c622be354a9631bb0cb1",
+      "sqlite": "8fc1c3032ee3d1b54cac25fe01d1ec966d79d5828021c622be354a9631bb0cb1",
+      "duckdb": "8fc1c3032ee3d1b54cac25fe01d1ec966d79d5828021c622be354a9631bb0cb1"
+    },
+    "pin_derived": {
+      "input": "ff4e74f45786fa3625286f47579a635f1784f9b360f19ef5fb012797bd8bf416",
+      "native": "ff4e74f45786fa3625286f47579a635f1784f9b360f19ef5fb012797bd8bf416",
+      "sqlite": "ff4e74f45786fa3625286f47579a635f1784f9b360f19ef5fb012797bd8bf416",
+      "duckdb": "ff4e74f45786fa3625286f47579a635f1784f9b360f19ef5fb012797bd8bf416"
+    },
+    "pin_writer": {
+      "input": "4c3699babd1a6ae8fc19c6737bafcfdfbf5c00bfce849a72c5030cabad0a9e74",
+      "native": "76b7a31336919e309803d4d45ae99f721a372796dfd1ee4a49662d288a3277c9",
+      "sqlite": "76b7a31336919e309803d4d45ae99f721a372796dfd1ee4a49662d288a3277c9",
+      "duckdb": "76b7a31336919e309803d4d45ae99f721a372796dfd1ee4a49662d288a3277c9"
+    },
+    "pin_branches": {
+      "input": "56f27ee24ce780ca8bb894e98dd8ace4121444ecb5f3cad6a4aab31ffef531eb",
+      "native": "8c9f405687e17797b6d01259408aa24aece1c0cdad0644684f0fa3d12543e17b",
+      "sqlite": "8c9f405687e17797b6d01259408aa24aece1c0cdad0644684f0fa3d12543e17b",
+      "duckdb": "8c9f405687e17797b6d01259408aa24aece1c0cdad0644684f0fa3d12543e17b"
+    },
+    "group_branches": {
+      "input": "64c96960443a7c83bd1b1b11b0927a1660a733e574e2064e54c53c88be867904",
+      "native": "8fc1c3032ee3d1b54cac25fe01d1ec966d79d5828021c622be354a9631bb0cb1",
+      "sqlite": "8fc1c3032ee3d1b54cac25fe01d1ec966d79d5828021c622be354a9631bb0cb1",
+      "duckdb": "8fc1c3032ee3d1b54cac25fe01d1ec966d79d5828021c622be354a9631bb0cb1"
+    },
+    "special_net_branches": {
+      "input": "8734e4eefcdfaf31f13ae6d43002fd9547aaedcbc8672975887b48fc7f977901",
+      "native": "c6d8249ab316dafbc4e4a411a0118417d685a78030fe2a8d82852b4f0992a9d7",
+      "sqlite": "c6d8249ab316dafbc4e4a411a0118417d685a78030fe2a8d82852b4f0992a9d7",
+      "duckdb": "c6d8249ab316dafbc4e4a411a0118417d685a78030fe2a8d82852b4f0992a9d7"
+    },
+    "grid_branches": {
+      "input": "df465867ad8abc3155a280c5ba39b5da648a0ec51a4e5870b9cb4eb047596e27",
+      "native": "7878c227463fd501edcbc2b6f45423e2028f0a66f928fb98cc4392f08bcda0f9",
+      "sqlite": "7878c227463fd501edcbc2b6f45423e2028f0a66f928fb98cc4392f08bcda0f9",
+      "duckdb": "7878c227463fd501edcbc2b6f45423e2028f0a66f928fb98cc4392f08bcda0f9"
+    },
+    "via_branches": {
+      "input": "0e97afc5692b4e1be14d006849feb1c3e420f8079e4779f0bddd8a77ce253ec9",
+      "native": "4cc2608212641c6cb92a14de41a73b9d9d94a550be471374b77b3acf33dd7df3",
+      "sqlite": "4cc2608212641c6cb92a14de41a73b9d9d94a550be471374b77b3acf33dd7df3",
+      "duckdb": "4cc2608212641c6cb92a14de41a73b9d9d94a550be471374b77b3acf33dd7df3"
+    },
+    "instance_branches": {
+      "input": "b938936130f940ff25b8970f58aaaf5908fd0b98fd82be236a00348824a9322e",
+      "native": "12dbfc7b0eb619b16605d25c171b9171c429d21323e01ea6a5d2907fe3582aed",
+      "sqlite": "12dbfc7b0eb619b16605d25c171b9171c429d21323e01ea6a5d2907fe3582aed",
+      "duckdb": "12dbfc7b0eb619b16605d25c171b9171c429d21323e01ea6a5d2907fe3582aed"
+    },
+    "routed_irt": {
+      "input": "f9eb71174bcb296eec2d83b1152c5bb975816432ddf828b1f9a16cfb87085143",
+      "native": "25b0c2d5ec93463ef0c2b935ee86086a2602bd97a666c71843bc6f373dab8960",
+      "sqlite": "25b0c2d5ec93463ef0c2b935ee86086a2602bd97a666c71843bc6f373dab8960",
+      "duckdb": "25b0c2d5ec93463ef0c2b935ee86086a2602bd97a666c71843bc6f373dab8960"
+    },
+    "net_branches": {
+      "input": "0aa4e854fee6d870361ef4f708d3a2d54373fcf38da4ce00284d957e0da4a5cb",
+      "native": "4e551da3869f245d4dd1fa39d673f470ee9c1b9a0275cb87d1466503875a2ce0",
+      "sqlite": "4e551da3869f245d4dd1fa39d673f470ee9c1b9a0275cb87d1466503875a2ce0",
+      "duckdb": "4e551da3869f245d4dd1fa39d673f470ee9c1b9a0275cb87d1466503875a2ce0"
+    }
+  },
+  "rollback_empty_tables": 41,
+  "retry_def_sha256": "b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e"
+}

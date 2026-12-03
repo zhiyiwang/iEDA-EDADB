@@ -1,0 +1,29 @@
+{
+  "host": "cherry13",
+  "cpu": 12,
+  "rounds": 1,
+  "warmups": 0,
+  "input": "/tmp/sky130-scale.VE8DHdwW/gcd_x16.def",
+  "bytes": 10229331,
+  "input_sha256": "e740c9cd5f7b43ab663fa683bf40f5cc35d2c9ecd36f53b7b54fb9c11f6367d5",
+  "driver_sha256": "3c980c473568778644cb2b0b1c47aa8d1fd2e466b1d933a579157075b2039b7f",
+  "runner_sha256": "7057d42a5090c6aeda00c7121104d1b5beeb5c8a725e5b60fa7b4b16ff254df0",
+  "binaries": {
+    "native": [
+      "/tmp/ieda-compare.LaZAQ4aa/bin-native/iEDA",
+      "de00f3c2306292c1a7c557948dcce302d4911c042b5bbb267ffa32683f80edf3"
+    ],
+    "sqlite": [
+      "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/bin-release/iEDA",
+      "7cb13938db7fb70ef7691f950b865c2aaf2453a4327002eff82d5d6463349a88"
+    ],
+    "before": [
+      "/tmp/ieda-core-relational.c96GGbgb/final-fp64/iEDA",
+      "7e35b3c1fc8ed4430d548d89aa34b31295a260941cd80ddd40d44424a975ac81"
+    ],
+    "after": [
+      "/tmp/appender-family-bench.ywzn33s6/iEDA",
+      "04daf8e7090f2b5b8b875247f87fb4ac42c5a66ff70501702b35041e1c5bc71b"
+    ]
+  }
+}

@@ -7,6 +7,7 @@
 
 #include "def_write_edadb.h"
 
+#include <limits>
 #include <string>
 #include <utility>
 
@@ -15,6 +16,19 @@
 #include "edadb_stage_timing.h"
 
 namespace {
+
+template <typename Root>
+bool writeIndexedRoots(const std::vector<Root*>& roots, const char* family) {
+    if (roots.size() > std::numeric_limits<uint32_t>::max()) return false;
+    // EDADB supplies one empty Shadow per index; the adapter only converts the corresponding iDB object.
+    // false uses the design transaction already opened by writeDb2Edadb(), not one transaction per object.
+    return edadb::insertGenerated<edadb::Shadow<Root>>(roots.size(), [&](size_t index, auto& shadow) {
+        auto position = static_cast<uint32_t>(index);
+        if (shadow.toShadow(roots[index], &position)) return true;
+        std::cerr << family << ": failed to convert root " << index << '\n';
+        return false;
+    }, false);
+}
 
 template <typename Function>
 auto profileAdapterPhase(std::string_view phase, Function&& function)
@@ -57,6 +71,12 @@ bool DefWriteEdadb::writeDb2Edadb(const char* edadb_path) {
         std::cerr << "Error: DefWriteEdadb::_def_service is nullptr" << std::endl;
         return false;
     }
+
+    struct CloseFailedFile {
+        bool owned;
+        ~CloseFailedFile() { if (owned) edadb::closeDatabase(); }
+    } failed_file{edadb::Config::backend_type == edadb::DbBackendType::DUCKDB && edadb_path && *edadb_path
+                  && std::string_view(edadb_path) != ":memory:" && !edadb::DbManager::i().isConnected()};
 
     const int init_status = profileAdapterPhase("adapter.init", [&]() {
         return edadb_adapter::initWriteDb(edadb_path);
@@ -128,6 +148,7 @@ bool DefWriteEdadb::writeDb2Edadb(const char* edadb_path) {
         }
     }
     EDADB_IDB_DEBUG_STREAM << "[EDADB-IDB] DefWriteEdadb::writeDb2Edadb completed" << std::endl;
+    failed_file.owned = false;
     return true;
 } // writeDbToEdadb
 
@@ -406,25 +427,7 @@ int32_t DefWriteEdadb::writeIdbInstance(void) {
     EDADB_IDB_DEBUG_STREAM << "[EDADB-IDB] writeIdbInstance insert instance_count="
               << inst_vec.size() << std::endl;
 
-    if (inst_vec.empty()) {
-      return kDbSuccess;
-    }
-
-    // Keep one root Shadow alive; reuse SQL and the outer design transaction.
-    auto insert_op = edadb::makeInsertOp<edadb::Shadow<idb::IdbInstance>>();
-    for (uint32_t inst_idx = 0; inst_idx < inst_vec.size(); ++inst_idx) {
-        edadb::Shadow<idb::IdbInstance> inst_sd;
-        if (!inst_sd.toShadow(inst_vec[inst_idx], &inst_idx)) {
-            std::cerr << "DefWriteEdadb::writeIdbInstance failed to convert instance shadow" << std::endl;
-            return kDbFail;
-        }
-        if (insert_op.insert(&inst_sd) < 0) {
-            std::cerr << "DefWriteEdadb::writeIdbInstance failed to insert shadow" << std::endl;
-            return kDbFail;
-        }
-    }
-
-    return kDbSuccess;
+    return writeIndexedRoots(inst_vec, "Instance") ? kDbSuccess : kDbFail;
 }
 
 int32_t DefWriteEdadb::writeIdbPin(void) {
@@ -444,25 +447,7 @@ int32_t DefWriteEdadb::writeIdbPin(void) {
     EDADB_IDB_DEBUG_STREAM << "[EDADB-IDB] writeIdbPin insert pin_count="
               << pin_vec.size() << std::endl;
 
-    if (pin_vec.empty()) {
-      return kDbSuccess;
-    }
-
-    // Keep one root Shadow alive; reuse SQL and the outer design transaction.
-    auto insert_op = edadb::makeInsertOp<edadb::Shadow<idb::IdbPin>>();
-    for (uint32_t pin_idx = 0; pin_idx < pin_vec.size(); ++pin_idx) {
-        edadb::Shadow<idb::IdbPin> pin_sd;
-        if (!pin_sd.toShadow(pin_vec[pin_idx], &pin_idx)) {
-            std::cerr << "DefWriteEdadb::writeIdbPin failed to convert pin shadow" << std::endl;
-            return kDbFail;
-        }
-        if (insert_op.insert(&pin_sd) < 0) {
-            std::cerr << "DefWriteEdadb::writeIdbPin failed to insert shadow" << std::endl;
-            return kDbFail;
-        }
-    }
-
-    return kDbSuccess;
+    return writeIndexedRoots(pin_vec, "Pin") ? kDbSuccess : kDbFail;
 }
 
 int32_t DefWriteEdadb::writeIdbBlockage(void) {
@@ -712,25 +697,13 @@ int32_t DefWriteEdadb::writeIdbSpecialNet(void) {
               << special_net_vec.size() << " segment_count="
               << special_net_list->get_segment_num() << std::endl;
 
-    if (special_net_vec.empty()) {
-      return kDbSuccess;
-    }
-
-    // Keep one root Shadow alive; reuse SQL and the outer design transaction.
-    auto insert_op = edadb::makeInsertOp<edadb::Shadow<idb::IdbSpecialNet>>();
-    for (auto* special_net : special_net_vec) {
-        edadb::Shadow<idb::IdbSpecialNet> special_net_sd;
-        if (!special_net_sd.toShadow(special_net)) {
-            std::cerr << "DefWriteEdadb::writeIdbSpecialNet failed to convert special-net shadow" << std::endl;
-            return kDbFail;
-        }
-        if (insert_op.insert(&special_net_sd) < 0) {
-            std::cerr << "DefWriteEdadb::writeIdbSpecialNet failed to insert shadow" << std::endl;
-            return kDbFail;
-        }
-    }
-
-    return kDbSuccess;
+    const bool ok = edadb::insertGenerated<edadb::Shadow<idb::IdbSpecialNet>>(special_net_vec.size(),
+        [&](size_t index, auto& shadow) {
+            if (shadow.toShadow(special_net_vec[index])) return true;
+            std::cerr << "SpecialNet: failed to convert root " << index << '\n';
+            return false;
+        }, false);
+    return ok ? kDbSuccess : kDbFail;
 }
 
 int32_t DefWriteEdadb::writeIdbNet(void) {
@@ -751,25 +724,7 @@ int32_t DefWriteEdadb::writeIdbNet(void) {
               << net_vec.size() << " segment_count="
               << net_list->get_segment_num() << std::endl;
 
-    if (net_vec.empty()) {
-      return kDbSuccess;
-    }
-
-    // Keep one root Shadow alive; reuse SQL and the outer design transaction.
-    auto insert_op = edadb::makeInsertOp<edadb::Shadow<idb::IdbNet>>();
-    for (uint32_t net_idx = 0; net_idx < net_vec.size(); ++net_idx) {
-        edadb::Shadow<idb::IdbNet> net_sd;
-        if (!net_sd.toShadow(net_vec[net_idx], &net_idx)) {
-            std::cerr << "DefWriteEdadb::writeIdbNet failed to convert net shadow" << std::endl;
-            return kDbFail;
-        }
-        if (insert_op.insert(&net_sd) < 0) {
-            std::cerr << "DefWriteEdadb::writeIdbNet failed to insert shadow" << std::endl;
-            return kDbFail;
-        }
-    }
-
-    return kDbSuccess;
+    return writeIndexedRoots(net_vec, "Net") ? kDbSuccess : kDbFail;
 }
 
 
