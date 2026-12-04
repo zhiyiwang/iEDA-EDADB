@@ -1,6 +1,6 @@
 # Sky130 GCD filler：iEDA 存取性能
 
-**最终结果请看[Sky130 filler 读写对比（精简版）](sky130-filler-results.md)。** 本文保留历史实验、逐类诊断及[同批数据与复现命令](#full-comparison)。
+**看 Appender v2 的现场演示数据，请读[第 12 节](#appender-v2)。** 之前的 [Ordered Scan 精简结果](sky130-filler-results.md)和[历史总表（含 DuckDB 40 / 1 线程 Lookup）](#full-comparison)仍保留；两批分别使用自己的文本基线。
 
 
 ## 1. 实验配置
@@ -261,6 +261,39 @@ python3 scripts/edadb/performance/duckdb-filler/full_comparison.py \
   --native "$NATIVE_BIN" --sqlite-before "$SQLITE_OLD_BIN" --sqlite "$SQLITE_BIN" \
   --duckdb-before "$DUCKDB_OLD_BIN" --duckdb "$DUCKDB_BIN" --duck-sql /tmp/filler-duck-sql /tmp/filler-new-run
 ```
+
+<a id="appender-v2"></a>
+
+## 12. Appender v2：同批四路读写对比
+
+写入实现、代码阅读顺序，以及 v1 与 v2 如何分别测量，见 [DuckDB 关系表 Appender 专题](duckdb-relational-appender.md)。
+
+Sky130 GCD filler（726,155 B），cherry13，CPU 12；SQLite、DuckDB 使用配对里程碑 iEDA `d398f2cb9` / core `95e5083` 的发布二进制，DuckDB 为 **1 线程、PK/FK 关系表**。四条路径轮换先后，每条预热 1 轮、正式 5 轮。下表为完整 Tcl 命令中位数；耗时比 = 本行中位数 ÷ 同批原生文本中位数。写库含建表和提交，不含写前加载 DEF、命令返回后关库；文本写不额外加 fsync。
+
+| 实现 | 读取 ms | 读／文本 | 写入 ms | 写／文本 |
+|---|---:|---:|---:|---:|
+| 原生 iEDA DEF | 74.861 | 1.00× | 8.520 | 1.00× |
+| 已优化 SQLite（Lookup） | 145.051 | 1.94× | 392.290 | 46.04× |
+| 已优化 SQLite（Ordered Scan） | 129.405 | 1.73× | 398.547 | 46.78× |
+| DuckDB（Ordered Scan + Appender v2） | 255.623 | 3.41× | 928.524 | 108.98× |
+
+SQLite 切换 Ordered 后完整读取少 **15.646 ms（10.8%）**。两组均使用同一 SQLite 二进制、独立新建数据库；写入实现相同，两行写入时间的差异不代表更换读法带来写入收益。DuckDB v2 在此输入上读写均未超过 SQLite。**本批未测 v2 的 40 线程**；第 11 节的 40 / 1 线程是旧版 Lookup、逐行写入、固定 CPU 2，并非 v2 的线程数对照。
+
+**核验：** [逐轮原始微秒与导出指纹](../../../../../scripts/edadb/performance/duckdb-filler/results/appender-v2-fourway/samples.tsv) · [输入与二进制清单](../../../../../scripts/edadb/performance/duckdb-filler/results/appender-v2-fourway/manifest.json)。逐条对照计时日志，排除轮次 −1 后复算 20 组正式样本；含预热的 24 份导出 DEF 的 SHA-256 全部与原生结果相同。复核历史原始 TSV 后，第 3–4 节及第 11 节所列的 DuckDB 40 / 1 线程读写中位数无需更改。
+
+### 两个里程碑放在一起看
+
+同一 Sky130 filler，以下均为完整命令的五轮中位数（ms）。**横向看同一行**可比较同批读法；两个里程碑的列举是历史对照，不是同批单变量实验。
+
+| 里程碑 / 后端 | Lookup 读 | Ordered 读 | 完整写入 |
+|---|---:|---:|---:|
+| Ordered Scan v1 · SQLite | 138.163 | 125.956 | 376.497 |
+| Ordered Scan v1 · DuckDB（1 线程，逐行 INSERT） | 20,741.590 | 269.106 | 24,872.923 |
+| Appender v2 · SQLite | 145.051 | 129.405 | 392.290 / 398.547（两种读模式各建一次库） |
+| Appender v2 · DuckDB（1 线程，Appender） | 未测 | 255.623 | 928.524 |
+
+- **v1 解决读。** 同库从 Lookup 换成 Ordered，SQLite 快 **1.10×**，DuckDB 快 **77.08×**；写入没有改。两者的 Ordered 读仍分别是同批文本耗时的 **1.67×、3.57×**。
+- **v2 主要解决 DuckDB 写。** 两个里程碑记录的 DuckDB 写时间从 **24.873 s** 到 **0.929 s**，但不能把这个跨批差额都归给 v2：中间先有 Appender v1 替代逐行 INSERT，再有 v2 让多个根对象共用批次。单独比较后一步时，filler 写中位数为 **7.197 s → 0.892 s（8.07×）**，见[同批 Appender 对照](duckdb-relational-appender.md)。两个里程碑的 DuckDB Ordered 读为 **269.106 / 255.623 ms**，不据此推断单次取值的独立收益。
 
 ## TODO
 duckdb 测试使用2.0版本的backend
