@@ -101,6 +101,10 @@ scripts/edadb/performance/duckdb-filler/results/20261127/*
 scripts/edadb/performance/duckdb-filler/results/full-comparison/*
 !scripts/edadb/performance/duckdb-filler/results/full-comparison/samples.tsv
 !scripts/edadb/performance/duckdb-filler/results/full-comparison/manifest.json
+!scripts/edadb/performance/duckdb-filler/results/appender-v2-fourway/
+scripts/edadb/performance/duckdb-filler/results/appender-v2-fourway/*
+!scripts/edadb/performance/duckdb-filler/results/appender-v2-fourway/samples.tsv
+!scripts/edadb/performance/duckdb-filler/results/appender-v2-fourway/manifest.json
 !scripts/edadb/performance/run_profile.sh
 !scripts/edadb/performance/summarize_profile.py
 !scripts/edadb/performance/sky130_gcd_ipl_filler_profile_20260828.md
