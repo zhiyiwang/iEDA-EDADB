@@ -16,6 +16,13 @@ v2 写入的仍是 **34,358 行**，非空刷批从 **6,962 次降到 111 次**�
 
 版本：`milestone/ieda-edadb-duckdb-relational-appender-v2`（iEDA `d398f2cb9` / core `95e5083`）。输入：Sky130 GCD 放置后的 `iPL_filler_result.def`，**726,155 字节、2,604 个实例、677 个普通 Net**。
 
+| 对比实验 | 输入 DEF 大小（字节） | 输入文件或定位清单 | 原始测量数据 |
+|---|---:|---|---|
+| Sky130 filler（原始设计） | 726,155 | [iPL_filler_result.def](../../../../../scripts/design/sky130_gcd/result/iPL_filler_result.def) | [Appender v1/v2 配对](../../test/core_relational/results/family-batch/filler.tsv)；[SQLite/DuckDB 四路复测](../../../../../scripts/edadb/performance/duckdb-filler/results/appender-v2-fourway/samples.tsv) |
+| 100 MB routed（复制扩展的单设计） | 100,396,389 | [规模实验清单](../../test/core_relational/results/family-batch/scale/manifest.json)，不是 filler 放大 | [阶段耗时](../../test/core_relational/results/family-batch/scale/diagnostic-100mb.tsv)；[DuckDB 刷批与提交探针](../../test/core_relational/results/family-batch/scale/duckdb-probe-100mb.tsv) |
+
+大小为未压缩输入 DEF 的实际字节数，不含 LEF，也不是生成的数据库大小。
+
 前九行为 Ordered Scan 历史批次（CPU 2），“当前版”指当时的逐行 INSERT 版本。最后两行是 Appender v1、v2 的同批对照（CPU 12）。读／文本、写／文本均以**各自同批**的原生 DEF 为分母：历史批次为 **75.307 / 8.536 ms**，Appender 批次为 **74.256 / 8.457 ms**。
 
 | 实现（读取方式） | 读取 ms | 读／文本 | 写入 ms | 写／文本 |
@@ -37,6 +44,12 @@ v2 写入的仍是 **34,358 行**，非空刷批从 **6,962 次降到 111 次**�
 两批均在 cherry13 预热 1 轮、正式 5 轮取中位数。数据库写含建表和提交；文本不额外加 fsync。LEF 加载和校验不计时。[历史样本](../../../../../scripts/edadb/performance/duckdb-filler/results/full-comparison/samples.tsv) · [v1/v2 配对样本](../../test/core_relational/results/family-batch/filler.tsv) · [独立四路复测（不重复列表）](../../../../../scripts/edadb/performance/duckdb-filler/results/appender-v2-fourway/samples.tsv) · [发布验收](../../test/core_relational/results/family-batch/v2-verification.json)
 
 ## 如何演示
+
+**汇报要点（复核已有样本，没有重跑）：**
+
+- v1 每个 Net 调用结束就刷尾批；v2 让多个 Net 共用批次。显式事务下各表合计 2,048 行或整组结束时刷新，PK/FK、事务和写入的 34,358 行不变。非空刷批 6,962 → 111 次。
+- filler 五轮中位数：完整写入 7,197.441 → 891.646 ms，v2 相对 v1 快 8.07×；完整读取 268.517 → 270.885 ms，没有加速。
+- 独立四路复测：SQLite Ordered 读/写 129.405 / 398.547 ms，DuckDB v2 为 255.623 / 928.524 ms，耗时比分别为 1.98×、2.33×。另一组 100 MB routed 诊断中，5.33 s 读差额有 4.11 s 在普通 Net 恢复；写差额主要在普通 Net 写入（16.72 s）和最终 design COMMIT（11.11 s）。这些阶段差额不外推为 filler 的耗时占比。
 
 在 cherry13 仓库根目录运行。此命令比较 **Appender v1 与 v2**；不是重跑上表的 SQLite 双读法。现场测 1 轮，正式测量将 `--rounds` 改为 `5`。
 
