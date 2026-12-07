@@ -24,6 +24,17 @@ bash src/database/edadb/test/core_relational/physical_roundtrip.sh /tmp/superblu
 
 ## 单次完整设计实测
 
+**输入与结果文件（cherry13，实际字节数，不含日志或旁文件）。** 输入目录为 `~/cs/arch/eda/data/mgc_superblue12/`：`tech.lef` 75,122 字节、`cells.lef` 3,788,192 字节、`floorplan.def` 155,136,761 字节，共 **159,000,075 字节**。[输入来源与复现步骤](../../docs/performance/new-lef-def-dataset.md)。
+
+| 实现 | 保存结果路径 | 保存结果字节 | 恢复后核验的 DEF |
+|---|---|---:|---|
+| 原生 DEF | `/tmp/sb12-perf-20261203/first.def` | 149,483,068 | 原生导出参照 |
+| SQLite PK/FK | `/tmp/sb12-perf-20261203/sqlite/full.db` | 450,846,720 | 同目录 `full.def` |
+| DuckDB PK/FK + Appender | `/tmp/sb12-perf-20261203/duckdb/full.db` | 330,838,016 | 同目录 `full.def` |
+| DuckDB 全嵌套 | `/tmp/sb12-nested-verify/nested.db` | 139,735,040 | 同目录 `nested.def` |
+
+三份数据库重开导出的 DEF 均为 149,483,068 字节；本次复核其 SHA-256 与原生导出一致。下表是已有单次实测，本次仅核对产物，没有重新计时。临时文件不随 Git 标签分发。
+
 | 路径 | 完整读取 s | 完整写入 s | 读 speedup | 写 speedup | 峰值 RSS KiB（读 / 写进程） |
 |---|---:|---:|---:|---:|---:|
 | 原生 DEF | 41.884 | 5.148 | 1.00 | 1.00 | 4,019,992（同一进程） |
