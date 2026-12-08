@@ -7,6 +7,11 @@ export SOURCE=$(realpath "$SOURCE")
 sqlite=$(realpath "$SQLITE_BIN")
 duckdb=$(realpath "$DUCKDB_BIN")
 backends=(sqlite duckdb)
+case ${RELATIONAL_ORDER:-sqlite-first} in
+    sqlite-first) ;;
+    duckdb-first) backends=(duckdb sqlite) ;;
+    *) echo "expected RELATIONAL_ORDER=sqlite-first or duckdb-first" >&2; exit 2 ;;
+esac
 if [[ -n ${NESTED_BIN:-} ]]; then
     nested=$(realpath "$NESTED_BIN")
     backends+=(nested)

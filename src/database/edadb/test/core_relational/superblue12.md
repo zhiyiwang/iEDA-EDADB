@@ -1,59 +1,140 @@
-# mgc_superblue12：原生 DEF、EDADB 关系库与 DuckDB 嵌套快照
+# Superblue12：原生 DEF、SQLite 与 DuckDB Appender v2
 
-输入为 ISPD 2015 的原始 tech.lef、cells.lef、floorplan.def（非放大数据，无需 design.v）。在 cherry13 上运行；原文件未修改。DEF SHA-256 为 `5a4d27c0e144d69fb8f8cac26120f117bf718542cdcc4d449a27c912fc81b18b`。
+**结果里程碑：** iEDA 标签 `milestone/ieda-superblue12-results-v2` 固定本报告、运行脚本及逐轮样本，core 仍固定为 `95e5083`。默认 2048 的五轮基线与可调阈值专项分开归档：后者使用带实验改动的 core 二进制，标签内的默认 core 不支持通过环境变量切换阈值。
 
-## 正确性
+## 数据集
 
-- 初始 writer 将未放置实例输出为缺少方向的 `+ UNPLACED ( -1 -1 )`；固定过孔只计入 VIAS 段头，矩形未输出。本轮只修正这两处 DEF 序列化，不改 EDADB schema 或计时边界。
-- 原 DEF 的 VIAS 段声明 303，实际只有 297 个定义；按实际对象比较。实例 1,287,037、普通网 1,293,413、顶层引脚 5,908、特殊网 2。导出 DEF 由独立进程重新加载原 LEF 后读取，并再导出；EDADB 独立进程读取数据库后的 DEF 与原生导出逐字节比较。该标准不等同于工艺签核。
-- 原生读取会输出大量 pin grid coordinate 诊断（原始输入有未放置实例）；保留诊断与日志开销。不要将本次带日志的 DEF 导入时间解释成仅解析文本的时间。
+[ISPD 2015 官方数据集](https://ispd.cc/contests/15/web/benchmark.html)中的真实布局设计 `mgc_superblue12`，未经复制放大。输入路径为 `~/cs/arch/eda/data/mgc_superblue12/`：工艺库 `tech.lef`（75.12 kB）、单元库 `cells.lef`（3.79 MB）、布局 `floorplan.def`（155.14 MB），合计 **159.00 MB**。设计含 **128.70 万个实例、129.34 万条普通网**，另有 5,908 个顶层引脚、2 条特殊网和 297 个实际过孔定义。输入包含未放置实例，原生读取产生的诊断开销计入耗时。
 
-## 复现
+## 实验配置
 
-以 `perf/duckdb-relational-appender` 的 iEDA `d398f2cb9`、core `95e5083` 加本次 writer 修复为源码基线。实测使用该 Appender 版本已构建的 adapter/core 库、分别重编 def_write.cpp 后重新链接的 Release 二进制，并非全量干净构建。主程序内嵌的旧版本字符串不能代替二进制哈希。
+- **同机同盘：** cherry13，双路 Xeon E5-2650 v3（共 20 个物理核、40 个逻辑 CPU），125 GiB 内存。三路输出均在 `/tmp` 的同一 ext4 分区（`/dev/sdb3`）。脚本未绑核，未清操作系统页缓存。
+- **版本与路径：** Release，基于 iEDA `d398f2cb9` / EDADB `95e5083` 加 DEF writer 修复。原生 DEF 与 SQLite 使用同一可执行文件，DuckDB 使用单独构建；每轮 `inputs.sha256` 记录两个二进制和三个输入的指纹。
+
+| 路径 | 读取 | 写入 |
+|---|---|---|
+| 原生 iEDA | `def_init` 解析输入 DEF | `def_save` 输出 DEF；未追加显式 fsync |
+| SQLite | `edadb_read`，关系表 PK/FK，Ordered | `edadb_write`，新建关系库，启用外键；脚本不覆盖日志或同步配置 |
+| DuckDB | `edadb_read`，关系表 PK/FK，Ordered，1 线程 | `edadb_write`，新建关系库，Appender v2，1 线程；无嵌套表 |
+
+- **计时边界：** 各进程先加载两份 LEF，不计时。数据库写不计准备 iDB 的 DEF 导入，**计入建表、数据写入和提交**；数据库读在新进程重开，不计验证用的 DEF 导出。报告取 Tcl 命令墙钟耗时，不取整个进程时间。文本与数据库比较的是各自完整保存操作，不是等持久性的磁盘吞吐量。
+- **轮次与统计：** 五轮串行，每轮新库，无单独预热；文本每轮先跑，两个数据库交换先后。开启 `EDADB_STAGE_TIMING=1`。下表为五轮中位数；耗时比先除以同轮文本耗时，再取中位数，越小越快。
+
+## 如何让 iEDA 加载 Superblue12
+
+**在 cherry13 上运行一轮。** 无须修改 iEDA 配置文件：`SOURCE` 指定数据目录，两个 Release 可执行文件分别选择 SQLite 和 DuckDB 后端。若临时二进制已清理，替换下面两个路径。
 
 ```bash
+cd ~/cs/arch/eda/iEDA-EDADB
 export SOURCE="$HOME/cs/arch/eda/data/mgc_superblue12"
-export SQLITE_BIN=/tmp/sb12-perf-20261203/sqlite/iEDA
-export DUCKDB_BIN=/tmp/sb12-perf-20261203/duckdb/iEDA
-export NESTED_BIN=/tmp/sb12-nested-verify/iEDA
-bash src/database/edadb/test/core_relational/physical_roundtrip.sh /tmp/superblue12-new-run
+export SQLITE_BIN=/tmp/sb12-perf-20261210/sqlite/iEDA
+export DUCKDB_BIN=/tmp/sb12-perf-20261210/duckdb/iEDA
+unset NESTED_BIN
+out=$(mktemp -d /tmp/sb12.XXXXXXXX)/results
+bash src/database/edadb/test/core_relational/physical_roundtrip.sh "$out"
+grep '^ELAPSED_US' "$out"/{native,sqlite-read,sqlite-write,duckdb-read,duckdb-write}.log
 ```
 
-输出目录必须不存在。每条命令使用新进程；LEF 预加载不计入读写命令。读取 EDADB 用 Ordered；DuckDB 用关系表 Appender、1 线程。写库前加载 DEF、读库后导出 DEF 都不计入数据库命令。保留完整命令时间、内部阶段、退出状态与峰值 RSS（整进程）。一次实测用于验证可测性，不作为稳定加速比。
+**每个 iEDA 进程内的加载顺序。** [Shell 的 run 函数](physical_roundtrip.sh#L23)只传路径和模式，用 `"$binary" -v -script "$driver"` 启动 iEDA；读取 LEF 的是 iEDA 执行的 [Tcl 第 8–10 行](physical_roundtrip.tcl#L8)。它不扫描目录，而是从环境变量 `SOURCE` 拼出两个确定的文件名。去掉计时包装后，实际先后顺序等价于：
 
-## 单次完整设计实测
+```tcl
+set source_dir $::env(SOURCE)
+tech_lef_init -path [file join $source_dir tech.lef]
+lef_init      -path [file join $source_dir cells.lef]
+```
 
-**输入与结果文件（cherry13，实际字节数，不含日志或旁文件）。** 输入目录为 `~/cs/arch/eda/data/mgc_superblue12/`：`tech.lef` 75,122 字节、`cells.lef` 3,788,192 字节、`floorplan.def` 155,136,761 字节，共 **159,000,075 字节**。[输入来源与复现步骤](../../docs/performance/new-lef-def-dataset.md)。
+第一步读工艺层和规则；第二步在已有工艺层上加载单元 master、引脚和几何。**两步都返回后**才进入下面的模式分支，读 DEF 或从 DB 恢复设计。无需加载 `design.v`。两个 LEF 各自单独计时，不计入表中的设计读写时间。
 
-| 实现 | 保存结果路径 | 保存结果字节 | 恢复后核验的 DEF |
-|---|---|---:|---|
-| 原生 DEF | `/tmp/sb12-perf-20261203/first.def` | 149,483,068 | 原生导出参照 |
-| SQLite PK/FK | `/tmp/sb12-perf-20261203/sqlite/full.db` | 450,846,720 | 同目录 `full.def` |
-| DuckDB PK/FK + Appender | `/tmp/sb12-perf-20261203/duckdb/full.db` | 330,838,016 | 同目录 `full.def` |
-| DuckDB 全嵌套 | `/tmp/sb12-nested-verify/nested.db` | 139,735,040 | 同目录 `nested.def` |
+| Tcl 模式 | 加载 LEF 后执行的命令（按顺序） |
+|---|---|
+| `native` | `def_init -path $::env(INPUT)` → `def_save -path $::env(OUTPUT)` |
+| `write` | `def_init -path $::env(INPUT)` → `edadb_write -edadb_db_path $::env(DB)` |
+| `read` | `edadb_read -edadb_db_path $::env(DB) -path $::env(INPUT)` → `def_save -path $::env(OUTPUT)` |
 
-三份数据库重开导出的 DEF 均为 149,483,068 字节；本次复核其 SHA-256 与原生导出一致。下表是已有单次实测，本次仅核对产物，没有重新计时。临时文件不随 Git 标签分发。
+**一轮实验的进程顺序**（默认 SQLite 先跑）：① 原生读 `floorplan.def`、写 `native.def`；② 新进程读 `native.def`、写 `reopened.def` 并比对；③ SQLite 写库；④ SQLite 读库并导出；⑤ DuckDB 写库；⑥ DuckDB 读库并导出。每个编号都是一次新的 iEDA 调用，**各自重新加载 tech.lef → cells.lef**，不共享上一个进程的内存。设置 `RELATIONAL_ORDER=duckdb-first` 只交换两组数据库的先后，不改变 LEF 顺序或每组先写后读的顺序。
 
-| 路径 | 完整读取 s | 完整写入 s | 读 speedup | 写 speedup | 峰值 RSS KiB（读 / 写进程） |
+例如，只验证 iEDA 能否加载并写回 SB，不必跑两个数据库。沿用上面的 `SOURCE`、`SQLITE_BIN` 和仓库目录，直接调用：
+
+```bash
+MODE=native INPUT="$SOURCE/floorplan.def" OUTPUT="$(mktemp -d)/native.def" \
+  "$SQLITE_BIN" -v -script src/database/edadb/test/core_relational/physical_roundtrip.tcl
+```
+
+完整脚本成功退出时，`$out` 中的 `sqlite.db`、`duckdb.db` 均已在新进程重开，其导出 DEF 已用 `cmp` 与 `native.def` 比对。上面的命令跑一轮；复现下表的五轮统计请用[五轮运行步骤](../../docs/performance/new-lef-def-dataset.md)。
+
+## 结果
+
+各数据集独立比较。**读／文本**和**写／文本**分别是系统耗时除以同一数据集、同一轮原生 iEDA DEF 的对应耗时，再取五轮中位数；1.00× 为文本基线，越小越快。时间列是各系统完整命令的中位数。
+
+### Superblue12：相对本设计的原生 DEF
+
+输入 DEF **155.14 MB**，1,287,037 个实例、1,293,413 条普通网。五轮，无单独预热、无刷新计数探针。
+
+| 实现 | 读 | 读／文本 | 写 | 写／文本 | 写出文件大小¹ |
 |---|---:|---:|---:|---:|---:|
-| 原生 DEF | 41.884 | 5.148 | 1.00 | 1.00 | 4,019,992（同一进程） |
-| SQLite 关系库 | 52.270 | 42.519 | 0.801 | 0.121 | 4,042,880 / 4,029,524 |
-| DuckDB 关系库 | 58.050 | 54.353 | 0.722 | 0.095 | 4,730,996 / 4,478,772 |
-| DuckDB 全嵌套快照 | 45.147 | 28.854 | 0.928 | 0.178 | 4,455,540 / 4,435,484 |
+| 原生 iEDA DEF | 41.59 s | 1.00× | 5.85 s | 1.00× | 149.48 MB |
+| SQLite PK/FK，Ordered | 48.51 s | 1.18× | 43.91 s | 7.62× | 450.85 MB |
+| DuckDB PK/FK，Ordered + Appender v2 | 59.45 s | 1.45× | 52.51 s | 8.96× | 330.31–330.84 MB |
 
-Speedup = 原生 DEF 对应命令耗时 ÷ 本行耗时。嵌套行是后续同机单次补测，另外三行沿用关系库提交 `5a0cfc28e` 的实测，没有重新配对多轮计时。
+¹ 五轮关库后的主文件，十进制 MB，不含日志。
 
-| 后端 | 读 init s | adapter 恢复 s | 其余读命令 s | 写 init s | 建表 s | 写数据 s | design COMMIT s |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| SQLite | 0.00046 | 33.808 | 18.462 | 0.00021 | 0.095 | 36.497 | 5.926 |
-| DuckDB | 0.045 | 40.970 | 17.035 | 0.062 | 0.046 | 40.237 | 14.007 |
-| DuckDB 全嵌套 | 0.036 | 28.263 | 16.849 | 0.061 | 0.011 | 23.404 | 5.338 |
+#### Superblue12：DuckDB 刷新阈值专项（三轮，有探针）
 
-写数据从 data 阶段扣除 design BEGIN、COMMIT；建表阶段包含自己的事务。“其余读命令”是 Tcl 完整时间减去 adapter 内部计时，含 buildNet、buildBus 和诊断，不是 SQL 时间。DuckDB 比 SQLite 多用的 11.83 s 写时间中，8.08 s 来自 design COMMIT 的差额；本实验未进一步区分提交内部 CPU/I/O。
+同一 Superblue12、同一新编译 DuckDB 二进制、单线程、每次新库；三轮串行，每轮轮换三档的执行顺序。启动写进程前设置 `export EDADB_DUCKDB_FLUSH_ROWS=8192` 即可换档，无须改 Tcl。该值是一个批次中**所有表累计完成的行数**；达到时 EDADB 主动刷新，组末不足一批也刷新。它不设置 DuckDB 内部向量大小，也不提交事务。
 
-原生首次导出、空库重新读入再导出、SQLite 与 DuckDB 重开导出均字节一致：SHA-256 `df87396ecbe7c5cf32eb04072aba29017c749b008d2e023c42d3cd22fd35f4d7`。空库重读原生 DEF 42.763 s、再导出 4.356 s。原始读取产生 4,757,813 条 pin grid coordinate 诊断。本轮日志、time 文件、两份数据库以及二进制保存在 cherry13 的 `/tmp/sb12-perf-20261203/`（临时目录）；SQLite 二进制 SHA-256 `e009267e1ae8e21c5bda70a8af2bbaa2a3f47e894411ff6f4355eba73db42a8d`，DuckDB 为 `5eca0ba0f7cdd5e7efabd06aeffe7410b3b8260f4ffffcfe09c155d988ba0628`。
+| 阈值（行） | 完整写中位数 | 其中 COMMIT | 每次完整写入的非空刷新次数 | 写进程峰值 RSS 中位数 |
+|---:|---:|---:|---:|---:|
+| 2048（默认） | 53.62 s | 14.04 s | 6,723 | 4.27 GiB |
+| 8192 | 49.18 s | 13.93 s | 1,695 | 4.27 GiB |
+| 32768 | 47.28 s | 13.55 s | 441 | 4.27 GiB |
 
-**嵌套验证与结论。** 基于 `perf/def-throughput`（iEDA `99a2908ce`、core `53cf901`）的既有 Release 库重新链接同一 DEF 修复；构建清单内 106 个源文件与配对提交对比，100 个哈希一致，其余 6 个仅注释不同。新二进制 SHA-256 为 `0c476c3e711a2315ece5dc8c39b794656430b42b64d45c0a0b2cc5bdf06ccf94`。独占新库、单事务、DuckDB 1 线程、Ordered 读取；实查库中有 15 张根表，其中 11 张含 LIST 列。库文件 139,735,040 字节，新进程重开后导出的 DEF 与原生逐字节相同。原始日志、资源统计、重链接脚本位于 `/tmp/sb12-nested-verify/`。
+每次均写入 7,485,361 行。三档使用相同的非空 Appender 刷新计数探针；仅在本表内比较，不和上方五轮无探针数据混算。32768 对比 2048 的完整写中位数降低 **11.8%**，但第三轮 8192 更快，不能据此确定全局最优值。三档均通过 core 的重复键失败、事务回滚和重试测试。[九次原始样本](superblue12-flush-rows.tsv)；服务器日志和数据库：`/tmp/sb12-flush.v9zhmkEA/<轮次>-<阈值>/`。
+每档另取第一轮数据库，在新进程中重开并导出 DEF，三份输出均与原生 iEDA 导出的 DEF 逐字节一致。
 
-相对 DuckDB 关系版，嵌套版完整读、写分别加速 1.29×、1.88×；写数据阶段少 16.83 s，设计提交少 8.67 s。相对 SQLite 关系版，分别加速 1.16×、1.47×。两种 DuckDB 实现的布局、写入路径和事务边界都不同，不把全部收益归因于嵌套类型。相对原生 DEF，嵌套读仍多 3.26 s，写仍需 5.60 倍时间。
+#### Superblue12 五轮基线的产物路径
+
+下列是 cherry13 上可直接打开的第 1 轮文件；将输出路径中的 `/1/` 换为 `/2/`～`/5/` 即对应其余轮次。`20261210` 是批次路径标签，不是运行日期。
+
+| 文件 | 实际路径 |
+|---|---|
+| 输入 DEF 文本 | `/home/zhiyiwang/cs/arch/eda/data/mgc_superblue12/floorplan.def` |
+| 原生输出 DEF 文本 | `/tmp/sb12-paired-20261210.xYKcoKyA/1/native.def` |
+| SQLite 主文件 | `/tmp/sb12-paired-20261210.xYKcoKyA/1/sqlite.db` |
+| DuckDB 主文件 | `/tmp/sb12-paired-20261210.xYKcoKyA/1/duckdb.db` |
+
+两种数据库重开后导出的文本在同一轮目录内，分别为 `sqlite.def`、`duckdb.def`。
+
+**为什么 DuckDB 主文件不完全等大？** 五轮关库后只读查询 `pragma_database_size()`：第 1、4 轮使用 1,260 块，其余三轮 1,262 块，每块 256 KiB，空闲块均为 0、WAL 均为 0 字节。文件大小正好差 **512 KiB**。逐表查询 `pragma_storage_info`，列段占用的不同数据块数也分别为 240 和 242；例如第 1、2 轮普通 Net 名字列的 FSST 压缩段分别有 30 和 32 个。可见差异在物理分段与块占用，不是少写了设计对象；尚未定位分段选择发生变化的具体触发原因。
+
+#### Superblue12 上为什么 SQLite 更快？
+
+- **读：差距集中在普通网和实例恢复。** 五轮中位数，SQLite / DuckDB 恢复普通 Net 为 **20.72 / 26.99 s**，恢复 Instance 为 **10.25 / 12.42 s**。这些阶段包括数据库取数和 iDB 对象重建，不是单独的解码时间。
+- **写：主要差在提交。** DuckDB 每轮完整写比 SQLite 多 **7.58–9.20 s**，设计事务 COMMIT 多 **8.17–9.58 s**。部分轮次提交差额大于整次写入差额，因为其他阶段抵消了一部分；不能把提交时间全部归给编码或刷盘。
+- **可信范围：** 五轮的读、写排名均为原生 DEF、SQLite、DuckDB。各轮均校验对象计数；原生导出、空库重读导出及两种数据库重开导出的 20 份 DEF 哈希一致。结论针对这份布局设计及当前配置。
+
+**与[上批五轮](superblue12-five-rounds.tsv)对照：** 输入与二进制指纹相同，三条路径本批都更慢，读／写中位数分别增加：原生 DEF **28%／54%**、SQLite **25%／33%**、DuckDB **40%／23%**。排名未变。本批前三轮与后两轮分时段执行，中断的第 4 轮已整轮重跑，不计残样；未控制跨批主机负载，不能把变化归因于代码。
+
+[加载与复现命令](../../docs/performance/new-lef-def-dataset.md) · [本批五轮原始样本](superblue12-five-rounds-20261210.tsv) · [结果校验脚本](summarize_superblue12.py)
+
+### Sky130 GCD filler：相对本设计的原生 DEF
+
+输入 DEF **726.16 kB**，2,604 个实例、677 条普通网。[四路原始样本](../../../../../scripts/edadb/performance/duckdb-filler/results/appender-v2-fourway/samples.tsv)在 cherry13 固定 CPU，预热一轮后取五轮；不计 LEF 加载，不使用刷新计数探针。
+
+| 实现 | 读 | 读／文本 | 写 | 写／文本 |
+|---|---:|---:|---:|---:|
+| 原生 iEDA DEF | 74.86 ms | 1.00× | 8.52 ms | 1.00× |
+| SQLite PK/FK，Lookup | 145.05 ms | 1.92× | 392.29 ms | 45.14× |
+| SQLite PK/FK，Ordered | 129.41 ms | 1.71× | 398.55 ms | 46.11× |
+| DuckDB PK/FK，Ordered + Appender v2 | 255.62 ms | 3.37× | 928.52 ms | 108.05× |
+
+SQLite 的 Lookup 与 Ordered 只改变读取路径，两行写入是相同写法的独立测量。
+
+#### Sky130：DuckDB 刷新阈值专项（三轮，有探针）
+
+| 阈值（行） | 完整写中位数 | 相对默认 2048 的加速比 | 每次完整写入的非空刷新次数 |
+|---:|---:|---:|---:|
+| 2048（默认） | 926.10 ms | 1.00× | 111 |
+| 8192 | **805.03 ms** | **1.15×** | 43 |
+| 32768 | 871.25 ms | 1.06× | 25 |
+
+本专项只测 DuckDB，分母不是 DEF：加速比为默认阈值耗时除以候选阈值耗时。8192 的写入中位数最低。九次重开导出哈希均与原生参考一致。[专项原始样本](sky130-flush-rows.tsv)。
