@@ -1,0 +1,187 @@
+backend	mode	kind	operation	calls	samples	seconds
+duckdb	read	control	total			54.239572000
+duckdb	read	control	init			0.044766395
+duckdb	read	control	schema			0.000000000
+duckdb	read	control	begin			0.000000000
+duckdb	read	control	roots			37.562261449
+duckdb	read	control	commit			0.000000000
+duckdb	read	control	inside_other			0.000016507
+duckdb	read	control	outside			16.632527649
+duckdb	read	control	schema.begin			0.000000000
+duckdb	read	control	schema.tables			0.000000000
+duckdb	read	control	schema.commit			0.000000000
+duckdb	read	control	Instance			12.388067360
+duckdb	read	control	Net			24.494893588
+duckdb	read	control	Pin			0.096875637
+duckdb	read	control	SpecialNet			0.543694906
+duckdb	read	stage	total			44.148701000
+duckdb	read	stage	init			0.039598130
+duckdb	read	stage	schema			0.000000000
+duckdb	read	stage	begin			0.000000000
+duckdb	read	stage	roots			29.093437898
+duckdb	read	stage	commit			0.000000000
+duckdb	read	stage	inside_other			0.000159705
+duckdb	read	stage	outside			15.015505267
+duckdb	read	stage	schema.begin			0.000000000
+duckdb	read	stage	schema.tables			0.000000000
+duckdb	read	stage	schema.commit			0.000000000
+duckdb	read	stage	Instance			10.000295221
+duckdb	read	stage	Net			18.656084414
+duckdb	read	stage	Pin			0.060506905
+duckdb	read	stage	SpecialNet			0.344333210
+duckdb	read	estimate	adapter	1	49256	14.994835
+duckdb	read	estimate	core	2588988	7667	2.334038
+duckdb	read	estimate	statement	3771	11251	3.425103
+duckdb	read	estimate	column	68619656	27394	8.339461
+duckdb	read	estimate	bind	0	0	0.000000
+duckdb	read	estimate	step	0	0	0.000000
+duckdb	read	estimate	reset	0	0	0.000000
+duckdb	read	estimate	flush	0	0	0.000000
+duckdb	read	estimate	open	0	0	0.000000
+duckdb	read	timer	Query.SET	1		0.001685074
+duckdb	read	timer	Query.SELECT	1		0.000881984
+duckdb	read	timer	Prepare	34		0.016782212
+duckdb	read	timer	Execute	34		3.043532096
+duckdb	read	timer	Execute.iDesign	1		0.001390795
+duckdb	read	timer	Fetch	3703		0.324876050
+duckdb	read	timer	Execute.iDieSD	1		0.000440890
+duckdb	read	timer	Execute.iDieSD_points_sd_iCoordSD	1		0.000837907
+duckdb	read	timer	Execute.iRow	1		0.001633173
+duckdb	read	timer	Execute.iTrackGridSD	1		0.000819920
+duckdb	read	timer	Execute.iTrackGridSD__layer_name_vec_sd___edadb_primitive_vector	1		0.000842285
+duckdb	read	timer	Execute.iGCellGrid	1		0.000307028
+duckdb	read	timer	Execute.iVia	2		0.001971570
+duckdb	read	timer	Execute.iVia__master_instance_iViaMasterSD_fixed_layer_shape_list_sd_iLayerShapeSD	1		0.001243486
+duckdb	read	timer	Execute.iVia__master_instance_iViaMasterSD_fixed_layer_shape_list_sd_iLayerShapeSD__rect_list_sd_IdbRectSD	1		0.001498033
+duckdb	read	timer	Execute.iRegion	1		0.000313772
+duckdb	read	timer	Execute.iInstSD	1		0.563137763
+duckdb	read	timer	Execute.iPinSD	1		0.002967753
+duckdb	read	timer	Execute.iPinSD__io_term_sd_iTermSD__port_list_sd_iPortSD	1		0.001940087
+duckdb	read	timer	Execute.iPinSD__io_term_sd_iTermSD__port_list_sd_iPortSD__layer_shape_list_sd_iLayerShapeSD	1		0.002166269
+duckdb	read	timer	Execute.iPinSD__io_term_sd_iTermSD__port_list_sd_iPortSD__layer_shape_list_sd_iLayerShapeSD__rect_list_sd_IdbRectSD	1		0.002378278
+duckdb	read	timer	Execute.iBlockageSD	1		0.000848682
+duckdb	read	timer	Execute.iBlockageSD__rect_list_sd_IdbRectSD	1		0.000607175
+duckdb	read	timer	Execute.iSlotSD	1		0.000308268
+duckdb	read	timer	Execute.iGroupSD	1		0.000294705
+duckdb	read	timer	Execute.iFillSD	1		0.000323547
+duckdb	read	timer	Execute.iSpecNetSD	2		0.001226273
+duckdb	read	timer	Execute.iSpecNetSD__pin_string_list_sd___edadb_primitive_vector	1		0.000368607
+duckdb	read	timer	Execute.iSpecNetSD__io_pin_name_list_sd___edadb_primitive_vector	1		0.000359847
+duckdb	read	timer	Execute.iSpecNetSD__instance_pin_list_sd_iSpecPinRef	1		0.000381452
+duckdb	read	timer	Execute.iSpecNetSD__wire_list_sd_iSpecWireSD	1		0.000752367
+duckdb	read	timer	Execute.iSpecNetSD__wire_list_sd_iSpecWireSD__segment_list_sd_iSpecWireSegSD	1		0.016883456
+duckdb	read	timer	Execute.iSpecNetSD__wire_list_sd_iSpecWireSD__segment_list_sd_iSpecWireSegSD__point_list_sd_iCoordSD	1		0.008324053
+duckdb	read	timer	Execute.iNetSD	1		0.451374488
+duckdb	read	timer	Execute.iNetSD__io_pin_name_list_sd___edadb_primitive_vector	1		0.002538398
+duckdb	read	timer	Execute.iNetSD__instance_pin_list_sd_iNetPinRef	1		1.974553025
+duckdb	read	timer	Execute.iNetSD__wire_list_sd_iRegWireSD	1		0.000498744
+duckdb	read	timer	buildNet	1		14.248163118
+duckdb	read	timer	buildBus	1		0.737712039
+duckdb	read	timer	log	1		0.029551417
+duckdb	write	stage	total			52.775614000
+duckdb	write	stage	init			0.067884366
+duckdb	write	stage	schema			0.052131632
+duckdb	write	stage	begin			0.000196756
+duckdb	write	stage	roots			38.122035712
+duckdb	write	stage	commit			14.532800964
+duckdb	write	stage	inside_other			0.000359964
+duckdb	write	stage	outside			0.000204606
+duckdb	write	stage	schema.begin			0.000155899
+duckdb	write	stage	schema.tables			0.022370430
+duckdb	write	stage	schema.commit			0.029603844
+duckdb	write	stage	Instance			6.259356204
+duckdb	write	stage	Net			31.228642456
+duckdb	write	stage	Pin			0.131803053
+duckdb	write	stage	SpecialNet			0.460108982
+duckdb	write	estimate	adapter	2586361	9587	3.175870
+duckdb	write	estimate	core	10	5210	1.725908
+duckdb	write	estimate	statement	0	0	0.000000
+duckdb	write	estimate	column	0	0	0.000000
+duckdb	write	estimate	bind	71522133	16577	5.491436
+duckdb	write	estimate	step	0	0	0.000000
+duckdb	write	estimate	reset	0	0	0.000000
+duckdb	write	estimate	flush	6828	83701	27.727496
+duckdb	write	estimate	open	23	4	0.001325
+duckdb	write	timer	Query.SET	1		0.004202380
+duckdb	write	timer	Query.SELECT	1		0.000908358
+duckdb	write	timer	Query.BEGIN	2		0.000333045
+duckdb	write	timer	Query.CREATE	41		0.021110710
+duckdb	write	timer	Query.COMMIT	2		14.562366343
+duckdb	write	timer	Flush	6723		27.532732484
+duckdb	write	timer	Flush.iDesign	1		0.001862825
+duckdb	write	timer	Flush.iDieSD	1		0.001082732
+duckdb	write	timer	Flush.iDieSD_points_sd_iCoordSD	1		0.001623334
+duckdb	write	timer	Flush.iRow	2		0.005239710
+duckdb	write	timer	Flush.iTrackGridSD	1		0.001382993
+duckdb	write	timer	Flush.iTrackGridSD__layer_name_vec_sd___edadb_primitive_vector	1		0.002331610
+duckdb	write	timer	Flush.iVia	2		0.005123547
+duckdb	write	timer	Flush.iVia__master_instance_iViaMasterSD_fixed_layer_shape_list_sd_iLayerShapeSD	2		0.006529871
+duckdb	write	timer	Flush.iVia__master_instance_iViaMasterSD_fixed_layer_shape_list_sd_iLayerShapeSD__rect_list_sd_IdbRectSD	2		0.007232628
+duckdb	write	timer	Flush.iInstSD	629		3.554450045
+duckdb	write	timer	Flush.iPinSD	12		0.019220667
+duckdb	write	timer	Flush.iPinSD__io_term_sd_iTermSD__port_list_sd_iPortSD	12		0.031103581
+duckdb	write	timer	Flush.iPinSD__io_term_sd_iTermSD__port_list_sd_iPortSD__layer_shape_list_sd_iLayerShapeSD	12		0.031892203
+duckdb	write	timer	Flush.iPinSD__io_term_sd_iTermSD__port_list_sd_iPortSD__layer_shape_list_sd_iLayerShapeSD__rect_list_sd_IdbRectSD	12		0.028267151
+duckdb	write	timer	Flush.iBlockageSD	1		0.001132709
+duckdb	write	timer	Flush.iBlockageSD__rect_list_sd_IdbRectSD	1		0.000864411
+duckdb	write	timer	Flush.iSpecNetSD	2		0.001682071
+duckdb	write	timer	Flush.iSpecNetSD__wire_list_sd_iSpecWireSD	2		0.001698612
+duckdb	write	timer	Flush.iSpecNetSD__wire_list_sd_iSpecWireSD__segment_list_sd_iSpecWireSegSD	51		0.185765657
+duckdb	write	timer	Flush.iSpecNetSD__wire_list_sd_iSpecWireSD__segment_list_sd_iSpecWireSegSD__point_list_sd_iCoordSD	51		0.146112102
+duckdb	write	timer	EmptyFlush	105		0.000020627
+duckdb	write	timer	Flush.iNetSD	2956		4.852963310
+duckdb	write	timer	Flush.iNetSD__instance_pin_list_sd_iNetPinRef	2963		18.621788593
+duckdb	write	timer	Flush.iNetSD__io_pin_name_list_sd___edadb_primitive_vector	6		0.023382122
+duckdb	write	process	sync	5		3.810316
+sqlite	read	stage	total			41.779621000
+sqlite	read	stage	init			0.000410484
+sqlite	read	stage	schema			0.000000000
+sqlite	read	stage	begin			0.000000000
+sqlite	read	stage	roots			26.877505861
+sqlite	read	stage	commit			0.000000000
+sqlite	read	stage	inside_other			0.000554473
+sqlite	read	stage	outside			14.901150182
+sqlite	read	stage	schema.begin			0.000000000
+sqlite	read	stage	schema.tables			0.000000000
+sqlite	read	stage	schema.commit			0.000000000
+sqlite	read	stage	Instance			9.097412460
+sqlite	read	stage	Net			17.389560544
+sqlite	read	stage	Pin			0.051955697
+sqlite	read	stage	SpecialNet			0.326454330
+sqlite	read	estimate	adapter	1	46757	14.174664
+sqlite	read	estimate	core	2588988	10495	3.181622
+sqlite	read	estimate	statement	0	0	0.000000
+sqlite	read	estimate	column	117439761	10773	3.265899
+sqlite	read	estimate	bind	0	0	0.000000
+sqlite	read	estimate	step	7485692	20627	6.253198
+sqlite	read	estimate	reset	90	1	0.000303
+sqlite	read	estimate	flush	0	0	0.000000
+sqlite	read	estimate	open	34	6	0.001819
+sqlite	read	timer	buildNet	1		14.166380778
+sqlite	read	timer	buildBus	1		0.705281103
+sqlite	read	timer	log	1		0.029417129
+sqlite	write	stage	total			45.000228000
+sqlite	write	stage	init			0.000225520
+sqlite	write	stage	schema			0.101427036
+sqlite	write	stage	begin			0.000012555
+sqlite	write	stage	roots			38.877787965
+sqlite	write	stage	commit			6.020110765
+sqlite	write	stage	inside_other			0.000499716
+sqlite	write	stage	outside			0.000164443
+sqlite	write	stage	schema.begin			0.000004676
+sqlite	write	stage	schema.tables			0.005973523
+sqlite	write	stage	schema.commit			0.095447869
+sqlite	write	stage	Instance			7.003985984
+sqlite	write	stage	Net			31.275707709
+sqlite	write	stage	Pin			0.089422148
+sqlite	write	stage	SpecialNet			0.481486634
+sqlite	write	estimate	adapter	2586361	14380	4.781909
+sqlite	write	estimate	core	10	5684	1.890151
+sqlite	write	estimate	statement	0	0	0.000000
+sqlite	write	estimate	column	0	0	0.000000
+sqlite	write	estimate	bind	56551411	11822	3.931275
+sqlite	write	estimate	step	7485361	80050	26.619739
+sqlite	write	estimate	reset	14970745	4975	1.654381
+sqlite	write	estimate	flush	0	0	0.000000
+sqlite	write	estimate	open	23	1	0.000333
+sqlite	write	process	sync	10		6.172021

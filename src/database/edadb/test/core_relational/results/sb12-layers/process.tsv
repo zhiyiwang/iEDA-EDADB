@@ -1,0 +1,11 @@
+run	engine	user_s	system_s	cpu_pct	major_faults	fs_inputs
+A	sqlite	35.43	9.71	97	0	16
+A	duckdb	37.15	10.56	98	0	8
+B	sqlite	44.71	10.21	95	0	0
+B	duckdb	49.51	11.03	98	0	8
+1	sqlite	42.16	9.75	97	0	0
+1	duckdb	48.32	10.20	97	0	0
+2	sqlite	41.85	10.13	97	0	0
+2	duckdb	48.55	10.37	97	0	0
+3	sqlite	41.96	9.88	97	0	0
+3	duckdb	48.89	10.30	97	0	0

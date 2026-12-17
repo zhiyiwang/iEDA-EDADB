@@ -1,0 +1,92 @@
+backend	mode	kind	operation	calls	samples	seconds
+duckdb	read	stage	total			56.131826000
+duckdb	read	stage	init			0.045618665
+duckdb	read	stage	schema			0.000000000
+duckdb	read	stage	begin			0.000000000
+duckdb	read	stage	roots			39.215511542
+duckdb	read	stage	commit			0.000000000
+duckdb	read	stage	inside_other			0.000165370
+duckdb	read	stage	outside			16.870530423
+duckdb	read	stage	schema.begin			0.000000000
+duckdb	read	stage	schema.tables			0.000000000
+duckdb	read	stage	schema.commit			0.000000000
+duckdb	read	stage	Instance			12.778159233
+duckdb	read	stage	Net			25.762739842
+duckdb	read	stage	Pin			0.094826128
+duckdb	read	stage	SpecialNet			0.540141893
+duckdb	read	estimate	adapter	1	56638	17.264311
+duckdb	read	estimate	core	2588988	10811	3.295393
+duckdb	read	estimate	statement	3771	13785	4.201923
+duckdb	read	estimate	column	68619656	47418	14.453884
+duckdb	read	estimate	bind	0	0	0.000000
+duckdb	read	estimate	step	0	0	0.000000
+duckdb	read	estimate	reset	0	0	0.000000
+duckdb	read	estimate	flush	0	0	0.000000
+duckdb	read	estimate	open	0	0	0.000000
+duckdb	read	timer	Query.SET	1		0.002197093
+duckdb	read	timer	Query.SELECT	1		0.000869145
+duckdb	read	timer	Prepare	34		0.017755531
+duckdb	read	timer	Execute	34		3.863087181
+duckdb	read	timer	Execute.iDesign	1		0.001319702
+duckdb	read	timer	Fetch	3703		0.257812893
+duckdb	read	timer	Execute.iDieSD	1		0.000457268
+duckdb	read	timer	Execute.iDieSD_points_sd_iCoordSD	1		0.000865895
+duckdb	read	timer	Execute.iRow	1		0.001746597
+duckdb	read	timer	Execute.iTrackGridSD	1		0.000836158
+duckdb	read	timer	Execute.iTrackGridSD__layer_name_vec_sd___edadb_primitive_vector	1		0.000881700
+duckdb	read	timer	Execute.iGCellGrid	1		0.000334432
+duckdb	read	timer	Execute.iVia	2		0.002141643
+duckdb	read	timer	Execute.iVia__master_instance_iViaMasterSD_fixed_layer_shape_list_sd_iLayerShapeSD	1		0.001297554
+duckdb	read	timer	Execute.iVia__master_instance_iViaMasterSD_fixed_layer_shape_list_sd_iLayerShapeSD__rect_list_sd_IdbRectSD	1		0.001609382
+duckdb	read	timer	Execute.iRegion	1		0.000333411
+duckdb	read	timer	Execute.iInstSD	1		0.678849959
+duckdb	read	timer	Execute.iPinSD	1		0.003278199
+duckdb	read	timer	Execute.iPinSD__io_term_sd_iTermSD__port_list_sd_iPortSD	1		0.002215119
+duckdb	read	timer	Execute.iPinSD__io_term_sd_iTermSD__port_list_sd_iPortSD__layer_shape_list_sd_iLayerShapeSD	1		0.002559856
+duckdb	read	timer	Execute.iPinSD__io_term_sd_iTermSD__port_list_sd_iPortSD__layer_shape_list_sd_iLayerShapeSD__rect_list_sd_IdbRectSD	1		0.002612117
+duckdb	read	timer	Execute.iBlockageSD	1		0.000880787
+duckdb	read	timer	Execute.iBlockageSD__rect_list_sd_IdbRectSD	1		0.000656001
+duckdb	read	timer	Execute.iSlotSD	1		0.000335575
+duckdb	read	timer	Execute.iGroupSD	1		0.000310944
+duckdb	read	timer	Execute.iFillSD	1		0.000344463
+duckdb	read	timer	Execute.iSpecNetSD	2		0.001221352
+duckdb	read	timer	Execute.iSpecNetSD__pin_string_list_sd___edadb_primitive_vector	1		0.000397253
+duckdb	read	timer	Execute.iSpecNetSD__io_pin_name_list_sd___edadb_primitive_vector	1		0.000390729
+duckdb	read	timer	Execute.iSpecNetSD__instance_pin_list_sd_iSpecPinRef	1		0.000416586
+duckdb	read	timer	Execute.iSpecNetSD__wire_list_sd_iSpecWireSD	1		0.000775666
+duckdb	read	timer	Execute.iSpecNetSD__wire_list_sd_iSpecWireSD__segment_list_sd_iSpecWireSegSD	1		0.020697670
+duckdb	read	timer	Execute.iSpecNetSD__wire_list_sd_iSpecWireSD__segment_list_sd_iSpecWireSegSD__point_list_sd_iCoordSD	1		0.010296738
+duckdb	read	timer	Execute.iNetSD	1		0.600896797
+duckdb	read	timer	Execute.iNetSD__io_pin_name_list_sd___edadb_primitive_vector	1		0.002964397
+duckdb	read	timer	Execute.iNetSD__instance_pin_list_sd_iNetPinRef	1		2.520652513
+duckdb	read	timer	Execute.iNetSD__wire_list_sd_iRegWireSD	1		0.000510718
+duckdb	read	timer	buildNet	1		15.957430142
+duckdb	read	timer	buildBus	1		0.883558173
+duckdb	read	timer	log	1		0.029441038
+sqlite	read	stage	total			50.736650000
+sqlite	read	stage	init			0.000441579
+sqlite	read	stage	schema			0.000000000
+sqlite	read	stage	begin			0.000000000
+sqlite	read	stage	roots			34.170929866
+sqlite	read	stage	commit			0.000000000
+sqlite	read	stage	inside_other			0.000489044
+sqlite	read	stage	outside			16.564789511
+sqlite	read	stage	schema.begin			0.000000000
+sqlite	read	stage	schema.tables			0.000000000
+sqlite	read	stage	schema.commit			0.000000000
+sqlite	read	stage	Instance			11.136242811
+sqlite	read	stage	Net			22.450379692
+sqlite	read	stage	Pin			0.075832775
+sqlite	read	stage	SpecialNet			0.492089377
+sqlite	read	estimate	adapter	1	54394	16.475443
+sqlite	read	estimate	core	2588988	15420	4.670576
+sqlite	read	estimate	statement	0	0	0.000000
+sqlite	read	estimate	column	117439761	13709	4.152330
+sqlite	read	estimate	bind	0	0	0.000000
+sqlite	read	estimate	step	7485692	29284	8.869855
+sqlite	read	estimate	reset	90	0	0.000000
+sqlite	read	estimate	flush	0	0	0.000000
+sqlite	read	estimate	open	34	9	0.002726
+sqlite	read	timer	buildNet	1		15.679911182
+sqlite	read	timer	buildBus	1		0.855521416
+sqlite	read	timer	log	1		0.029257411
