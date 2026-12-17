@@ -64,29 +64,30 @@ def baseline(directory):
             OUTPUT.writerow([number, engine, mode, *times.values()])
 
 
-def diagnostic(directory, modes=("read", "write")):
-    OUTPUT.writerow(["backend", "mode", "kind", "operation", "calls", "samples", "seconds"])
-    expected = next(csv.DictReader(SAMPLES.read_text().splitlines(), delimiter="\t"))["def_sha256"]
+def diagnostic(directory, modes=("read", "write"), expected=None, output=OUTPUT, engines=("duckdb", "sqlite")):
+    output.writerow(["backend", "mode", "kind", "operation", "calls", "samples", "seconds"])
+    if expected is None:
+        expected = next(csv.DictReader(SAMPLES.read_text().splitlines(), delimiter="\t"))["def_sha256"]
     if (directory / "control.log").exists():
         if hashlib.sha256((directory / "control.def").read_bytes()).hexdigest() != expected:
             raise ValueError("control DEF differs from native output")
         control = stages(records(directory / "control.log"), "read")
         for name, duration in control.items():
-            OUTPUT.writerow(["duckdb", "read", "control", name, "", "", f"{duration / 1e9:.9f}"])
-    for engine in ("duckdb", "sqlite"):
+            output.writerow(["duckdb", "read", "control", name, "", "", f"{duration / 1e9:.9f}"])
+    for engine in engines:
         if hashlib.sha256((directory / (engine + ".def")).read_bytes()).hexdigest() != expected:
             raise ValueError(f"{engine}: DEF differs from native output")
         for mode in modes:
             lines = records(directory / f"{engine}-{mode}.log")
             times = stages(lines, mode)
             for name, duration in times.items():
-                OUTPUT.writerow([engine, mode, "stage", name, "", "", f"{duration / 1e9:.9f}"])
+                output.writerow([engine, mode, "stage", name, "", "", f"{duration / 1e9:.9f}"])
             samples = {row[1]: (int(row[2]), int(row[3])) for row in lines if row[0] == "SB_SAMPLE"}
             hits = sum(pair[0] for pair in samples.values())
             if not hits or not samples["core"][0] or not samples["adapter"][0]:
                 raise ValueError("missing probe samples")
             for name, (count, calls) in samples.items():
-                OUTPUT.writerow([engine, mode, "estimate", name, calls, count, f"{times['roots'] * count / hits / 1e9:.6f}"])
+                output.writerow([engine, mode, "estimate", name, calls, count, f"{times['roots'] * count / hits / 1e9:.6f}"])
             durations, calls = Counter(), Counter()
             for row in lines:
                 if row[0] != "SB_TIME":
@@ -102,23 +103,25 @@ def diagnostic(directory, modes=("read", "write")):
                     durations[label] += int(elapsed)
                     calls[label] += 1
             for name, duration in durations.items():
-                OUTPUT.writerow([engine, mode, "timer", name, calls[name], "", f"{duration / 1e9:.9f}"])
+                output.writerow([engine, mode, "timer", name, calls[name], "", f"{duration / 1e9:.9f}"])
             trace = directory / f"{engine}-{mode}.sync"
             if trace.exists():
                 entries = trace.read_text().splitlines()
                 waits = re.findall(r"=\s+0\s+<([0-9.]+)>", "\n".join(entries))
                 if not waits or len(waits) != len(entries):
                     raise ValueError(f"check sync trace manually: {trace}")
-                OUTPUT.writerow([engine, mode, "process", "sync", len(waits), "", f"{sum(map(float, waits)):.6f}"])
+                output.writerow([engine, mode, "process", "sync", len(waits), "", f"{sum(map(float, waits)):.6f}"])
 
 
-def split_read(directory):
-    counts = {"iRow": 2294, "iInstSD": 1287037, "iPinSD": 5908, "iSlotSD": 0, "iNetSD": 1293413}
-    expected = next(csv.DictReader(SAMPLES.read_text().splitlines(), delimiter="\t"))["def_sha256"]
+def split_read(directory, counts=None, expected=None, output=OUTPUT):
+    if counts is None:
+        counts = {"iRow": 2294, "iInstSD": 1287037, "iPinSD": 5908, "iSlotSD": 0, "iNetSD": 1293413}
+    if expected is None:
+        expected = next(csv.DictReader(SAMPLES.read_text().splitlines(), delimiter="\t"))["def_sha256"]
     parts = ("shadow", "order", "restore")
     columns = ["total", "init", "roots", *parts, "buildNet", "buildBus", "log"]
     columns.extend(f"{family}.{part}" for family in counts for part in parts)
-    OUTPUT.writerow(["round", "backend", *[key + "_ns" for key in columns], "def_sha256"])
+    output.writerow(["round", "backend", *[key + "_ns" for key in columns], "def_sha256"])
     for number in range(1, 4):
         for engine in ("sqlite", "duckdb"):
             path = directory / f"{number}-{engine}.log"
@@ -140,7 +143,7 @@ def split_read(directory):
             digest = hashlib.sha256(path.with_suffix(".def").read_bytes()).hexdigest()
             if digest != expected:
                 raise ValueError(f"DEF mismatch: {path}")
-            OUTPUT.writerow([number, engine, *[times[key] for key in columns], digest])
+            output.writerow([number, engine, *[times[key] for key in columns], digest])
 
 
 def replay(directory):

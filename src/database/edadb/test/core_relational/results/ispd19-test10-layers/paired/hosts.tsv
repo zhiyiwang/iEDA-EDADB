@@ -1,0 +1,12 @@
+host	task	os	cpu	logical_cpus	RAM_KiB	avail_KiB	disk	partition	fs	load_1m
+cherry04	split-and-replay	Ubuntu 22.04.3 LTS	Intel(R) Xeon(R) CPU E5-2650 v3 @ 2.30GHz	40	131761008	126196412	PERC H330 Mini	/dev/sdb3	ext4	0.86
+cherry05	paired	Ubuntu 22.04.3 LTS	Intel(R) Xeon(R) CPU E5-2650 v3 @ 2.30GHz	40	131761944	128566648	PERC H330 Mini	/dev/sdb3	ext4	0.00
+cherry06	separate-io	Ubuntu 22.04.5 LTS	Intel(R) Xeon(R) CPU E5-2650 v3 @ 2.30GHz	40	131761956	128557304	PERC H330 Mini	/dev/sdb3	ext4	0.02
+cherry07	split-and-replay	Ubuntu 22.04.5 LTS	Intel(R) Xeon(R) CPU E5-2650 v3 @ 2.30GHz	40	131761932	128592312	PERC H330 Mini	/dev/sdb3	ext4	0.00
+cherry08	split-and-replay	Ubuntu 22.04.5 LTS	Intel(R) Xeon(R) CPU E5-2650 v3 @ 2.30GHz	40	131761960	128845724	PERC H330 Mini	/dev/sdb3	ext4	0.00
+cherry09	paired	Ubuntu 22.04.3 LTS	Intel(R) Xeon(R) CPU E5-2650 v3 @ 2.30GHz	40	131761940	128858472	PERC H330 Mini	/dev/sdb3	ext4	0.00
+cherry10	paired	Ubuntu 22.04.3 LTS	Intel(R) Xeon(R) CPU E5-2650 v3 @ 2.30GHz	40	131761928	128851436	PERC H330 Mini	/dev/sdb3	ext4	0.01
+cherry11	paired	Ubuntu 22.04.3 LTS	Intel(R) Xeon(R) CPU E5-2650 v3 @ 2.30GHz	40	131761944	128862956	PERC H330 Mini	/dev/sdb3	ext4	0.03
+cherry12	paired	Ubuntu 22.04.3 LTS	Intel(R) Xeon(R) CPU E5-2650 v3 @ 2.30GHz	40	131761924	128873968	PERC H330 Mini	/dev/sdb3	ext4	0.01
+cherry14	probe	Ubuntu 22.04.5 LTS	Intel(R) Xeon(R) CPU E5-2650 v3 @ 2.30GHz	40	131761936	128884268	PERC H330 Mini	/dev/sdb3	ext4	0.00
+cherry15	sql-and-chunk	Ubuntu 22.04.4 LTS	Intel(R) Xeon(R) CPU E5-2650 v3 @ 2.30GHz	40	131761932	127916512	PERC H330 Mini	/dev/sdb3	ext4	0.00

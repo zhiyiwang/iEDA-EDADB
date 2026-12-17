@@ -1,0 +1,116 @@
+native	ELAPSED_US	tech_lef	21262
+native	ELAPSED_US	def_read	166003878
+native	ELAPSED_US	def_write	29352397
+native	ROUND_COMPLETE
+reopen	ELAPSED_US	tech_lef	14285
+reopen	ELAPSED_US	def_read	123082039
+reopen	ELAPSED_US	def_write	25731053
+reopen	ROUND_COMPLETE
+sqlite-write	ELAPSED_US	tech_lef	14237
+sqlite-write	ELAPSED_US	db_write	510485805
+sqlite-write	ROUND_COMPLETE
+sqlite-write	EDADB_STAGE	write	init	ns	265852
+sqlite-write	EDADB_STAGE	write	create	ns	82662669
+sqlite-write	EDADB_STAGE	write	write	ns	510402696349
+sqlite-write	EDADB_STAGE	write	other	ns	989
+sqlite-write	EDADB_STAGE	write	command	ns	510485625859
+sqlite-write	EDADB_DETAIL	write	adapter.init	ns	82928838	1
+sqlite-write	EDADB_DETAIL	write	schema.begin	ns	3654	1
+sqlite-write	EDADB_DETAIL	write	schema.tables	ns	5399011	1
+sqlite-write	EDADB_DETAIL	write	schema.commit	ns	77259160	1
+sqlite-write	EDADB_DETAIL	write	adapter.transaction.begin	ns	11501	1
+sqlite-write	EDADB_DETAIL	write	adapter.root.Design	ns	206123	1
+sqlite-write	EDADB_DETAIL	write	adapter.root.Die	ns	92281	1
+sqlite-write	EDADB_DETAIL	write	adapter.root.Row	ns	3763605	1
+sqlite-write	EDADB_DETAIL	write	adapter.root.TrackGrid	ns	170302	1
+sqlite-write	EDADB_DETAIL	write	adapter.root.GCellGrid	ns	263	1
+sqlite-write	EDADB_DETAIL	write	adapter.root.Via	ns	146480	1
+sqlite-write	EDADB_DETAIL	write	adapter.root.Instance	ns	4183692092	1
+sqlite-write	EDADB_DETAIL	write	adapter.root.Pin	ns	43184848	1
+sqlite-write	EDADB_DETAIL	write	adapter.root.Blockage	ns	928	1
+sqlite-write	EDADB_DETAIL	write	adapter.root.Region	ns	108	1
+sqlite-write	EDADB_DETAIL	write	adapter.root.Slot	ns	322	1
+sqlite-write	EDADB_DETAIL	write	adapter.root.Group	ns	470	1
+sqlite-write	EDADB_DETAIL	write	adapter.root.Fill	ns	381	1
+sqlite-write	EDADB_DETAIL	write	adapter.root.SpecialNet	ns	32309057	1
+sqlite-write	EDADB_DETAIL	write	adapter.root.Net	ns	480054750607	1
+sqlite-write	EDADB_DETAIL	write	adapter.transaction.commit	ns	26084346545	1
+sqlite-read	ELAPSED_US	tech_lef	14274
+sqlite-read	EDADB_STAGE	read	init	ns	413782
+sqlite-read	EDADB_STAGE	read	create	ns	0
+sqlite-read	EDADB_STAGE	read	read	ns	223492179341
+sqlite-read	EDADB_STAGE	read	other	ns	490
+sqlite-read	EDADB_STAGE	read	command	ns	223492593613
+sqlite-read	EDADB_DETAIL	read	adapter.helper_init	ns	88	1
+sqlite-read	EDADB_DETAIL	read	adapter.init	ns	413106	1
+sqlite-read	EDADB_DETAIL	read	adapter.root.Design	ns	633309	1
+sqlite-read	EDADB_DETAIL	read	adapter.root.Die	ns	107390	1
+sqlite-read	EDADB_DETAIL	read	adapter.root.Row	ns	1918535	1
+sqlite-read	EDADB_DETAIL	read	adapter.root.TrackGrid	ns	136246	1
+sqlite-read	EDADB_DETAIL	read	adapter.root.GCellGrid	ns	46595	1
+sqlite-read	EDADB_DETAIL	read	adapter.root.Via	ns	339930	1
+sqlite-read	EDADB_DETAIL	read	adapter.root.Region	ns	38204	1
+sqlite-read	EDADB_DETAIL	read	adapter.root.Instance	ns	14909085072	1
+sqlite-read	EDADB_DETAIL	read	adapter.root.Pin	ns	28147736	1
+sqlite-read	EDADB_DETAIL	read	adapter.root.Blockage	ns	91396	1
+sqlite-read	EDADB_DETAIL	read	adapter.root.Slot	ns	49460	1
+sqlite-read	EDADB_DETAIL	read	adapter.root.Group	ns	47107	1
+sqlite-read	EDADB_DETAIL	read	adapter.root.Fill	ns	45662	1
+sqlite-read	EDADB_DETAIL	read	adapter.root.SpecialNet	ns	1944004603	1
+sqlite-read	EDADB_DETAIL	read	adapter.root.Net	ns	206607474798	1
+sqlite-read	ELAPSED_US	db_read	231835649
+sqlite-read	ROUND_COMPLETE
+duckdb-write	ELAPSED_US	tech_lef	13890
+duckdb-write	ELAPSED_US	db_write	770650420
+duckdb-write	ROUND_COMPLETE
+duckdb-write	EDADB_STAGE	write	init	ns	60639564
+duckdb-write	EDADB_STAGE	write	create	ns	58048372
+duckdb-write	EDADB_STAGE	write	write	ns	770531516942
+duckdb-write	EDADB_STAGE	write	other	ns	5895
+duckdb-write	EDADB_STAGE	write	command	ns	770650210773
+duckdb-write	EDADB_DETAIL	write	adapter.init	ns	118688179	1
+duckdb-write	EDADB_DETAIL	write	schema.begin	ns	138422	1
+duckdb-write	EDADB_DETAIL	write	schema.tables	ns	20711198	1
+duckdb-write	EDADB_DETAIL	write	schema.commit	ns	37197769	1
+duckdb-write	EDADB_DETAIL	write	adapter.transaction.begin	ns	175788	1
+duckdb-write	EDADB_DETAIL	write	adapter.root.Design	ns	1401145	1
+duckdb-write	EDADB_DETAIL	write	adapter.root.Die	ns	1816061	1
+duckdb-write	EDADB_DETAIL	write	adapter.root.Row	ns	3856163	1
+duckdb-write	EDADB_DETAIL	write	adapter.root.TrackGrid	ns	3657142	1
+duckdb-write	EDADB_DETAIL	write	adapter.root.GCellGrid	ns	405	1
+duckdb-write	EDADB_DETAIL	write	adapter.root.Via	ns	2343821	1
+duckdb-write	EDADB_DETAIL	write	adapter.root.Instance	ns	3267585628	1
+duckdb-write	EDADB_DETAIL	write	adapter.root.Pin	ns	60171345	1
+duckdb-write	EDADB_DETAIL	write	adapter.root.Blockage	ns	1508	1
+duckdb-write	EDADB_DETAIL	write	adapter.root.Region	ns	183	1
+duckdb-write	EDADB_DETAIL	write	adapter.root.Slot	ns	141	1
+duckdb-write	EDADB_DETAIL	write	adapter.root.Group	ns	370	1
+duckdb-write	EDADB_DETAIL	write	adapter.root.Fill	ns	376	1
+duckdb-write	EDADB_DETAIL	write	adapter.root.SpecialNet	ns	40319167	1
+duckdb-write	EDADB_DETAIL	write	adapter.root.Net	ns	610581230771	1
+duckdb-write	EDADB_DETAIL	write	adapter.transaction.commit	ns	156568932709	1
+duckdb-read	ELAPSED_US	tech_lef	13921
+duckdb-read	EDADB_STAGE	read	init	ns	48686930
+duckdb-read	EDADB_STAGE	read	create	ns	0
+duckdb-read	EDADB_STAGE	read	read	ns	259253348005
+duckdb-read	EDADB_STAGE	read	other	ns	736
+duckdb-read	EDADB_STAGE	read	command	ns	259302035671
+duckdb-read	EDADB_DETAIL	read	adapter.helper_init	ns	72	1
+duckdb-read	EDADB_DETAIL	read	adapter.init	ns	48686136	1
+duckdb-read	EDADB_DETAIL	read	adapter.root.Design	ns	2020048	1
+duckdb-read	EDADB_DETAIL	read	adapter.root.Die	ns	2036920	1
+duckdb-read	EDADB_DETAIL	read	adapter.root.Row	ns	4089436	1
+duckdb-read	EDADB_DETAIL	read	adapter.root.TrackGrid	ns	2511152	1
+duckdb-read	EDADB_DETAIL	read	adapter.root.GCellGrid	ns	687340	1
+duckdb-read	EDADB_DETAIL	read	adapter.root.Via	ns	4281510	1
+duckdb-read	EDADB_DETAIL	read	adapter.root.Region	ns	611127	1
+duckdb-read	EDADB_DETAIL	read	adapter.root.Instance	ns	16028294329	1
+duckdb-read	EDADB_DETAIL	read	adapter.root.Pin	ns	35062984	1
+duckdb-read	EDADB_DETAIL	read	adapter.root.Blockage	ns	929300	1
+duckdb-read	EDADB_DETAIL	read	adapter.root.Slot	ns	636923	1
+duckdb-read	EDADB_DETAIL	read	adapter.root.Group	ns	602981	1
+duckdb-read	EDADB_DETAIL	read	adapter.root.Fill	ns	658985	1
+duckdb-read	EDADB_DETAIL	read	adapter.root.SpecialNet	ns	1962524658	1
+duckdb-read	EDADB_DETAIL	read	adapter.root.Net	ns	241208387663	1
+duckdb-read	ELAPSED_US	db_read	268267954
+duckdb-read	ROUND_COMPLETE

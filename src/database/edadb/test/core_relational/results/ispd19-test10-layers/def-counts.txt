@@ -1,0 +1,64 @@
+15.t10.def
+COMPONENTS 899404 899404
+NETS 895253 895253
+PINS 3221 3221
+SPECIALNETS 2 2
+VIAS 12 12
+routes 895075 paths 30315719 rect 4047247 via-refs 12617530
+1/native.def
+COMPONENTS 899404 899404
+NETS 895253 895253
+PINS 3221 3221
+SPECIALNETS 2 2
+VIAS 12 12
+routes 895075 paths 30315719 rect 4047247 via-refs 12617530
+1/native.log
+ELAPSED_US	tech_lef	21262
+Vias :  number : 67
+Instance :  number : 899404
+IO Pins :  number : 3221
+Vias :  number : 12
+Nets :  number : 895253
+Nets segment :  number : 30315719
+Special Nets :  number : 2
+Special Nets segment :  number : 4008
+ELAPSED_US	def_read	166003878
+ELAPSED_US	def_write	29352397
+ROUND_COMPLETE
+1/reopen.log
+ELAPSED_US	tech_lef	14285
+Vias :  number : 67
+Instance :  number : 899404
+IO Pins :  number : 3221
+Vias :  number : 12
+Nets :  number : 895253
+Nets segment :  number : 30315719
+Special Nets :  number : 2
+Special Nets segment :  number : 4008
+ELAPSED_US	def_read	123082039
+ELAPSED_US	def_write	25731053
+ROUND_COMPLETE
+1/sqlite-read.log
+ELAPSED_US	tech_lef	14274
+Vias :  number : 67
+Instance :  number : 899404
+IO Pins :  number : 3221
+Vias :  number : 12
+Nets :  number : 895253
+Nets segment :  number : 30315719
+Special Nets :  number : 2
+Special Nets segment :  number : 4008
+ELAPSED_US	db_read	231835649
+ROUND_COMPLETE
+1/sqlite-write.log
+ELAPSED_US	tech_lef	14237
+Vias :  number : 67
+Instance :  number : 899404
+IO Pins :  number : 3221
+Vias :  number : 12
+Nets :  number : 895253
+Nets segment :  number : 30315719
+Special Nets :  number : 2
+Special Nets segment :  number : 4008
+ELAPSED_US	db_write	510485805
+ROUND_COMPLETE

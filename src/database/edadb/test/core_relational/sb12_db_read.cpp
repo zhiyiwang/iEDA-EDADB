@@ -170,8 +170,8 @@ void readSqlite(sqlite3* database, const std::string& sql, const std::string& mo
 }
 
 int main(int argc, char** argv) {
-    if (argc != 5) {
-        std::cerr << "Usage: sb12_db_read sqlite|duckdb file|cursor|scalar|vector database queries.sql\n";
+    if (argc != 5 && argc != 7) {
+        std::cerr << "Usage: sb12_db_read sqlite|duckdb file|cursor|scalar|vector database queries.sql [queries rows]\n";
         return 1;
     }
     const std::string engine = argv[1], mode = argv[2];
@@ -185,7 +185,9 @@ int main(int argc, char** argv) {
         if (sql.rfind("SELECT ", 0) != 0) throw std::runtime_error("expected SELECT");
         queries.push_back(sql);
     }
-    if (queries.size() != 34) throw std::runtime_error("expected 34 SB12 queries");
+    const auto expectedQueries = argc == 7 ? std::stoull(argv[5]) : 34;
+    const auto expectedRows = argc == 7 ? std::stoull(argv[6]) : 7485660;
+    if (!expectedQueries || queries.size() != expectedQueries) throw std::runtime_error("unexpected query count");
     Results results;
     std::unique_ptr<duckdb::DuckDB> duck;
     std::unique_ptr<duckdb::Connection> connection;
@@ -220,7 +222,7 @@ int main(int argc, char** argv) {
             if (connection) readDuck(*connection, query, mode, results);
             else readSqlite(sqlite.get(), query, mode, results);
         }
-        if (results.rows != 7485660) throw std::runtime_error("unexpected result row count");
+        if (results.rows != expectedRows) throw std::runtime_error("unexpected result row count");
     }
     const auto stop = Clock::now();
     const double cpuSeconds = double(std::clock() - cpu) / CLOCKS_PER_SEC;

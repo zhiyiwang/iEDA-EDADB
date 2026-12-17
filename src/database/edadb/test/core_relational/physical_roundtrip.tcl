@@ -7,7 +7,9 @@ proc timed {label command} {
 
 set source_dir $::env(SOURCE)
 timed tech_lef [list tech_lef_init -path [file join $source_dir tech.lef]]
-timed cells_lef [list lef_init -path [file join $source_dir cells.lef]]
+if {![info exists ::env(EDADB_BENCH_COMBINED_LEF)] || $::env(EDADB_BENCH_COMBINED_LEF) ne "1"} {
+    timed cells_lef [list lef_init -path [file join $source_dir cells.lef]]
+}
 switch -- $::env(MODE) {
     native {
         timed def_read [list def_init -path $::env(INPUT)]

@@ -163,7 +163,13 @@ void scan(Chunk& chunk, std::vector<Digest> &columns, int mode) {
 }
 
 int main(int argc, char** argv) {
-    if (argc!=3) return 2;
+    if (argc != 3 && argc != 9) return 2;
+    const auto expectedQueries = argc == 9 ? std::stoull(argv[3]) : 34;
+    const auto expectedRows = argc == 9 ? std::stoull(argv[4]) : 7485660;
+    const auto expectedCells = argc == 9 ? std::stoull(argv[5]) : 56551710;
+    const auto expectedNulls = argc == 9 ? std::stoull(argv[6]) : 10548966;
+    const auto expectedStrings = argc == 9 ? std::stoull(argv[7]) : 116418636;
+    const auto expectedHash = argc == 9 ? std::stoull(argv[8]) : 4619646822927761380ULL;
     duckdb::DBConfig config;
     config.options.access_mode=duckdb::AccessMode::READ_ONLY;
     duckdb::DuckDB database(argv[1],&config);
@@ -210,11 +216,13 @@ int main(int argc, char** argv) {
                 std::cout<<std::endl;
             }
         }
-        if (queries!=34) return 4;
+        if (!expectedQueries || queries != expectedQueries) return 4;
         std::cout<<"round "<<round+1<<" blocks "<<blocks<<" nonflat "<<nonflat<<std::endl;
         for (int mode=0; mode<4; mode++) {
             auto& result=results[mode];
-            if(result.rows!=7485660 || result.cells!=56551710 || result.digest.nulls!=10548966 || result.digest.strings!=116418636 || result.digest.hash!=4619646822927761380ULL) throw std::runtime_error("digest mismatch");
+            if (result.rows != expectedRows || result.cells != expectedCells || result.digest.nulls != expectedNulls ||
+                result.digest.strings != expectedStrings || result.digest.hash != expectedHash)
+                throw std::runtime_error("digest mismatch");
             std::cout<<mode<<" "<<times[mode]<<" s "<<times[mode]*1e9/result.cells<<" ns/value "<<result.digest.hash<<std::endl;
         }
     }
