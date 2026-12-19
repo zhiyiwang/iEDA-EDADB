@@ -1,0 +1,56 @@
+--- a/src/database/edadb/idb/shadow/shadow_idb_net.h
++++ b/src/database/edadb/idb/shadow/shadow_idb_net.h
+@@ -9,0 +10 @@
++#include <unordered_map>
+@@ -31,0 +33,17 @@
++struct NetReferences {
++    std::unordered_map<std::string, IdbLayer*> layers;
++    std::unordered_map<std::string, IdbVia*> vias;
++
++    IdbLayer* layer(const std::string& name) {
++        auto [entry, inserted] = layers.try_emplace(name);
++        if (inserted) entry->second = EdadbIdbHelper::findIdbLayerByName(name);
++        return entry->second;
++    }
++
++    IdbVia* via(const std::string& name) {
++        auto [entry, inserted] = vias.try_emplace(name);
++        if (inserted) entry->second = EdadbIdbHelper::findIdbViaByName(name);
++        return entry->second;
++    }
++};
++
+@@ -124 +142,2 @@
+-    bool restore(idb::IdbRegularWireSegment* obj, bool transfer_points, uint32_t* idx_ptr = nullptr) {
++    bool restore(idb::IdbRegularWireSegment* obj, bool transfer_points, uint32_t* idx_ptr = nullptr,
++                 idb::edadb_adapter::NetReferences* references = nullptr) {
+@@ -136 +155,2 @@
+-        idb::IdbLayer* layer = idb::edadb_adapter::EdadbIdbHelper::findIdbLayerByName(_layer_name_sd);
++        auto* layer = references ? references->layer(_layer_name_sd)
++                                 : idb::edadb_adapter::EdadbIdbHelper::findIdbLayerByName(_layer_name_sd);
+@@ -195,2 +215,2 @@
+-                idb::IdbVia* via
+-                    = idb::edadb_adapter::EdadbIdbHelper::findIdbViaByName(via_ref_sd._via_name_sd);
++                auto* via = references ? references->via(via_ref_sd._via_name_sd)
++                                       : idb::edadb_adapter::EdadbIdbHelper::findIdbViaByName(via_ref_sd._via_name_sd);
+@@ -309 +329,2 @@
+-    bool restore(idb::IdbRegularWire* obj, bool transfer_points, uint32_t* idx_ptr = nullptr) {
++    bool restore(idb::IdbRegularWire* obj, bool transfer_points, uint32_t* idx_ptr = nullptr,
++                 idb::edadb_adapter::NetReferences* references = nullptr) {
+@@ -334 +355 @@
+-            if (!segment_sd->restore(segment, transfer_points)) {
++            if (!segment_sd->restore(segment, transfer_points, nullptr, references)) {
+@@ -434 +455,2 @@
+-    bool restore(idb::IdbNet* obj, bool transfer_points, uint32_t* idx_ptr = nullptr) {
++    bool restore(idb::IdbNet* obj, bool transfer_points, uint32_t* idx_ptr = nullptr,
++                 idb::edadb_adapter::NetReferences* references = nullptr) {
+@@ -509 +531 @@
+-            if (!wire_sd->restore(wire, transfer_points)) {
++            if (!wire_sd->restore(wire, transfer_points, nullptr, references)) {
+--- a/src/database/manager/builder/def_builder/def_read_edadb.cpp
++++ b/src/database/manager/builder/def_builder/def_read_edadb.cpp
+@@ -872,0 +873 @@
++    edadb_adapter::NetReferences references;
+@@ -881 +882 @@
+-        if (!net_sd.restore(net, _ordered_scan)) {
++        if (!net_sd.restore(net, _ordered_scan, nullptr, _ordered_scan ? &references : nullptr)) {

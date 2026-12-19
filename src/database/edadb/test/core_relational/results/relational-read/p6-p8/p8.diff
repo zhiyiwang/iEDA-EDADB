@@ -1,0 +1,79 @@
+--- a/src/database/edadb/idb/shadow/shadow_idb_net.h
++++ b/src/database/edadb/idb/shadow/shadow_idb_net.h
+@@ -10 +10 @@
+-#include <unordered_set>
++#include <vector>
+@@ -120,0 +121,4 @@
++        return restore(obj, false, idx_ptr);
++    }
++
++    bool restore(idb::IdbRegularWireSegment* obj, bool transfer_points, uint32_t* idx_ptr = nullptr) {
+@@ -141,16 +145,22 @@
+-        std::unordered_set<uint64_t> virtual_point_indices;
+-        for (uint64_t virtual_point_index : _virtual_point_index_list_sd) {
+-            if (virtual_point_index >= _point_list_sd.size()
+-                || !virtual_point_indices.emplace(virtual_point_index).second) {
+-                return false;
+-            }
+-        }
+-        for (size_t point_idx = 0; point_idx < _point_list_sd.size(); ++point_idx) {
+-            auto point_sd = _point_list_sd.at(point_idx);
+-            if (point_sd == nullptr) {
+-                return false;
+-            }
+-            if (virtual_point_indices.contains(point_idx)) {
+-                obj->add_virtual_point(point_sd->get_x(), point_sd->get_y());
+-            } else {
+-                obj->add_point(point_sd->get_x(), point_sd->get_y());
++        const auto point_count = _point_list_sd.size();
++        if (std::find(_point_list_sd.begin(), _point_list_sd.end(), nullptr) != _point_list_sd.end()) {
++            return false;
++        }
++        if (transfer_points && _virtual_point_index_list_sd.empty() && obj->get_point_list().empty()) {
++            obj->get_point_list().swap(_point_list_sd);
++        } else {
++            std::vector<bool> is_virtual;
++            if (!_virtual_point_index_list_sd.empty()) {
++                is_virtual.resize(point_count);
++                for (auto index : _virtual_point_index_list_sd) {
++                    if (index >= point_count || is_virtual[index]) return false;
++                    is_virtual[index] = true;
++                }
++            }
++            for (size_t index = 0; index < point_count; ++index) {
++                auto* point = _point_list_sd[index];
++                if (!is_virtual.empty() && is_virtual[index]) {
++                    obj->add_virtual_point(point->get_x(), point->get_y());
++                } else {
++                    obj->add_point(point->get_x(), point->get_y());
++                }
+@@ -162 +172 @@
+-            if (_delta_rect_sd == nullptr || _point_list_sd.empty()) {
++            if (_delta_rect_sd == nullptr || point_count == 0) {
+@@ -181 +191 @@
+-                if (via_ref_sd._point_index_sd >= _point_list_sd.size()) {
++                if (via_ref_sd._point_index_sd >= point_count) {
+@@ -203 +213 @@
+-        if (!_is_rect_sd && !_is_via_sd && _point_list_sd.size() < _POINT_MAX_) {
++        if (!_is_rect_sd && !_is_via_sd && point_count < _POINT_MAX_) {
+@@ -295,0 +306,4 @@
++        return restore(obj, false, idx_ptr);
++    }
++
++    bool restore(idb::IdbRegularWire* obj, bool transfer_points, uint32_t* idx_ptr = nullptr) {
+@@ -320 +334 @@
+-            if (!segment_sd->fromShadow(segment)) {
++            if (!segment_sd->restore(segment, transfer_points)) {
+@@ -416,0 +431,4 @@
++        return restore(obj, false, idx_ptr);
++    }
++
++    bool restore(idb::IdbNet* obj, bool transfer_points, uint32_t* idx_ptr = nullptr) {
+@@ -491 +509 @@
+-            if (!wire_sd->fromShadow(wire)) {
++            if (!wire_sd->restore(wire, transfer_points)) {
+--- a/src/database/manager/builder/def_builder/def_read_edadb.cpp
++++ b/src/database/manager/builder/def_builder/def_read_edadb.cpp
+@@ -881 +881 @@
+-        if (!net_sd.fromShadow(net)) {
++        if (!net_sd.restore(net, _ordered_scan)) {

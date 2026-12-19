@@ -870,6 +870,7 @@ bool DefReadEdadb::readIdbNet(void) {
     int32_t virtual_point_count = 0;
     int32_t multi_via_segment_count = 0;
 #endif
+    edadb_adapter::NetReferences references;
     if (!readShadowFamily<edadb::Shadow<idb::IdbNet>>(_ordered_scan, [&](auto& net_sd) {
         IdbNet* net = net_list->add_net(net_sd._net_name_sd);
         if (net == nullptr) {
@@ -878,7 +879,7 @@ bool DefReadEdadb::readIdbNet(void) {
             return false;
         }
 
-        if (!net_sd.fromShadow(net)) {
+        if (!net_sd.restore(net, _ordered_scan, nullptr, _ordered_scan ? &references : nullptr)) {
             net_list->reset();
             return false;
         }

@@ -7,7 +7,8 @@
 #pragma once
 
 #include <algorithm>
-#include <unordered_set>
+#include <unordered_map>
+#include <vector>
 
 #include "edadb.h"
 #include "../edadb_idb_helper.h"
@@ -27,6 +28,23 @@ public:
     uint64_t _order_sd = 0;
     std::string _via_name_sd;
     uint64_t _point_index_sd = 0;
+};
+
+struct NetReferences {
+    std::unordered_map<std::string, IdbLayer*> layers;
+    std::unordered_map<std::string, IdbVia*> vias;
+
+    IdbLayer* layer(const std::string& name) {
+        auto [entry, inserted] = layers.try_emplace(name);
+        if (inserted) entry->second = EdadbIdbHelper::findIdbLayerByName(name);
+        return entry->second;
+    }
+
+    IdbVia* via(const std::string& name) {
+        auto [entry, inserted] = vias.try_emplace(name);
+        if (inserted) entry->second = EdadbIdbHelper::findIdbViaByName(name);
+        return entry->second;
+    }
 };
 
 } // namespace idb::edadb_adapter
@@ -118,6 +136,11 @@ public:
     }
 
     bool fromShadow(idb::IdbRegularWireSegment* obj, uint32_t* idx_ptr = nullptr) {
+        return restore(obj, false, idx_ptr);
+    }
+
+    bool restore(idb::IdbRegularWireSegment* obj, bool transfer_points, uint32_t* idx_ptr = nullptr,
+                 idb::edadb_adapter::NetReferences* references = nullptr) {
         if (obj == nullptr || _layer_name_sd.empty()) {
             return false;
         }
@@ -129,7 +152,8 @@ public:
 
         // Match DefRead::parse_net() DEFIPATH_LAYER.
         obj->set_layer_name(_layer_name_sd);
-        idb::IdbLayer* layer = idb::edadb_adapter::EdadbIdbHelper::findIdbLayerByName(_layer_name_sd);
+        auto* layer = references ? references->layer(_layer_name_sd)
+                                 : idb::edadb_adapter::EdadbIdbHelper::findIdbLayerByName(_layer_name_sd);
         if (layer == nullptr) {
             std::cerr << "edadb::Shadow<idb::IdbRegularWireSegment>::fromShadow failed to find layer: "
                       << _layer_name_sd << std::endl;
@@ -138,28 +162,34 @@ public:
         obj->set_layer(layer);
 
         // Match DEFIPATH_POINT / DEFIPATH_VIRTUALPOINT.
-        std::unordered_set<uint64_t> virtual_point_indices;
-        for (uint64_t virtual_point_index : _virtual_point_index_list_sd) {
-            if (virtual_point_index >= _point_list_sd.size()
-                || !virtual_point_indices.emplace(virtual_point_index).second) {
-                return false;
-            }
+        const auto point_count = _point_list_sd.size();
+        if (std::find(_point_list_sd.begin(), _point_list_sd.end(), nullptr) != _point_list_sd.end()) {
+            return false;
         }
-        for (size_t point_idx = 0; point_idx < _point_list_sd.size(); ++point_idx) {
-            auto point_sd = _point_list_sd.at(point_idx);
-            if (point_sd == nullptr) {
-                return false;
+        if (transfer_points && _virtual_point_index_list_sd.empty() && obj->get_point_list().empty()) {
+            obj->get_point_list().swap(_point_list_sd);
+        } else {
+            std::vector<bool> is_virtual;
+            if (!_virtual_point_index_list_sd.empty()) {
+                is_virtual.resize(point_count);
+                for (auto index : _virtual_point_index_list_sd) {
+                    if (index >= point_count || is_virtual[index]) return false;
+                    is_virtual[index] = true;
+                }
             }
-            if (virtual_point_indices.contains(point_idx)) {
-                obj->add_virtual_point(point_sd->get_x(), point_sd->get_y());
-            } else {
-                obj->add_point(point_sd->get_x(), point_sd->get_y());
+            for (size_t index = 0; index < point_count; ++index) {
+                auto* point = _point_list_sd[index];
+                if (!is_virtual.empty() && is_virtual[index]) {
+                    obj->add_virtual_point(point->get_x(), point->get_y());
+                } else {
+                    obj->add_point(point->get_x(), point->get_y());
+                }
             }
         }
 
         // Match DEFIPATH_RECT.
         if (_is_rect_sd) {
-            if (_delta_rect_sd == nullptr || _point_list_sd.empty()) {
+            if (_delta_rect_sd == nullptr || point_count == 0) {
                 return false;
             }
             obj->set_delta_rect(_delta_rect_sd->get_low_x(), _delta_rect_sd->get_low_y(),
@@ -178,12 +208,12 @@ public:
             std::sort(_via_ref_list_sd.begin(), _via_ref_list_sd.end(),
                       [](const auto& lhs, const auto& rhs) { return lhs._order_sd < rhs._order_sd; });
             for (auto& via_ref_sd : _via_ref_list_sd) {
-                if (via_ref_sd._point_index_sd >= _point_list_sd.size()) {
+                if (via_ref_sd._point_index_sd >= point_count) {
                     return false;
                 }
 
-                idb::IdbVia* via
-                    = idb::edadb_adapter::EdadbIdbHelper::findIdbViaByName(via_ref_sd._via_name_sd);
+                auto* via = references ? references->via(via_ref_sd._via_name_sd)
+                                       : idb::edadb_adapter::EdadbIdbHelper::findIdbViaByName(via_ref_sd._via_name_sd);
                 if (via == nullptr) {
                     std::cerr << "edadb::Shadow<idb::IdbRegularWireSegment>::fromShadow failed to find via: "
                               << via_ref_sd._via_name_sd << std::endl;
@@ -200,7 +230,7 @@ public:
             return false;
         }
 
-        if (!_is_rect_sd && !_is_via_sd && _point_list_sd.size() < _POINT_MAX_) {
+        if (!_is_rect_sd && !_is_via_sd && point_count < _POINT_MAX_) {
             return false;
         }
 
@@ -293,6 +323,11 @@ public:
     }
 
     bool fromShadow(idb::IdbRegularWire* obj, uint32_t* idx_ptr = nullptr) {
+        return restore(obj, false, idx_ptr);
+    }
+
+    bool restore(idb::IdbRegularWire* obj, bool transfer_points, uint32_t* idx_ptr = nullptr,
+                 idb::edadb_adapter::NetReferences* references = nullptr) {
         if (obj == nullptr) {
             return false;
         }
@@ -317,7 +352,7 @@ public:
                   [](const auto* lhs, const auto* rhs) { return lhs->_vec_idx < rhs->_vec_idx; });
         for (auto segment_sd : _segment_list_sd) {
             idb::IdbRegularWireSegment* segment = obj->add_segment(nullptr);
-            if (!segment_sd->fromShadow(segment)) {
+            if (!segment_sd->restore(segment, transfer_points, nullptr, references)) {
                 return false;
             }
         }
@@ -414,6 +449,11 @@ public:
     }
 
     bool fromShadow(idb::IdbNet* obj, uint32_t* idx_ptr = nullptr) {
+        return restore(obj, false, idx_ptr);
+    }
+
+    bool restore(idb::IdbNet* obj, bool transfer_points, uint32_t* idx_ptr = nullptr,
+                 idb::edadb_adapter::NetReferences* references = nullptr) {
         if (obj == nullptr || _net_name_sd.empty()) {
             return false;
         }
@@ -488,7 +528,7 @@ public:
                   [](const auto* lhs, const auto* rhs) { return lhs->_vec_idx < rhs->_vec_idx; });
         for (auto wire_sd : _wire_list_sd) {
             idb::IdbRegularWire* wire = wire_list->add_wire(nullptr);
-            if (!wire_sd->fromShadow(wire)) {
+            if (!wire_sd->restore(wire, transfer_points, nullptr, references)) {
                 return false;
             }
         }
@@ -540,5 +580,17 @@ public:
     std::vector<idb::edadb_adapter::NetPinRef> _instance_pin_list_sd;
     std::vector<Shadow<idb::IdbRegularWire>*> _wire_list_sd;
 }; // Shadow<idb::IdbNet>
+
+template <>
+inline constexpr bool denseIndexedLeaf<Shadow<idb::IdbRegularWireSegment>,
+                                       Shadow<idb::IdbCoordinate<int32_t>>> = true;
+
+template <>
+inline constexpr auto leafOrderMember<Shadow<idb::IdbRegularWireSegment>, idb::edadb_adapter::RegularWireViaRef>
+    = &idb::edadb_adapter::RegularWireViaRef::_order_sd;
+
+template <>
+inline constexpr auto leafOrderMember<Shadow<idb::IdbNet>, idb::edadb_adapter::NetPinRef>
+    = &idb::edadb_adapter::NetPinRef::_order_sd;
 
 } // namespace edadb

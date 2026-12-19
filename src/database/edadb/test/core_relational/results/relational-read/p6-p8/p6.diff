@@ -1,0 +1,37 @@
+--- a/src/database/edadb/core/include/edadb/DbChildReadTraversal.h
++++ b/src/database/edadb/core/include/edadb/DbChildReadTraversal.h
+@@ -15,0 +16,3 @@
++
++template <typename ParentStore, typename ChildStore>
++inline constexpr bool denseIndexedLeaf = false;
+@@ -45,0 +49,3 @@
++        constexpr bool dense = denseIndexedLeaf<typename Last<Stack>::type,
++                                                 VectorChildStoreType_t<typename Trait::CppType>>;
++        std::size_t count = 0;
+@@ -75,0 +82 @@
++                if constexpr (dense) ++count;
+@@ -76,0 +84,3 @@
++            }
++            if constexpr (dense) {
++                if (fetched.size() != count) op.status = -1;
+--- a/src/database/edadb/core/include/edadb/backend/sqlite/DbTableOpSelect4Sqlite.h
++++ b/src/database/edadb/core/include/edadb/backend/sqlite/DbTableOpSelect4Sqlite.h
+@@ -622 +622,2 @@
+-                    ? SqlStatement<DbTableDefT>::orderedReadAllStatement(table_def)
++                    ? SqlStatement<DbTableDefT>::orderedReadAllStatement(
++                          table_def, denseIndexedLeaf<typename Last<TStack>::type, DbTableDefT>)
+--- a/src/database/edadb/core/include/edadb/backend/sqlite/SqlStatement4Sqlite.h
++++ b/src/database/edadb/core/include/edadb/backend/sqlite/SqlStatement4Sqlite.h
+@@ -222 +222 @@
+-    static std::string orderedReadAllStatement(const DbTableDef<T>& tableDef) {
++    static std::string orderedReadAllStatement(const DbTableDef<T>& tableDef, bool indexed_leaf = false) {
+@@ -227 +227 @@
+-        keys.push_back(names.front());
++        if (!indexed_leaf || keys.empty() || tableDef.getChildCount() != 0) keys.push_back(names.front());
+--- a/src/database/edadb/idb/shadow/shadow_idb_net.h
++++ b/src/database/edadb/idb/shadow/shadow_idb_net.h
+@@ -543,0 +544,4 @@
++template <>
++inline constexpr bool denseIndexedLeaf<Shadow<idb::IdbRegularWireSegment>,
++                                       Shadow<idb::IdbCoordinate<int32_t>>> = true;
++

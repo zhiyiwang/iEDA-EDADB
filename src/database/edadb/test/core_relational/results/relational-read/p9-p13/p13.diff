@@ -1,0 +1,28 @@
+--- a/src/database/edadb/core/include/edadb/DbObjectTraverser.h
++++ b/src/database/edadb/core/include/edadb/DbObjectTraverser.h
+@@ -9,0 +10 @@
++#include <optional>
+@@ -44,2 +45,3 @@
+-        auto it = stages.find(key);
+-        if (it == stages.end()) {
++        if (!stages) stages.emplace();
++        auto it = stages->find(key);
++        if (it == stages->end()) {
+@@ -48 +50 @@
+-            stages.emplace(key, std::move(stage));
++            stages->emplace(key, std::move(stage));
+@@ -56,2 +58,3 @@
+-        const auto it = stages.find(key);
+-        if (it == stages.end()) {
++        if (!stages) return nullptr;
++        const auto it = stages->find(key);
++        if (it == stages->end()) {
+@@ -64 +67 @@
+-        stages.erase(key);
++        if (stages) stages->erase(key);
+@@ -68 +71 @@
+-        return stages.empty();
++        return !stages || stages->empty();
+@@ -72 +75 @@
+-    std::unordered_map<const void*, std::unique_ptr<StageBase>> stages;
++    std::optional<std::unordered_map<const void*, std::unique_ptr<StageBase>>> stages;

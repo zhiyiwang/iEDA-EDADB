@@ -1,0 +1,12 @@
+--- a/edadb/backend/duckdb/DbTableOpSelect4Duckdb.h
++++ b/edadb/backend/duckdb/DbTableOpSelect4Duckdb.h
+@@ -736,2 +736,5 @@
+-                    if (target_idx >= vec_ptr->size()) {
+-                        vec_ptr->resize(target_idx + 1, nullptr);
++                    if (target_idx == vec_ptr->size()) {
++                        vec_ptr->push_back(obj.get());
++                    } else {
++                        if (target_idx > vec_ptr->size()) vec_ptr->resize(target_idx + 1, nullptr);
++                        vec_ptr->at(target_idx) = obj.get();
+@@ -739 +741,0 @@
+-                    vec_ptr->at(target_idx) = obj.get();

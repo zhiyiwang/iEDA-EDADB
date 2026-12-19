@@ -12,6 +12,12 @@ paths = list(csv.reader((work / "paths.tsv").open(), delimiter="\t"))
 database = sqlite3.connect((work / "sqlite/design.db").resolve().as_uri() + "?mode=ro", uri=True)
 observed = {}
 scan_order = {}
+parent_only = {
+    "iNetSD__instance_pin_list_sd_iNetPinRef",
+    "iNetSD__wire_list_sd_iRegWireSD__segment_list_sd_iRegWireSegSD__point_list_sd_iCoordSD",
+    "iNetSD__wire_list_sd_iRegWireSD__segment_list_sd_iRegWireSegSD__via_ref_list_sd_iRegViaRef",
+}
+assert parent_only <= {table for table, _, _ in paths}
 native = (work / "sqlite/native.def").read_bytes()
 for backend in ("sqlite", "duckdb"):
     folder = work / backend
@@ -39,8 +45,12 @@ for backend in ("sqlite", "duckdb"):
                 statement, = [sql for sql in statements if f' FROM "{table}"' in sql]
                 sort = statement.split(" ORDER BY ")[1].split(", ")
                 order = [part.split('"')[1] for part in sort]
-                assert order[:-1] == keys.split(",")
-                assert scan_order.setdefault(table, order[-1]) == order[-1], (backend, table)
+                if table in parent_only:
+                    assert order == keys.split(","), (backend, table, order)
+                    scan_order[table] = "none"
+                else:
+                    assert order[:-1] == keys.split(",")
+                    assert scan_order.setdefault(table, order[-1]) == order[-1], (backend, table)
             else:
                 assert all(" WHERE " in sql for sql in statements if f' FROM "{table}"' in sql)
         observed[backend, mode] = counts

@@ -1,0 +1,30 @@
+--- a/src/database/edadb/core/include/edadb/backend/sqlite/DbStatement4Sqlite.h
++++ b/src/database/edadb/core/include/edadb/backend/sqlite/DbStatement4Sqlite.h
+@@ -8,0 +9,2 @@
++#include <string_view>
++#include <type_traits>
+@@ -52,5 +54,19 @@
+-        KeyValue key;
+-        // Identical mapped SQL affinity is required, matching ORDER BY BINARY.
+-        if (!fetchKeyValue(index, key) || key.index() != parent.index()) return false;
+-        comparison = key == parent ? 0 : (key < parent ? -1 : 1);
+-        return true;
++        if (!stmt || index < 0 || index >= sqlite3_column_count(stmt)) return false;
++        const auto compare = [&](const auto& value) {
++            const auto* expected = std::get_if<std::decay_t<decltype(value)>>(&parent);
++            if (!expected) return false;
++            comparison = value == *expected ? 0 : (value < *expected ? -1 : 1);
++            return true;
++        };
++        switch (sqlite3_column_type(stmt, index)) {
++        case SQLITE_INTEGER: return compare(sqlite3_column_int64(stmt, index));
++        case SQLITE_FLOAT: return compare(sqlite3_column_double(stmt, index));
++        case SQLITE_TEXT: {
++            const auto* expected = std::get_if<std::string>(&parent);
++            const auto* data = reinterpret_cast<const char*>(sqlite3_column_text(stmt, index));
++            if (!expected || !data) return false;
++            comparison = std::string_view(data, sqlite3_column_bytes(stmt, index)).compare(*expected);
++            return true;
++        }
++        default: return false;
++        }

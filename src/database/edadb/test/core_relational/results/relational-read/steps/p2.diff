@@ -1,0 +1,23 @@
+--- a/edadb/backend/duckdb/DbTableOpSelect4Duckdb.h
++++ b/edadb/backend/duckdb/DbTableOpSelect4Duckdb.h
+@@ -287,11 +287,3 @@
+-        current_key.clear();
+-        // Only descendants consume this owned key snapshot. FK group matching
+-        // still reads the cursor row; use schema children, not lazy child ops.
+-        if (this->tableDef->getChildCount() == 0) return true;
+-        constexpr int ancestors = static_cast<int>(StackSize<TStack>::value);
+-        const int first_fk = this->dbstmt.getColumnCount() - ancestors;
+-        for (int i = 0; i <= ancestors; ++i) {
+-            duckdb::Value key;
+-            const int col = i == ancestors ? 0 : first_fk + i;
+-            if (!this->dbstmt.fetchValue(col, key) || key.IsNull()) return false;
+-            current_key.push_back(std::move(key));
++        if (this->tableDef->getChildCount() == 0) {
++            current_key.clear();
++            return true;
+@@ -299 +291,2 @@
+-        return true;
++        current_key.resize(StackSize<TStack>::value + 1);
++        return this->dbstmt.fetchValue(0, current_key.back()) && !current_key.back().IsNull();
+@@ -652,0 +646 @@
++        if (this->tableDef->getChildCount() != 0) this->current_key = parent_key;

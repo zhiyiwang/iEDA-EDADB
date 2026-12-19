@@ -1,0 +1,31 @@
+--- a/edadb/backend/duckdb/DbStatement4Duckdb.h
++++ b/edadb/backend/duckdb/DbStatement4Duckdb.h
+@@ -8,0 +9 @@
++#include <vector>
+@@ -126,0 +128,6 @@
++                flat_types.resize(chunk ? chunk->ColumnCount() : 0);
++                for (std::size_t index = 0; index < flat_types.size(); ++index) {
++                    const auto &column = chunk->data[index];
++                    flat_types[index] = column.GetVectorType() == duckdb::VectorType::FLAT_VECTOR
++                        ? column.GetType().id() : duckdb::LogicalTypeId::INVALID;
++                }
+@@ -148 +155 @@
+-            if (column.GetVectorType() == duckdb::VectorType::FLAT_VECTOR)
++            if (flat_types[index] != duckdb::LogicalTypeId::INVALID)
+@@ -156,2 +163 @@
+-        if (column.GetVectorType() == duckdb::VectorType::FLAT_VECTOR &&
+-            !parent.IsNull() && column.GetType().id() == parent.type().id()) {
++        if (!parent.IsNull() && flat_types[index] == parent.type().id()) {
+@@ -203 +209 @@
+-            if (column.GetVectorType() == duckdb::VectorType::FLAT_VECTOR) {
++            if (flat_types[index] != duckdb::LogicalTypeId::INVALID) {
+@@ -205 +211 @@
+-                if (!present || readMatchingColumn(column, *value)) return true;
++                if (!present || readMatchingColumn(column, flat_types[index], *value)) return true;
+@@ -238 +244 @@
+-    bool readMatchingColumn(const duckdb::Vector &column, T &value) const {
++    bool readMatchingColumn(const duckdb::Vector &column, duckdb::LogicalTypeId type, T &value) const {
+@@ -241 +246,0 @@
+-        const auto type = column.GetType().id();
+@@ -275,0 +281 @@
++    std::vector<duckdb::LogicalTypeId> flat_types;

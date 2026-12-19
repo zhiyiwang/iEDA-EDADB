@@ -1,0 +1,160 @@
+--- a/src/database/edadb/core/include/edadb/DbChildReadTraversal.h
++++ b/src/database/edadb/core/include/edadb/DbChildReadTraversal.h
+@@ -2,0 +3 @@
++#include <cstdint>
+@@ -5 +6,2 @@
+-#include <unordered_set>
++#include <limits>
++#include <type_traits>
+@@ -9,0 +12 @@
++#include "edadb/PrimitiveVectorRow.h"
+@@ -26,0 +30,29 @@
++
++    template <typename Vector>
++    static bool reserveIndex(const Vector& fetched, std::size_t index,
++                             std::vector<bool>& occupied, const char* kind) {
++        if (index >= std::numeric_limits<std::uint32_t>::max() || index >= fetched.max_size()) {
++            std::cerr << "DbChildReadTraversal: invalid " << kind << " index " << index << '\n';
++            return false;
++        }
++        if constexpr (std::is_pointer_v<typename Vector::value_type> &&
++                      !VectorChildStoreType<Vector>::is_primitive_vector) {
++            if (index >= fetched.size() || fetched[index] == nullptr) return true;
++        } else {
++            if (occupied.empty() && index == fetched.size()) return true;
++            try {
++                if (occupied.empty()) occupied.resize(fetched.size(), true);
++                if (index >= occupied.size()) occupied.resize(index + 1, false);
++                if (!occupied[index]) {
++                    occupied[index] = true;
++                    return true;
++                }
++            } catch (const std::exception& error) {
++                std::cerr << "DbChildReadTraversal: failed to track " << kind << " index "
++                          << index << ": " << error.what() << '\n';
++                return false;
++            }
++        }
++        std::cerr << "DbChildReadTraversal: duplicate " << kind << " index " << index << '\n';
++        return false;
++    }
+@@ -52 +84 @@
+-        std::unordered_set<std::size_t> positions;
++        std::vector<bool> occupied;
+@@ -78 +110 @@
+-                if (op.template fetchVectorRow<Trait>(&fetched, parents, positions) < 0) {
++                if (op.template fetchVectorRow<Trait>(&fetched, parents, occupied) < 0) {
+--- a/src/database/edadb/core/include/edadb/backend/duckdb/DbTableOpSelect4Duckdb.h
++++ b/src/database/edadb/core/include/edadb/backend/duckdb/DbTableOpSelect4Duckdb.h
+@@ -11 +10,0 @@
+-#include <limits>
+@@ -15 +13,0 @@
+-#include <unordered_set>
+@@ -662 +660 @@
+-            std::unordered_set<std::size_t>& indexed_positions) {
++            std::vector<bool>& occupied) {
+@@ -678,3 +676 @@
+-            if (!validateAndReserveVectorIndex(
+-                    vec_ptr, target_idx, indexed_positions,
+-                    "primitive vector")) {
++            if (!DbChildReadTraversal::reserveIndex(*vec_ptr, target_idx, occupied, "primitive vector")) {
+@@ -730,3 +726 @@
+-                if (!validateAndReserveVectorIndex(
+-                        vec_ptr, target_idx, indexed_positions,
+-                        "shadow pointer vector")) {
++                if (!DbChildReadTraversal::reserveIndex(*vec_ptr, target_idx, occupied, "shadow pointer vector")) {
+@@ -760,3 +754 @@
+-                if (!validateAndReserveVectorIndex(
+-                        vec_ptr, target_idx, indexed_positions,
+-                        "shadow value vector")) {
++                if (!DbChildReadTraversal::reserveIndex(*vec_ptr, target_idx, occupied, "shadow value vector")) {
+@@ -803,35 +794,0 @@
+-    template <typename CppType>
+-    static bool validateAndReserveVectorIndex(
+-            const CppType* vec_ptr,
+-            std::size_t target_idx,
+-            std::unordered_set<std::size_t>& indexed_positions,
+-            const char* vector_kind) {
+-        if (target_idx ==
+-                static_cast<std::size_t>(std::numeric_limits<std::uint32_t>::max()) ||
+-                target_idx >= vec_ptr->max_size()) {
+-            std::cerr << "DbTableOperatorImpl<QUERY_BY_FK>::fetchVectorRow: invalid "
+-                      << vector_kind << " index " << target_idx << std::endl;
+-            return false;
+-        }
+-        try {
+-            if (indexed_positions.empty()) {
+-                if (target_idx == vec_ptr->size()) return true;
+-                for (std::size_t index = 0; index < vec_ptr->size(); ++index) {
+-                    indexed_positions.insert(index);
+-                }
+-            }
+-            if (!indexed_positions.insert(target_idx).second) {
+-                std::cerr << "DbTableOperatorImpl<QUERY_BY_FK>::fetchVectorRow: duplicate "
+-                          << vector_kind << " index " << target_idx << std::endl;
+-                return false;
+-            }
+-        }
+-        catch (const std::exception& error) {
+-            std::cerr << "DbTableOperatorImpl<QUERY_BY_FK>::fetchVectorRow: "
+-                      << "failed to track " << vector_kind << " index "
+-                      << target_idx << ": " << error.what() << std::endl;
+-            return false;
+-        }
+-        return true;
+-    } // validateAndReserveVectorIndex
+-
+--- a/src/database/edadb/core/include/edadb/backend/sqlite/DbTableOpSelect4Sqlite.h
++++ b/src/database/edadb/core/include/edadb/backend/sqlite/DbTableOpSelect4Sqlite.h
+@@ -11 +10,0 @@
+-#include <limits>
+@@ -15 +13,0 @@
+-#include <unordered_set>
+@@ -650 +648 @@
+-            std::unordered_set<std::size_t>& indexed_positions) {
++            std::vector<bool>& occupied) {
+@@ -666,3 +664 @@
+-            if (!validateAndReserveVectorIndex(
+-                    vec_ptr, target_idx, indexed_positions,
+-                    "primitive vector")) {
++            if (!DbChildReadTraversal::reserveIndex(*vec_ptr, target_idx, occupied, "primitive vector")) {
+@@ -718,3 +714 @@
+-                if (!validateAndReserveVectorIndex(
+-                        vec_ptr, target_idx, indexed_positions,
+-                        "shadow pointer vector")) {
++                if (!DbChildReadTraversal::reserveIndex(*vec_ptr, target_idx, occupied, "shadow pointer vector")) {
+@@ -748,3 +742 @@
+-                if (!validateAndReserveVectorIndex(
+-                        vec_ptr, target_idx, indexed_positions,
+-                        "shadow value vector")) {
++                if (!DbChildReadTraversal::reserveIndex(*vec_ptr, target_idx, occupied, "shadow value vector")) {
+@@ -791,29 +782,0 @@
+-    template <typename CppType>
+-    static bool validateAndReserveVectorIndex(
+-            const CppType* vec_ptr,
+-            std::size_t target_idx,
+-            std::unordered_set<std::size_t>& indexed_positions,
+-            const char* vector_kind) {
+-        if (target_idx ==
+-                static_cast<std::size_t>(std::numeric_limits<std::uint32_t>::max()) ||
+-                target_idx >= vec_ptr->max_size()) {
+-            std::cerr << "DbTableOperatorImpl<QUERY_BY_FK>::fetchVectorRow: invalid "
+-                      << vector_kind << " index " << target_idx << std::endl;
+-            return false;
+-        }
+-        try {
+-            if (!indexed_positions.insert(target_idx).second) {
+-                std::cerr << "DbTableOperatorImpl<QUERY_BY_FK>::fetchVectorRow: duplicate "
+-                          << vector_kind << " index " << target_idx << std::endl;
+-                return false;
+-            }
+-        }
+-        catch (const std::exception& error) {
+-            std::cerr << "DbTableOperatorImpl<QUERY_BY_FK>::fetchVectorRow: "
+-                      << "failed to track " << vector_kind << " index "
+-                      << target_idx << ": " << error.what() << std::endl;
+-            return false;
+-        }
+-        return true;
+-    } // validateAndReserveVectorIndex
+-

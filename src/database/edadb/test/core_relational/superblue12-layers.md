@@ -2,6 +2,8 @@
 
 ## 数据集与原生 iEDA 对照
 
+下表及分层计时属于 **Appender v2、列向量优化前**的 SB12 基线。后续 [cherry13 五轮读写](results/cherry13-serial/cherry13-v3-01/summary.md)测到 P3；[P6–P13](ispd19-test10-layers.md#读取)针对带布线的 test10，未在 SB12 重测。
+
 [ISPD 2015 Superblue12](superblue12.md#superblue12-数据集) 原始布局设计，含 1,287,037 个实例、1,293,413 条普通网、2 条特殊网和 5,908 个顶层引脚。输入为 `tech.lef`（75.12 kB）、`cells.lef`（3.79 MB）和 `floorplan.def`（155.14 MB），合计 **159.00 MB**。
 
 | 实现（五轮中位数） | 完整读 | 完整写 |
@@ -17,6 +19,8 @@
 每轮新建库、换进程重读。[Tcl](physical_roundtrip.tcl#L1) 记录完整命令时间，[C++ 计时器](../../idb/edadb_stage_timing.h#L15)记录各阶段。**括号内百分比 = 该项耗时 ÷ 同一后端、同轮的完整读或写耗时**，不是除以文本耗时。时间和百分比分别取中位数。
 
 ## 读取
+
+另有 [P0 五机同库对照](relational-p0.md#superblue12布局-def15514-mb)及 [P1–P5 分步对照](relational-read.md)，不与下表跨批次计算加速比。
 
 完整 `edadb_read` 按执行顺序分为开库、对象恢复和 iEDA 后处理。下文继续拆分耗时最多的**第 2 步**。验证用的 DEF 导出不计时。
 

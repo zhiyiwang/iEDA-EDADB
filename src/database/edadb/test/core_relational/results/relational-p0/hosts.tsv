@@ -1,0 +1,7 @@
+host	group	ubuntu	kernel	model	logical_cpus	driver	governor	memtotal_KiB	disk	mount	sample_time	load_1m	load_5m	load_15m	swapin_delta_5s	swapout_delta_5s
+cherry04	primary	Ubuntu 22.04.3 LTS	5.15.0-176-generic	Intel(R) Xeon(R) CPU E5-2650 v3 @ 2.30GHz	40	intel_cpufreq	schedutil	131761008	PERC H330 Mini	/dev/sdb3 ext4	2026-12-17T10:13:45+00:00	0.00	0.01	0.00	0	0
+cherry05	primary	Ubuntu 22.04.3 LTS	5.15.0-176-generic	Intel(R) Xeon(R) CPU E5-2650 v3 @ 2.30GHz	40	intel_cpufreq	schedutil	131761944	PERC H330 Mini	/dev/sdb3 ext4	2026-12-17T10:13:27+00:00	1.01	1.04	1.00	0	0
+cherry09	primary	Ubuntu 22.04.3 LTS	5.15.0-176-generic	Intel(R) Xeon(R) CPU E5-2650 v3 @ 2.30GHz	40	intel_cpufreq	schedutil	131761940	PERC H330 Mini	/dev/sdb3 ext4	2026-12-17T10:13:27+00:00	1.02	1.10	1.10	0	0
+cherry10	primary	Ubuntu 22.04.3 LTS	5.15.0-176-generic	Intel(R) Xeon(R) CPU E5-2650 v3 @ 2.30GHz	40	intel_cpufreq	schedutil	131761928	PERC H330 Mini	/dev/sdb3 ext4	2026-12-17T10:13:27+00:00	1.02	1.05	1.00	0	0
+cherry11	primary	Ubuntu 22.04.3 LTS	5.15.0-176-generic	Intel(R) Xeon(R) CPU E5-2650 v3 @ 2.30GHz	40	intel_cpufreq	schedutil	131761944	PERC H330 Mini	/dev/sdb3 ext4	2026-12-17T10:13:27+00:00	1.02	1.13	1.17	0	0
+cherry13	reference	Ubuntu 22.04.3 LTS	5.15.0-202-generic	Intel(R) Xeon(R) CPU E5-2650 v3 @ 2.30GHz	40	intel_cpufreq	schedutil	131761920	PERC H330 Mini	/dev/sdb3 ext4	2026-12-17T18:13:27+08:00	1.50	1.28	1.47	2	0

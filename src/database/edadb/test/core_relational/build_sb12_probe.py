@@ -122,10 +122,13 @@ def instrument(out, split_read=False):
     change(insert, "target.appender->BeginRow();", "{ sb12::Scope row(sb12::Bind); target.appender->BeginRow(); }")
 
 
-def build(build_dir, out, split_read=False):
+def build(build_dir, out, split_read=False, release_include=None, adapter_root=None):
     entries = json.loads((build_dir / "compile_commands.json").read_text())
     out.mkdir()
-    instrument(out, split_read)
+    if release_include is None:
+        instrument(out, split_read)
+    else:
+        shutil.copytree(release_include, out / "include")
 
     def compile_unit(name):
         unit, = [item for item in entries if item["file"].endswith("/" + name) and Path(item["file"]).is_relative_to(DATABASE)]
@@ -133,9 +136,15 @@ def build(build_dir, out, split_read=False):
         if "-O3" not in command or "-DEDADB_ENABLE_PROFILING=1" in command:
             raise ValueError(f"expected a non-profiled Release build: {name}")
         command = [item.replace(str(INCLUDE), str(out / "include")) for item in command]
+        if adapter_root is not None:
+            for folder in ("edadb/idb", "manager/builder/def_builder"):
+                command = [arg.replace(str(DATABASE / folder), str(adapter_root / folder)) for arg in command]
         if (out / name).exists():
             command[command.index(unit["file"])] = str(out / name)
-        command[1:1] = ["-include", str(HERE / "sb12_probe.h"), "-iquote", str(Path(unit["file"]).parent)]
+        if release_include is None:
+            command[1:1] = ["-include", str(HERE / "sb12_probe.h"), "-iquote", str(Path(unit["file"]).parent)]
+        else:
+            command[1:1] = ["-MD", "-MF", str(out / (name + ".d"))]
         command[command.index("-o") + 1] = str(out / (name + ".o"))
         with (out / (name + ".log")).open("w") as log:
             subprocess.run(command, cwd=unit["directory"], stdout=log, stderr=subprocess.STDOUT, check=True)
@@ -161,6 +170,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("build", type=Path)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--split-read", action="store_true", help="Time ordered loading, sorting and in-memory iDB assembly without per-cell probes")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--split-read", action="store_true", help="Time ordered loading, sorting and in-memory iDB assembly without per-cell probes")
+    mode.add_argument("--release-include", type=Path, help="Relink without probes using this EDADB include directory")
     options = parser.parse_args()
-    build(options.build.resolve(), options.output.resolve(), options.split_read)
+    build(options.build.resolve(), options.output.resolve(), options.split_read, options.release_include)

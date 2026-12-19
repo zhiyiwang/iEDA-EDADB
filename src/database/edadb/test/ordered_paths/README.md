@@ -36,7 +36,9 @@ export DUCK_BIN=/tmp/edadb-sky130-duckdb-20261117/bin/iEDA
 suite=src/database/edadb/test/ordered_paths
 bash "$suite/run.sh" /tmp/ordered-def-run
 PATHS_MULTI_RECT=1 bash "$suite/run.sh" /tmp/ordered-rect-run
-diff -u "$suite/coverage.tsv" /tmp/ordered-rect-run/coverage.tsv
+diff -u "$suite/../core_relational/results/relational-read/p9-p13/coverage.tsv" /tmp/ordered-rect-run/coverage.tsv
 ```
 
 输出目录保留逐路径清单、各后端源库及反序库、原生和恢复 DEF、对象图和逐次 SQL 日志。两次实测目录分别为 `/tmp/ordered-paths-audit.03razjeC`、`/tmp/ordered-paths-multi.rrZiklOU`。本结论针对这些有效数据库和当前映射，不覆盖所有合法设计或损坏库的错误处理。
+
+**当前版与历史清单的差异**：P6 只对 SQLite Point 取消组内排序。P9 起，两库的普通 Net 下 Point、InstancePin 引用、Via 引用均只按完整父键分组。[新清单](../core_relational/results/relational-read/p9-p13/coverage.tsv)中这三行的 `sql_order_after_fk` 为 `none`，不是无序交付：Point 按 `_vec_idx` 放回，两类引用在组内按 `_order_sd` 恢复。[审计](audit.py)仍校验全部 26 条路径的 SQL 和对象图。

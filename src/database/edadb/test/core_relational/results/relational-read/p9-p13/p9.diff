@@ -1,0 +1,59 @@
+--- a/src/database/edadb/core/include/edadb/DbChildReadTraversal.h
++++ b/src/database/edadb/core/include/edadb/DbChildReadTraversal.h
+@@ -2,0 +3 @@
++#include <algorithm>
+@@ -22,0 +24,8 @@
++template <typename ParentStore, typename ChildStore>
++inline constexpr auto leafOrderMember = nullptr;
++
++template <typename Stack, typename ChildStore>
++inline constexpr bool groupOnlyLeaf =
++    denseIndexedLeaf<typename Last<Stack>::type, ChildStore> ||
++    std::is_member_object_pointer_v<decltype(leafOrderMember<typename Last<Stack>::type, ChildStore>)>;
++
+@@ -118,0 +128,9 @@
++            }
++            constexpr auto order = leafOrderMember<typename Last<Stack>::type,
++                                                    VectorChildStoreType_t<typename Trait::CppType>>;
++            if constexpr (std::is_member_object_pointer_v<decltype(order)>) {
++                if (ordered && fetched.size() > 1) {
++                    auto less = [](const auto& left, const auto& right) { return left.*order < right.*order; };
++                    if (!std::is_sorted(fetched.begin(), fetched.end(), less))
++                        std::sort(fetched.begin(), fetched.end(), less);
++                }
+--- a/src/database/edadb/core/include/edadb/backend/duckdb/DbTableOpSelect4Duckdb.h
++++ b/src/database/edadb/core/include/edadb/backend/duckdb/DbTableOpSelect4Duckdb.h
+@@ -279 +279 @@
+-            SqlStatement<DbTableDefT>::orderedReadAllStatement(*table));
++            SqlStatement<DbTableDefT>::orderedReadAllStatement(*table, groupOnlyLeaf<TStack, DbTableDefT>));
+@@ -626 +626 @@
+-                    ? SqlStatement<DbTableDefT>::orderedReadAllStatement(table_def)
++                    ? SqlStatement<DbTableDefT>::orderedReadAllStatement(table_def, groupOnlyLeaf<TStack, DbTableDefT>)
+--- a/src/database/edadb/core/include/edadb/backend/duckdb/SqlStatement4Duckdb.h
++++ b/src/database/edadb/core/include/edadb/backend/duckdb/SqlStatement4Duckdb.h
+@@ -185 +185 @@
+-    static std::string orderedReadAllStatement(const DbTableDef<T>& tableDef) {
++    static std::string orderedReadAllStatement(const DbTableDef<T>& tableDef, bool group_only = false) {
+@@ -190,2 +190,4 @@
+-        keys.push_back(names.front());
+-        key_types.push_back(types.front());
++        if (!group_only || keys.empty() || tableDef.getChildCount() != 0) {
++            keys.push_back(names.front());
++            key_types.push_back(types.front());
++        }
+--- a/src/database/edadb/core/include/edadb/backend/sqlite/DbTableOpSelect4Sqlite.h
++++ b/src/database/edadb/core/include/edadb/backend/sqlite/DbTableOpSelect4Sqlite.h
+@@ -614 +614 @@
+-                          table_def, denseIndexedLeaf<typename Last<TStack>::type, DbTableDefT>)
++                          table_def, groupOnlyLeaf<TStack, DbTableDefT>)
+--- a/src/database/edadb/idb/shadow/shadow_idb_net.h
++++ b/src/database/edadb/idb/shadow/shadow_idb_net.h
+@@ -565,0 +566,8 @@
++template <>
++inline constexpr auto leafOrderMember<Shadow<idb::IdbRegularWireSegment>, idb::edadb_adapter::RegularWireViaRef>
++    = &idb::edadb_adapter::RegularWireViaRef::_order_sd;
++
++template <>
++inline constexpr auto leafOrderMember<Shadow<idb::IdbNet>, idb::edadb_adapter::NetPinRef>
++    = &idb::edadb_adapter::NetPinRef::_order_sd;
++

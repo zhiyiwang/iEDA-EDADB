@@ -1,0 +1,35 @@
+--- a/edadb/backend/duckdb/DbStatement4Duckdb.h
++++ b/edadb/backend/duckdb/DbStatement4Duckdb.h
+@@ -6,0 +7 @@
++#include <string_view>
+@@ -152,0 +154,21 @@
++        if (!validColumn(index)) return fail("column is not readable");
++        const auto &column = chunk->data[index];
++        if (column.GetVectorType() == duckdb::VectorType::FLAT_VECTOR &&
++            !parent.IsNull() && column.GetType().id() == parent.type().id()) {
++            if (duckdb::FlatVector::IsNull(column, row)) return false;
++            using Type = duckdb::LogicalTypeId;
++            switch (parent.type().id()) {
++            case Type::VARCHAR: {
++                const auto &text = duckdb::FlatVector::GetData<duckdb::string_t>(column)[row];
++                const auto &expected = duckdb::StringValue::Get(parent);
++                const int order = std::string_view(text.GetData(), text.GetSize()).compare(expected);
++                comparison = (order > 0) - (order < 0);
++                return true;
++            }
++            case Type::BIGINT: return compareInteger<int64_t>(column, parent, comparison);
++            case Type::UBIGINT: return compareInteger<uint64_t>(column, parent, comparison);
++            case Type::INTEGER: return compareInteger<int32_t>(column, parent, comparison);
++            case Type::UINTEGER: return compareInteger<uint32_t>(column, parent, comparison);
++            default: break;
++            }
++        }
+@@ -206,0 +229,8 @@
++    template <typename T>
++    bool compareInteger(const duckdb::Vector &column, const duckdb::Value &parent, int &comparison) const {
++        const auto value = duckdb::FlatVector::GetData<T>(column)[row];
++        const auto expected = parent.GetValueUnsafe<T>();
++        comparison = (value > expected) - (value < expected);
++        return true;
++    }
++

@@ -1,0 +1,33 @@
+{
+  "host": "cherry13",
+  "rounds": 5,
+  "cpu": 2,
+  "threads": 1,
+  "branch": "perf/relational-v3",
+  "source": "/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/src/database/edadb/test/core_relational",
+  "checkout": "6928960b4008b8a75d90ea565e38ce9e6a4649d5",
+  "core": "95e5083375ebd52ea634043f54aae2198126dcff",
+  "sha256": {
+    "baseline/iEDA": "15a8813130d0265fcc60de2257255fdcec7664558ba3646a3e142d569a421ed3",
+    "code/physical_roundtrip.tcl": "ea6f6362f7716a65c0efc042e253ebaf25cefe409fe4d0e1db212a05d42cb482",
+    "code/run_test10_layers.py": "26467157a3bd68c2c7185352feda7ac2b139c01cdb4ee294c8162dc3eb7b3493",
+    "code/summarize_sb12_layers.py": "0b8118d469a394020289659d27b0c35f6865bcde7843538d4f00c2298e07f88a",
+    "code/summarize_superblue12.py": "08f390e4d4be551e7d22695e3c19057ac942c4c773823a5da3e62f6f54f3281e",
+    "lib/libduckdb.so": "3f4962cdd266eab2b479a5b5a4a6d063d279b2954ae814ed00385d553b747633",
+    "lib/libsqlite3.so.0": "80f2dcdb46bca270633ca0438ba5d6a18fea3baa67246c3d7a1cedafd95f6d96",
+    "lib/libtbb.so.12": "662cde99c415f7ac2bcedca97f884345f9c158d3b446678d59a8a98603e7938e",
+    "lib/libunwind.so.8": "5d1f6f104f79698e137c9f17c4b0317dfd96816c0eb6a87c50619a41472ca382",
+    "p0/iEDA": "a7a7a4205460bb20f469a685de9a8a1c7765d54f58925ef04420bf63f517ad49",
+    "sb12/cells.lef": "7b73e19944e9a64b420d139c2faedb351706ceeee7e14c48077b8384945d0245",
+    "sb12/floorplan.def": "5a4d27c0e144d69fb8f8cac26120f117bf718542cdcc4d449a27c912fc81b18b",
+    "sb12/tech.lef": "db11fe742dc7a6c76b149d65e52a863fa3c7af6f04c72d4302d9f611025222b9",
+    "sqlite/iEDA": "e009267e1ae8e21c5bda70a8af2bbaa2a3f47e894411ff6f4355eba73db42a8d",
+    "test10/15.t10.def": "55fa7f30709861b8fc10b9a30af1fedd8b969878ffcc2d191559a8e7cac341c6",
+    "test10/tech.lef": "2a5df0db471b7b824e9052fadbe11ee64ea1ecfc549a43df0e8941b90e607de4",
+    "p3/iEDA": "7790998afcc537575cfcae04e09e7ca74cece7606b3e3d72d4d9aebe499ced4d",
+    "code/run_cherry13_serial.py": "b6b71b5a14c9caa5772f9194f1e3089aadcf8616d7be3f5a4f94dc1b63e5acad",
+    "code/run_relational_p0.py": "c57bfe7035d27125b9ddbbe5ec95a4a6c2df5b871fb481810354d5689ee525f4"
+  },
+  "created": "2026-12-17 21:18:19 +0800",
+  "kernel": "5.15.0-202-generic"
+}
