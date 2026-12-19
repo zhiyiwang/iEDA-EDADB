@@ -15,6 +15,7 @@ def main():
     for name in ("sqlite", "duckdb", "duck-sql", "fixtures", "out"):
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--jobs", type=int, default=4)
+    parser.add_argument("--net-insertion", action="store_true", help="use insertion-order Net cursors on DuckDB reads")
     args = parser.parse_args()
     here = Path(__file__).resolve().parent
     root = here.parents[4]
@@ -33,6 +34,8 @@ def main():
 
     def product(engine, phase, source, db, output, label, *, reject=False, retry=None):
         settings = dict(env, INPUT_DEF=str(source), OUTPUT_DEF=str(output), EDADB_DB_PATH=str(db), PERF_MODE=phase)
+        if args.net_insertion and engine == "duckdb" and phase == "read":
+            settings["IEDA_EDADB_NET_INSERTION_SCAN"] = "1"
         script = driver
         if retry is not None:
             script = here / "failure_retry.tcl"
@@ -105,6 +108,7 @@ def main():
     if digest(out / "gold.def") != digest(out / "retry.def"):
         raise ValueError("Same-process retry does not reproduce the native DEF")
     report = dict(binaries={name: digest(binary) for name, binary in bins.items()}, cases=results,
+                  net_insertion=args.net_insertion,
                   rollback_empty_tables=len(names), retry_def_sha256=digest(out / "retry.def"))
     (out / "verified.json").write_text(json.dumps(report, indent=2) + "\n")
     print("PASS: 15/15 strict DEF for each backend; DuckDB rollback and retry verified")

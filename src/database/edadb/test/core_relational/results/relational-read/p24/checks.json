@@ -1,0 +1,91 @@
+{
+  "date": "2026-12-19",
+  "ieda_base": "b04785d18",
+  "core_base": "f9a08f3",
+  "previous": "../p23/checks.json",
+  "scope": "DuckDB only; 1/64 sample; P17 on; stage p23 means P21+P22 under the allocator of that file",
+  "configuration": "Release, single thread, CPU 2, no cache drop; new process for each run; round 0 warmup",
+  "case_counts": {
+    "net": 14002,
+    "wire": 14001,
+    "segment": 468703,
+    "point": 679431,
+    "via": 195517
+  },
+  "geometry_digest": "3592830451968661197",
+  "source_sha256": {
+    "sample_net_geometry.cpp": "6cc541992496ba584b9a4560fe2f422995d536dbf5472f53fb69238b8d3b24f5",
+    "build_net_read.py": "4a38aedd64686bc2800700a91c86706cb55c7d1ec42497a9269fd53ab281d33b",
+    "run_net_candidates.py": "ce03ea3259212af70def40fb303e92b22ede3d046c11142685c0eb932703c7fa",
+    "shadow_idb_net.h": "4969cddb8b045b01d609cff7a1cb59e571c013f9c41468b8b82dec3be71bfdba",
+    "DbChildReadTraversal.h": "a8661d7bbcec5bbf80e22720d8998d8237bb6caa132a4686ca40359892a9e5a8",
+    "DbTableOpSelect4Duckdb.h": "fb8dda24ce59ac7a7e37722596508c64723398131d86056a3a10a1af2c02a2c2",
+    "DbStatement4Duckdb.h": "50e549505215ee94e74ca4b651b0312483ea190ba0f21a989f189aa389218db2"
+  },
+  "inputs": {
+    "sample": "f1b81ebea785f9fec48f633d057cc2999ec8bd460cb1aef49958c934244509d1",
+    "vias": "92651a66598529e40fd14a0a45d420daab912c44b92d4a02a1acc6f0be6f5f60",
+    "tech_lef": "2a5df0db471b7b824e9052fadbe11ee64ea1ecfc549a43df0e8941b90e607de4"
+  },
+  "binding_check": "LD_DEBUG=bindings LD_BIND_NOW=1, separate startup: malloc/free to libc.so.6 or libtcmalloc_minimal.so.4.5.9 in all six sample executables",
+  "tcmalloc": {
+    "host": "cherry13",
+    "cpu": 2,
+    "threads": 1,
+    "database": "f1b81ebea785f9fec48f633d057cc2999ec8bd460cb1aef49958c934244509d1",
+    "baseline": "p23",
+    "rounds": 5,
+    "binaries": {
+      "p23": "60b52e3682b55153d2a776f9bfa6fda132f8794f911097e27d2f913d6e644c1b",
+      "slab": "088d3a8354120ffb357b5fd7239e7f1191b2093c47a6ccfd4dbdb546c4b280a0",
+      "points": "25d07ae230371fdc86a9534e5e4774ffbb59e2ec173a1d851694b6daefd3c5e3"
+    },
+    "tcmalloc": "libtcmalloc_minimal.so.4.5.9",
+    "tcmalloc_sha256": "572af05b75e2366a3e8c06c29d3a04c0a538c9635c9957f2808846730ab81da5"
+  },
+  "glibc": {
+    "host": "cherry13",
+    "cpu": 2,
+    "threads": 1,
+    "database": "f1b81ebea785f9fec48f633d057cc2999ec8bd460cb1aef49958c934244509d1",
+    "baseline": "p23",
+    "rounds": 5,
+    "binaries": {
+      "p23": "60b52e3682b55153d2a776f9bfa6fda132f8794f911097e27d2f913d6e644c1b",
+      "slab": "088d3a8354120ffb357b5fd7239e7f1191b2093c47a6ccfd4dbdb546c4b280a0",
+      "points": "25d07ae230371fdc86a9534e5e4774ffbb59e2ec173a1d851694b6daefd3c5e3"
+    }
+  },
+  "count_new": {
+    "p23": {
+      "binary": "6d827b6c7637e643aeec64a4e581415d632882300803419bbdb028c8c0626372",
+      "calls": 3603039,
+      "requested_bytes": 215155712
+    },
+    "points": {
+      "binary": "53175d6d902277c50053e60cd75c32eaa174f6f3dbaf943e5256b4c4858e6648",
+      "calls": 3392311,
+      "requested_bytes": 213469888
+    },
+    "slab": {
+      "binary": "f8d13e9d0b24ed8199c568e50a71da537ca49c59c169fdd7ebe24337731574e1",
+      "calls": 3134454,
+      "requested_bytes": 215440616
+    }
+  },
+  "diagnostic": {
+    "binary": "ae9db9317327b7a4df1adf16bea516a2defb3eff55b2cc9a266985b0d7cffd83",
+    "db_before_after": "039eebc29e75f454a3b14f3166af3232989946c321695ec92def5b7813eb622c",
+    "reference_def_cmp": "aece6252030b08d49082ea98267819ec56dabe33c31f85c56c12d567aef96bee",
+    "tcmalloc_profile": "d65d9bdf15d970cfacb02fa3f04dc24c3ea91ed64c68b3a696d03b004a273def",
+    "glibc_profile": "ea2fc46eb748b15e3887ce4293e19e8a1f524bb8994509db31792edda65e7240"
+  },
+  "evidence_sha256": {
+    "allocations.tsv": "fb23615d67dcb6414133dcffa0341a666c6c7c04e8c1cb1c4278b4c746298bcc",
+    "glibc.tsv": "0a93ff62571d1be104903f91f4652cf198078f4a2a1530d9ad4be31fff09016c",
+    "points.diff": "4a60c57894bf6c74c00b7ed4d0eb16212614ff07c31fc48ef8bd31030035de25",
+    "profile.json": "8ec0dc72fb3e67d6acf13a7eaf0922b85b2f3af2ed4e9875bf0e4b4037dcca17",
+    "slab.diff": "3aaa17b35f80c2ca538becf905f1c00dc0c545cd87218243a5ef05941c47bab0",
+    "tcmalloc.tsv": "ef3ef7921265b59dfd66af3afd72051d3de82f16a7b786005b83e06a06df9460"
+  }
+}

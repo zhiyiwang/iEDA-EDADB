@@ -1,0 +1,21 @@
+--- a/idb/shadow/shadow_idb_net.h
++++ b/idb/shadow/shadow_idb_net.h
+@@ -56,0 +57 @@
++    size_t minimumPoints() const { return _is_via_sd || _is_rect_sd ? 1 : 2; }
+@@ -586,0 +588,4 @@
++
++template <>
++inline constexpr auto leafCapacityHint<Shadow<idb::IdbRegularWireSegment>, Shadow<idb::IdbCoordinate<int32_t>>>
++    = &Shadow<idb::IdbRegularWireSegment>::minimumPoints;
+--- a/include/edadb/DbChildReadTraversal.h
++++ b/include/edadb/DbChildReadTraversal.h
+@@ -26,0 +27,3 @@
++template <typename ParentStore, typename ChildStore>
++inline constexpr auto leafCapacityHint = nullptr;
++
+@@ -96,0 +100,5 @@
++            constexpr auto hint = leafCapacityHint<typename Last<Stack>::type,
++                                                   VectorChildStoreType_t<typename Trait::CppType>>;
++            if constexpr (std::is_member_function_pointer_v<decltype(hint)>) {
++                if (ordered) fetched.reserve((std::get<ancestors - 1>(parents)->*hint)());
++            }

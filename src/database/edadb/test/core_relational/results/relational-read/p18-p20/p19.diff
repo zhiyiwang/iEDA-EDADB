@@ -1,0 +1,26 @@
+--- a/include/edadb/backend/duckdb/DbStatement4Duckdb.h
++++ b/include/edadb/backend/duckdb/DbStatement4Duckdb.h
+@@ -184 +184,11 @@
+-        try { value = chunk->GetValue(index, row); return true; }
++        try {
++            const auto& column = chunk->data[index];
++            if (column.GetVectorType() == duckdb::VectorType::FLAT_VECTOR
++                && column.GetType().id() == duckdb::LogicalTypeId::UBIGINT
++                && !duckdb::FlatVector::IsNull(column, row)) {
++                value = duckdb::Value::UBIGINT(duckdb::FlatVector::GetData<uint64_t>(column)[row]);
++            } else {
++                value = chunk->GetValue(index, row);
++            }
++            return true;
++        }
+--- a/include/edadb/backend/duckdb/DbTableOpSelect4Duckdb.h
++++ b/include/edadb/backend/duckdb/DbTableOpSelect4Duckdb.h
+@@ -104,0 +105,8 @@
++        } else if constexpr (std::is_same_v<CppType, uint64_t>) {
++            if (read_idx == 0 && ordered_scan && !current_key.empty()
++                && current_key.back().type().id() == duckdb::LogicalTypeId::UBIGINT) {
++                *cpp_val_ptr = current_key.back().GetValueUnsafe<uint64_t>();
++                not_null = true;
++            } else if (!this->dbstmt.fetchNullableColumn(read_idx, cpp_val_ptr, not_null)) {
++                status = -1;
++            }

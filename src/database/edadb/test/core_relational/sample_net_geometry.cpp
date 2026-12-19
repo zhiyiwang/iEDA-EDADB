@@ -14,12 +14,29 @@ using Net = edadb::Shadow<idb::IdbNet>;
 using Clock = std::chrono::steady_clock;
 
 #ifdef COUNT_NET_ALLOCATIONS
+#include <map>
+extern "C" char __executable_start;
+struct AllocationSite {
+    size_t calls = 0;
+    size_t bytes = 0;
+};
+static thread_local std::map<std::pair<const char*, uintptr_t>, AllocationSite> sites;
+static thread_local const char* phase = nullptr;
 static thread_local size_t allocations = 0;
 static thread_local size_t requested = 0;
 extern "C" void* __real__Znwm(size_t);
 extern "C" void* __wrap__Znwm(size_t size) {
-    ++allocations;
-    requested += size;
+    if (phase) {
+        const auto* current = phase;
+        phase = nullptr;
+        const auto caller = reinterpret_cast<uintptr_t>(__builtin_return_address(0));
+        auto& site = sites[{current, caller - 1 - reinterpret_cast<uintptr_t>(&__executable_start)}];
+        ++site.calls;
+        site.bytes += size;
+        ++allocations;
+        requested += size;
+        phase = current;
+    }
     return __real__Znwm(size);
 }
 #endif
@@ -29,6 +46,9 @@ struct PendingNet {
     idb::IdbRegularWireList wires;
 
     bool restore(idb::edadb_adapter::NetReferences& references) {
+#ifdef COUNT_NET_ALLOCATIONS
+        phase = "restore";
+#endif
         auto& source = shadow._wire_list_sd;
         if (std::find(source.begin(), source.end(), nullptr) != source.end()) return false;
         std::sort(source.begin(), source.end(), [](const auto* left, const auto* right) {
@@ -39,6 +59,9 @@ struct PendingNet {
         }
         for (auto* wire : source) delete wire;
         source.clear();
+#ifdef COUNT_NET_ALLOCATIONS
+        phase = "load";
+#endif
         return true;
     }
 };
@@ -46,7 +69,7 @@ struct PendingNet {
 int main(int argc, char** argv) {
     if (argc != 5) return 2;
     const std::string_view mode = argv[4];
-    if (mode != "deferred" && mode != "early") return 2;
+    if (mode != "deferred" && mode != "early" && mode != "insertion") return 2;
     idb::IdbBuilder builder;
     std::vector<std::string> tech{argv[2]};
     using Helper = idb::edadb_adapter::EdadbIdbHelper;
@@ -56,10 +79,16 @@ int main(int argc, char** argv) {
     idb::edadb_adapter::NetReferences references;
 #ifdef COUNT_NET_ALLOCATIONS
     allocations = requested = 0;
+    phase = "load";
 #endif
     const auto start = Clock::now();
     {
         auto reader = edadb::makeReadAllOp<Net>(edadb::ReadMode::OrderedCursor);
+#ifdef EDADB_BACKEND_DUCKDB
+        if (mode == "insertion" && !reader.useInsertionOrder()) return 1;
+#else
+        if (mode == "insertion") return 2;
+#endif
         while (true) {
             auto net = std::make_unique<PendingNet>();
             const int status = edadb::readNext(reader, &net->shadow);
@@ -72,11 +101,12 @@ int main(int argc, char** argv) {
     std::stable_sort(nets.begin(), nets.end(), [](const auto& left, const auto& right) {
         return left.first < right.first;
     });
-    if (mode == "deferred") {
+    if (mode != "early") {
         for (auto& entry : nets) if (!entry.second->restore(references)) return 1;
     }
     const auto elapsed = std::chrono::duration<double, std::milli>(Clock::now() - start);
 #ifdef COUNT_NET_ALLOCATIONS
+    phase = nullptr;
     const auto calls = allocations;
     const auto bytes = requested;
 #endif
@@ -110,6 +140,10 @@ int main(int argc, char** argv) {
         }
     }
 #ifdef COUNT_NET_ALLOCATIONS
+    for (const auto& [site, counts] : sites) {
+        std::cout << "NET_SITE\t" << site.first << "\t0x" << std::hex << site.second << std::dec
+                  << '\t' << counts.calls << '\t' << counts.bytes << '\n';
+    }
     std::cout << "NET_NEW\t" << mode << '\t' << calls << '\t' << bytes << '\t';
 #else
     std::cout << "NET_GEOMETRY\t" << mode << '\t' << elapsed.count() << '\t';

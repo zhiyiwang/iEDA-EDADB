@@ -31,6 +31,30 @@ def mark(path, signature, stage, count=1):
     change(path, signature, signature + " sb12::Scope probe(sb12::" + stage + ");", count)
 
 
+def instrument_net(out):
+    reader = out / "def_read_edadb.cpp"
+    change(reader, "const auto started = sb12::Clock::now();", """sb12::Scope loading(sb12::Core);
+    std::unique_ptr<sb12::Sampler> sampling;
+    if (family == "iNetSD") {
+        std::fill_n(sb12::calls, sb12::Count, 0);
+        sampling = std::make_unique<sb12::Sampler>();
+    }
+    const auto started = sb12::Clock::now();""")
+    change(reader, 'sb12::Timer order("order", family.c_str());',
+           'sampling.reset(); sb12::Timer order("order", family.c_str());')
+    duck = out / "include/edadb/backend/duckdb"
+    statement = duck / "DbStatement4Duckdb.h"
+    for expression, stage in [("stmt->Execute(params, false)", "Statement"), ("result->Fetch()", "Step")]:
+        timer = 'sb12::Timer timer("execute", stmt->query.c_str());' if stage == "Statement" else ""
+        change(statement, expression + ";",
+               f"[&]() {{ sb12::Scope scope(sb12::{stage}); {timer} return {expression}; }}();")
+    mark(statement, "bool compareKey(int index, const duckdb::Value& parent, int& comparison) {", "Compare")
+    mark(statement, "bool fetchNullableColumn(int index, T *value, bool &present) {", "Column")
+    mark(duck / "DbTableOpSelect4Duckdb.h", "bool captureCurrentKey() {", "Key")
+    mark(duck / "DbTableOpHelper4Duckdb.h",
+         "ChildOpT* getOrCreateTypedChildOp(\n        OpT* op,\n        std::size_t child_idx,\n        const char* context) {", "Child")
+
+
 def instrument(out, split_read=False):
     headers = out / "include"
     shutil.copytree(INCLUDE, headers)
@@ -122,11 +146,13 @@ def instrument(out, split_read=False):
     change(insert, "target.appender->BeginRow();", "{ sb12::Scope row(sb12::Bind); target.appender->BeginRow(); }")
 
 
-def build(build_dir, out, split_read=False, release_include=None, adapter_root=None):
+def build(build_dir, out, split_read=False, release_include=None, adapter_root=None, net_phases=False):
     entries = json.loads((build_dir / "compile_commands.json").read_text())
     out.mkdir()
     if release_include is None:
-        instrument(out, split_read)
+        instrument(out, split_read or net_phases)
+        if net_phases:
+            instrument_net(out)
     else:
         shutil.copytree(release_include, out / "include")
 
@@ -172,6 +198,8 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--split-read", action="store_true", help="Time ordered loading, sorting and in-memory iDB assembly without per-cell probes")
+    mode.add_argument("--net-phases", action="store_true", help="Sample DuckDB operations during ordinary Net loading")
     mode.add_argument("--release-include", type=Path, help="Relink without probes using this EDADB include directory")
     options = parser.parse_args()
-    build(options.build.resolve(), options.output.resolve(), options.split_read, options.release_include)
+    build(options.build.resolve(), options.output.resolve(), options.split_read, options.release_include,
+          net_phases=options.net_phases)

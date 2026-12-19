@@ -1,0 +1,39 @@
+{
+  "host": "cherry13",
+  "cpu": 2,
+  "threads": 1,
+  "tool": "libprofiler.so.0.5.4",
+  "frequency_hz": 250,
+  "scope": "stacks containing iEDA:tcl::CmdEdadbRead::exec(); disjoint counts by top frame; addr2line -Cf",
+  "conditions": "separate diagnostic, overlapped with builds or regression; no latency comparisons",
+  "p20": {
+    "profile_sha256": "782c9dc8fd6659a9b5dce6d870249ca34f59ed5e5889f65a3c33cc4d92e371ca",
+    "process_samples": 35947,
+    "read_samples": 30417,
+    "read_self_samples": {
+      "compareKey": 993,
+      "fetchNullableColumn": 1010,
+      "free": 941,
+      "malloc": 6568,
+      "other": 13349,
+      "pointer_checks": 1179,
+      "unresolved": 5679,
+      "vector_bounds": 698
+    }
+  },
+  "both": {
+    "profile_sha256": "19ee90e99b8d498546cfe435bceb0ee970d7819f2f4b7e0ac96c766fd8c208af",
+    "process_samples": 32318,
+    "read_samples": 26813,
+    "read_self_samples": {
+      "compareKey": 819,
+      "fetchNullableColumn": 716,
+      "free": 904,
+      "malloc": 6590,
+      "other": 12874,
+      "pointer_checks": 73,
+      "unresolved": 4837,
+      "vector_bounds": 0
+    }
+  }
+}

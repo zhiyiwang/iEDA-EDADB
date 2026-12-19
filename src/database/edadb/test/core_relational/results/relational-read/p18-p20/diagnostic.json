@@ -1,0 +1,135 @@
+{
+  "date": "2026-12-19",
+  "host": "cherry13",
+  "cpu": 2,
+  "threads": 1,
+  "flag": "--net-phases",
+  "db": "039eebc29e75f454a3b14f3166af3232989946c321695ec92def5b7813eb622c",
+  "def_sha256": "aece6252030b08d49082ea98267819ec56dabe33c31f85c56c12d567aef96bee",
+  "p17": {
+    "binary": "fc3e9e5d3d3fff4affb7eaa72e9a09b4f7aa121797442fad76b196f07f22dc00",
+    "overlap": "compilation and targeted tests on other cores",
+    "total_ns": 141384796000,
+    "Net_ns": 109110733235,
+    "Net_parts_ns": {
+      "shadow": 80043397161,
+      "order": 43947083,
+      "restore": 29021389241
+    },
+    "Net_execute_ns": [
+      63325922,
+      712142,
+      418949980,
+      70632488,
+      3766056222,
+      818373480,
+      170366,
+      2346163125
+    ],
+    "Net_shadow_sampling": {
+      "core": {
+        "hits": 93721,
+        "calls": 0
+      },
+      "statement": {
+        "hits": 24587,
+        "calls": 8
+      },
+      "column": {
+        "hits": 42371,
+        "calls": 496416616
+      },
+      "step": {
+        "hits": 13299,
+        "calls": 45250
+      },
+      "capture_key": {
+        "hits": 13728,
+        "calls": 92647737
+      },
+      "compare_fk": {
+        "hits": 64269,
+        "calls": 385041984
+      },
+      "child_op": {
+        "hits": 13080,
+        "calls": 94527991
+      }
+    },
+    "other_phases_ns": {
+      "buildNet": 9512949640,
+      "buildBus": 1225490211,
+      "log": 57541323
+    },
+    "root_counts": {
+      "iRow": 1281,
+      "iInstSD": 899404,
+      "iPinSD": 3221,
+      "iSlotSD": 0,
+      "iNetSD": 895253
+    }
+  },
+  "p1820": {
+    "binary": "fd53f380dce463a979b8c98bc5fc9830b41a04abed3c32497fe9357283a7687a",
+    "overlap": "SQLite CTest on other cores",
+    "total_ns": 133070173000,
+    "Net_ns": 95569700935,
+    "Net_parts_ns": {
+      "shadow": 67638387441,
+      "order": 52535859,
+      "restore": 27876875409
+    },
+    "Net_execute_ns": [
+      61022269,
+      618388,
+      393180921,
+      69746641,
+      3681457556,
+      790667872,
+      180859,
+      2257739122
+    ],
+    "Net_shadow_sampling": {
+      "core": {
+        "hits": 91565,
+        "calls": 0
+      },
+      "statement": {
+        "hits": 24083,
+        "calls": 8
+      },
+      "column": {
+        "hits": 38741,
+        "calls": 496416616
+      },
+      "step": {
+        "hits": 11363,
+        "calls": 45250
+      },
+      "capture_key": {
+        "hits": 13454,
+        "calls": 92647737
+      },
+      "compare_fk": {
+        "hits": 44839,
+        "calls": 298556392
+      },
+      "child_op": {
+        "hits": 0,
+        "calls": 7
+      }
+    },
+    "other_phases_ns": {
+      "buildNet": 8382421061,
+      "buildBus": 1186278960,
+      "log": 56490581
+    },
+    "root_counts": {
+      "iRow": 1281,
+      "iInstSD": 899404,
+      "iPinSD": 3221,
+      "iSlotSD": 0,
+      "iNetSD": 895253
+    }
+  }
+}

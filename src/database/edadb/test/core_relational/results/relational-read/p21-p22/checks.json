@@ -1,0 +1,162 @@
+{
+  "date": "2026-12-19",
+  "parent_base": "b04785d18",
+  "core_base": "f9a08f3",
+  "baseline": "../p18-p20/checks.json",
+  "p20": "P17 + P18 + P20",
+  "both": "P17 + P18 + P20 + P21 + P22",
+  "before_header_sha256": "859db9332f4be68014fd9defc1432ce4191b383ce0e906d3e0783fb9f9b588fb",
+  "source_sha256": {
+    "src/database/edadb/core/include/edadb/backend/duckdb/DbStatement4Duckdb.h": "50e549505215ee94e74ca4b651b0312483ea190ba0f21a989f189aa389218db2",
+    "src/database/edadb/core/test/duckdb/DbDuckdbStatement.cpp": "3c752eed5b4da2ea277af1680d66407129165fe8c2e0b5781bea9ea420139652",
+    "src/database/edadb/test/core_relational/run_net_candidates.py": "3e1f16ed9f31d7a96e13f967b84dcb2637b08148c5b19ed87b7fc39977c58b32",
+    "src/database/edadb/test/core_relational/sample_net_geometry.cpp": "68243533f5bf9dd39d5de7b1d4d3295e9a4362fd16706d60772d5f58296c1cbc"
+  },
+  "patch_sha256": {
+    "p21.diff": "ba5498fb96afeb7ff6e7d5385f03cd798c52ceabce314ccfbb9032cacfca7eee",
+    "p22.diff": "fea3fa25e0f4d25a4c8499b196223a73ca6f3a498e3a0730039c633576f6e0af"
+  },
+  "statement_sha256": {
+    "p21": "3da28aa5b01364754d257a3e53e0b0e05c40a6dd6bd8b7a78db6853d40e36992",
+    "p22": "8214354ed29de79b12826ef102d2d72f587182fb3a727d7402f988a5762a3168",
+    "both": "50e549505215ee94e74ca4b651b0312483ea190ba0f21a989f189aa389218db2"
+  },
+  "targeted_tests": {
+    "cases": [
+      "DbDuckdbStatement",
+      "DbOrderedReadAll",
+      "DbDuckdbInsertionScan",
+      "DbDuckdbFailureBoundaries"
+    ],
+    "passes": {
+      "p21": 4,
+      "p22": 4,
+      "both": 4
+    }
+  },
+  "ctest": {
+    "DUCKDB": {
+      "passed": 55,
+      "failed": 0
+    }
+  },
+  "adapter": {
+    "binaries": {
+      "sqlite": "6b841dbe0735453742ddae9fd938ea302be0ab38d1eef6ef0e61557b9ba8de58",
+      "duckdb": "ae9db9317327b7a4df1adf16bea516a2defb3eff55b2cc9a266985b0d7cffd83"
+    },
+    "cases_each": 15,
+    "hashes_match_p17": true,
+    "sqlite": "unchanged P18+P20 binary",
+    "rollback_empty_tables": 41,
+    "retry_def_sha256": "b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e"
+  },
+  "graph": {
+    "fixture": "ordered_paths multi-rect",
+    "native_def_sha256": "d3aa69869e02ef00222c2ccc34fe2bdafc94a08f80f95bacbacf9fb237534ce6",
+    "matches": [
+      "p12",
+      "p17",
+      "reverse-p12"
+    ],
+    "backlink_records": 1785,
+    "virtual_records": 2,
+    "reverse_p17": "rejected: unconsumed child rows",
+    "all_selects_per_run": 46,
+    "net_selects_per_run": 8,
+    "net_order_by": {
+      "p12": 8,
+      "p17": 0
+    },
+    "other_sql_identical": true
+  },
+  "screen": {
+    "host": "cherry13",
+    "cpu": 2,
+    "threads": 1,
+    "database": "f1b81ebea785f9fec48f633d057cc2999ec8bd460cb1aef49958c934244509d1",
+    "baseline": "p20",
+    "rounds": 5,
+    "binaries": {
+      "p20": "ec5c8bfd1bd0fa92077dd2f891de1927d695a59bf2df24a71bebf5d2bd72d33a",
+      "p21": "2ddb83ff44bdd931f10ee786bf42db45a534c7a97892391c8ae2b291b43b35b2",
+      "p22": "8216ffef3d1e1695f3f358464e48a1f461fc9e38e53dd1a3d75f92ade363ef2c",
+      "both": "a29fad09080b72eb1d92e609abd1d1e8e6375146486126dea93c9d5923c5a4e7"
+    }
+  },
+  "allocator_sample": {
+    "stage": "p20",
+    "alternate": "libtcmalloc_minimal.so.4.5.9",
+    "sha256": "572af05b75e2366a3e8c06c29d3a04c0a538c9635c9957f2808846730ab81da5",
+    "default": "glibc 2.35",
+    "pairs": 5
+  },
+  "full": {
+    "host": "cherry13",
+    "cpu": 2,
+    "threads": 1,
+    "database": "039eebc29e75f454a3b14f3166af3232989946c321695ec92def5b7813eb622c",
+    "baseline": "p20",
+    "rounds": 5,
+    "binaries": {
+      "p20": "b9f915ec78e3917c2005edb2276a7e9f5094000d25cab7048d47ea87267a81bb",
+      "both": "ae9db9317327b7a4df1adf16bea516a2defb3eff55b2cc9a266985b0d7cffd83"
+    },
+    "process_cpu_pct": {
+      "both-1-p20": 96,
+      "both-1-both": 95,
+      "both-2-both": 97,
+      "both-2-p20": 97,
+      "both-3-p20": 97,
+      "both-3-both": 96,
+      "both-4-both": 91,
+      "both-4-p20": 96,
+      "both-5-p20": 98,
+      "both-5-both": 96
+    },
+    "other_roots_ns": {
+      "both-1-p20": 20170075117,
+      "both-1-both": 19743851955,
+      "both-2-both": 19864400428,
+      "both-2-p20": 20116216884,
+      "both-3-p20": 20109291342,
+      "both-3-both": 19771574994,
+      "both-4-both": 20593486534,
+      "both-4-p20": 20081354739,
+      "both-5-p20": 20254404298,
+      "both-5-both": 19752665364
+    }
+  },
+  "individual": {
+    "host": "cherry13",
+    "cpu": 2,
+    "threads": 1,
+    "database": "039eebc29e75f454a3b14f3166af3232989946c321695ec92def5b7813eb622c",
+    "baseline": "p20",
+    "rounds": 1,
+    "binaries": {
+      "p20": "b9f915ec78e3917c2005edb2276a7e9f5094000d25cab7048d47ea87267a81bb",
+      "p21": "293dab617858276b6dbf61fceb243accf87710177882a0d91233ae2ff93a90ff",
+      "p22": "dac978cb9fd38e3a6a47b13c969a4a4c25ed7e90a30befabbe2d998be430e49d"
+    },
+    "process_cpu_pct": {
+      "p21-1-p20": 89,
+      "p21-1-p21": 96,
+      "p22-1-p20": 97,
+      "p22-1-p22": 89
+    },
+    "other_roots_ns": {
+      "p21-1-p20": 20103481614,
+      "p21-1-p21": 20391485831,
+      "p22-1-p20": 20189599611,
+      "p22-1-p22": 20017728583
+    }
+  },
+  "evidence_sha256": {
+    "allocator.tsv": "223f6babed1d0024759d9ddb3e583294e1f87ab8f9edc9e69004b78f355b4860",
+    "full.tsv": "ddea43ded4e5e54f86a1c8ab748a86b6ee1c9aca3c40a0a225b653fef1b4a377",
+    "geometry.tsv": "de8567584ee65e384e6895f9fb5446cef6e8c6213af1f5a7be5774c9975eab67",
+    "individual.tsv": "b2ffe100c8273204bd02bd20311616285d6030840fece2b20705362b5e7c1bc2",
+    "profile.json": "853239d4c823fcdf98eeeb134c4522a8528bf356b30eaf606a54ac416dcfa9de"
+  }
+}

@@ -14,6 +14,7 @@
 #include <vector>
 #include <string>
 #include <string_view>
+#include <type_traits>
 #include <utility>
 
 #include "edadb.h"
@@ -87,6 +88,16 @@ bool readInInsertionOrder(bool ordered, KeyOf keyOf, RestoreRootFn restoreRoot)
 template <typename Store, typename RestoreRootFn>
 bool readShadowFamily(bool ordered, RestoreRootFn restoreRoot)
 {
+    bool insertion_scan = false;
+    if constexpr (std::is_same_v<Store, edadb::Shadow<idb::IdbNet>>) {
+        const char* flag = std::getenv("IEDA_EDADB_NET_INSERTION_SCAN");
+        insertion_scan = flag && std::string_view(flag) == "1";
+        if ((flag && !insertion_scan && std::string_view(flag) != "0")
+            || (insertion_scan && (!ordered || edadb::Config::backend_type != edadb::DbBackendType::DUCKDB))) {
+            std::cerr << "IEDA_EDADB_NET_INSERTION_SCAN=1 requires DuckDB and ordered mode\n";
+            return false;
+        }
+    }
     if (!ordered) {
         auto reader = edadb::makeGenericQueryOp<Store>();
         if (reader.preparePredicate("ORDER BY \"_order_sd\"") < 0) return false;
@@ -98,6 +109,9 @@ bool readShadowFamily(bool ordered, RestoreRootFn restoreRoot)
         }
     }
     auto reader = edadb::makeReadAllOp<Store>(edadb::ReadMode::OrderedCursor);
+    if constexpr (edadb::Config::backend_type == edadb::DbBackendType::DUCKDB) {
+        if (insertion_scan && !reader.useInsertionOrder()) return false;
+    }
     std::vector<std::pair<uint64_t, std::unique_ptr<Store>>> rows;
     while (true) {
         auto row = std::make_unique<Store>();

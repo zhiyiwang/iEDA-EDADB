@@ -1,0 +1,159 @@
+{
+  "date": "2026-12-19",
+  "parent": "b04785d18",
+  "core": "f9a08f3",
+  "baseline": "../p17/checks.json",
+  "source_sha256": {
+    "src/database/edadb/core/include/edadb/DbChildReadTraversal.h": "a8661d7bbcec5bbf80e22720d8998d8237bb6caa132a4686ca40359892a9e5a8",
+    "src/database/edadb/core/include/edadb/backend/duckdb/DbTableOpSelect4Duckdb.h": "fb8dda24ce59ac7a7e37722596508c64723398131d86056a3a10a1af2c02a2c2",
+    "src/database/edadb/core/test/duckdb/DbDuckdbInsertionScan.cpp": "e017a73c0c14fdb2be416a8fb0bb7ad0e4664f599d056c82db18c8c62fd12272",
+    "src/database/edadb/test/core_relational/build_sb12_probe.py": "e1ef2b369ca6d154fb4e6b6aab4efdc74b5a8c118bf43fab6601d764c59a8001",
+    "src/database/edadb/test/core_relational/sb12_probe.h": "4be23a04d0f243a323b74ced8074a23ca0e6fa5d3b998a1aa20d54c2cea4f19c",
+    "src/database/edadb/test/core_relational/run_net_candidates.py": "3e1f16ed9f31d7a96e13f967b84dcb2637b08148c5b19ed87b7fc39977c58b32"
+  },
+  "patch_sha256": {
+    "p18.diff": "9ebd389ca2002be0f974694ffdce16d1a79113c5d4c6e50594abe8e829db06a7",
+    "p19.diff": "3af2e5c83425ec321ff830b484794294c60510dd4cccd1308e01b6a74b149a96",
+    "p20.diff": "f5d9c5fd6cab9a9e91d9448a13abd557f8915871214b936e57090ec4cccace1e"
+  },
+  "targeted_tests": {
+    "cases": [
+      "DbDuckdbInsertionScan",
+      "DbDuckdbStatement",
+      "DbOrderedReadAll",
+      "DbDuckdbFailureBoundaries"
+    ],
+    "passes": {
+      "p17": 4,
+      "p18": 4,
+      "p19": 4,
+      "p20": 4
+    }
+  },
+  "adapter": {
+    "binaries": {
+      "sqlite": "6b841dbe0735453742ddae9fd938ea302be0ab38d1eef6ef0e61557b9ba8de58",
+      "duckdb": "b9f915ec78e3917c2005edb2276a7e9f5094000d25cab7048d47ea87267a81bb"
+    },
+    "cases_each": 15,
+    "hashes_match_p17": true,
+    "rollback_empty_tables": 41,
+    "retry_def_sha256": "b2a8ade6f7e74f620491f56914a34d8fb89dd3efe957e4dc3ec4a42d50104c5e"
+  },
+  "graph": {
+    "fixture": "ordered_paths multi-rect",
+    "native_def_sha256": "d3aa69869e02ef00222c2ccc34fe2bdafc94a08f80f95bacbacf9fb237534ce6",
+    "matches": [
+      "p12",
+      "p17",
+      "reverse-p12"
+    ],
+    "backlink_records": 1785,
+    "virtual_records": 2,
+    "reverse_p17": "rejected: unconsumed child rows",
+    "all_selects_per_run": 46,
+    "net_selects_per_run": 8,
+    "net_order_by": {
+      "p12": 8,
+      "p17": 0
+    },
+    "other_sql_identical": true
+  },
+  "screen": {
+    "host": "cherry13",
+    "cpu": 2,
+    "threads": 1,
+    "database": "f1b81ebea785f9fec48f633d057cc2999ec8bd460cb1aef49958c934244509d1",
+    "baseline": "p17",
+    "rounds": 5,
+    "binaries": {
+      "p17": "9b0ecd2e847cd930e3e7e7e9b06f100f62cdca7fad8034242c3f2c3e5c0185e3",
+      "p18": "d0287029845c694dabff4dce9f2bd13493b9cb46803db5a78f4290dc1590270f",
+      "p19": "5344813686ab953042aa225b27ce20e549b0aa08a9d4256506ff4ae55d2b3435",
+      "p20": "107ac1e2351e7e9c67b1584c582a593c492f05dd7aeaaa2e1f67de1646253b9a"
+    }
+  },
+  "ctest": {
+    "DUCKDB": {
+      "passed": 55,
+      "failed": 0
+    },
+    "SQLITE": {
+      "passed": 46,
+      "failed": 0
+    }
+  },
+  "combo": {
+    "host": "cherry13",
+    "cpu": 2,
+    "threads": 1,
+    "database": "f1b81ebea785f9fec48f633d057cc2999ec8bd460cb1aef49958c934244509d1",
+    "baseline": "p17",
+    "rounds": 5,
+    "binaries": {
+      "p17": "9b0ecd2e847cd930e3e7e7e9b06f100f62cdca7fad8034242c3f2c3e5c0185e3",
+      "p1820": "ec5c8bfd1bd0fa92077dd2f891de1927d695a59bf2df24a71bebf5d2bd72d33a"
+    }
+  },
+  "combined": {
+    "host": "cherry13",
+    "cpu": 2,
+    "threads": 1,
+    "database": "039eebc29e75f454a3b14f3166af3232989946c321695ec92def5b7813eb622c",
+    "baseline": "p17",
+    "rounds": 5,
+    "binaries": {
+      "p17": "24f5ea152735fc10fc343dd0dd104db1a7d584ce5198e464c84f467259172d63",
+      "p1820": "b9f915ec78e3917c2005edb2276a7e9f5094000d25cab7048d47ea87267a81bb"
+    },
+    "process_cpu_pct": {
+      "p1820-1-p17": 97,
+      "p1820-1-p1820": 95,
+      "p1820-2-p1820": 97,
+      "p1820-2-p17": 97,
+      "p1820-3-p17": 96,
+      "p1820-3-p1820": 97,
+      "p1820-4-p1820": 97,
+      "p1820-4-p17": 98,
+      "p1820-5-p17": 98,
+      "p1820-5-p1820": 96
+    },
+    "other_roots_ns": {
+      "p1820-1-p17": 20100724165,
+      "p1820-1-p1820": 20099539525,
+      "p1820-2-p1820": 20352102871,
+      "p1820-2-p17": 20234732996,
+      "p1820-3-p17": 20195271537,
+      "p1820-3-p1820": 20109017936,
+      "p1820-4-p1820": 20099764184,
+      "p1820-4-p17": 19985482959,
+      "p1820-5-p17": 19947075936,
+      "p1820-5-p1820": 20129792631
+    }
+  },
+  "individual": {
+    "host": "cherry13",
+    "cpu": 2,
+    "threads": 1,
+    "database": "039eebc29e75f454a3b14f3166af3232989946c321695ec92def5b7813eb622c",
+    "baseline": "p17",
+    "rounds": 1,
+    "binaries": {
+      "p17": "24f5ea152735fc10fc343dd0dd104db1a7d584ce5198e464c84f467259172d63",
+      "p18": "c3a33104b3b3df261b228f9e1bfe184fe508e267c5434b65c0dfd92bc89647ec",
+      "p20": "bb9fe6695810728e8109daa029c6483fff1b9baa451fa1371858b798db72e5da"
+    },
+    "process_cpu_pct": {
+      "p18-1-p17": 98,
+      "p18-1-p18": 98,
+      "p20-1-p17": 97,
+      "p20-1-p20": 98
+    },
+    "other_roots_ns": {
+      "p18-1-p17": 20011694556,
+      "p18-1-p18": 20121537749,
+      "p20-1-p17": 19995939842,
+      "p20-1-p20": 20162852889
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "host": "cherry13",
+  "cpu": 2,
+  "duckdb_threads": 1,
+  "rounds": 5,
+  "hashes": {
+    "database": "039eebc29e75f454a3b14f3166af3232989946c321695ec92def5b7813eb622c",
+    "binary": "ae9db9317327b7a4df1adf16bea516a2defb3eff55b2cc9a266985b0d7cffd83",
+    "tcmalloc": "572af05b75e2366a3e8c06c29d3a04c0a538c9635c9957f2808846730ab81da5",
+    "libduckdb": "3f4962cdd266eab2b479a5b5a4a6d063d279b2954ae814ed00385d553b747633",
+    "sample": "a29fad09080b72eb1d92e609abd1d1e8e6375146486126dea93c9d5923c5a4e7"
+  },
+  "bindings": {
+    "glibc": "libc.so.6",
+    "tcmalloc": "libtcmalloc_minimal.so.4.5.9"
+  },
+  "libc": [
+    "glibc",
+    "2.35"
+  ],
+  "inputs": {
+    "tech.lef": "2a5df0db471b7b824e9052fadbe11ee64ea1ecfc549a43df0e8941b90e607de4",
+    "15.t10.def": "55fa7f30709861b8fc10b9a30af1fedd8b969878ffcc2d191559a8e7cac341c6"
+  },
+  "reference": "aece6252030b08d49082ea98267819ec56dabe33c31f85c56c12d567aef96bee",
+  "p22_binary": true,
+  "date": "2026-12-19",
+  "previous": "../p21-p22/checks.json",
+  "source_sha256": {
+    "run_test10_allocator.py": "782c13fb204e18150ec68d92191f5e9c3e515e7e4a9780fdc6f1829ef8975d3d",
+    "run_relational_p0.py": "c57bfe7035d27125b9ddbbe5ec95a4a6c2df5b871fb481810354d5689ee525f4",
+    "run_test10_layers.py": "26467157a3bd68c2c7185352feda7ac2b139c01cdb4ee294c8162dc3eb7b3493",
+    "physical_roundtrip.tcl": "ea6f6362f7716a65c0efc042e253ebaf25cefe409fe4d0e1db212a05d42cb482",
+    "summarize_sb12_layers.py": "0b8118d469a394020289659d27b0c35f6865bcde7843538d4f00c2298e07f88a"
+  },
+  "cache": "no cache flush; new process per run; no excluded full runs; geometry round zero is warmup",
+  "comparison": "cmp with native reference after each run, excluded from command latency",
+  "control": {
+    "program": "bin/sqlite-base",
+    "binary_sha256": "e009267e1ae8e21c5bda70a8af2bbaa2a3f47e894411ff6f4355eba73db42a8d",
+    "mode": "native def_init, one pair after the main batch, not part of five-round medians"
+  },
+  "process_cpu_pct": {
+    "1-duckdb-glibc": 95,
+    "1-duckdb-tcmalloc": 95,
+    "1-native-glibc": 96,
+    "1-native-tcmalloc": 91,
+    "2-native-tcmalloc": 97,
+    "2-native-glibc": 97,
+    "2-duckdb-tcmalloc": 96,
+    "2-duckdb-glibc": 96,
+    "3-native-glibc": 97,
+    "3-native-tcmalloc": 97,
+    "3-duckdb-glibc": 97,
+    "3-duckdb-tcmalloc": 95,
+    "4-duckdb-tcmalloc": 93,
+    "4-duckdb-glibc": 96,
+    "4-native-tcmalloc": 97,
+    "4-native-glibc": 97,
+    "5-duckdb-glibc": 96,
+    "5-duckdb-tcmalloc": 93,
+    "5-native-glibc": 97,
+    "5-native-tcmalloc": 96
+  },
+  "evidence_sha256": {
+    "control.tsv": "cd2326da91de0c153b4216dc95a6513be61de4df882d3df74987f1cd7bf90ae6",
+    "full.tsv": "6d8584e685856523e08d474834bd437e7f4ae24306f6487c5e70d0fbcf47fc27",
+    "geometry.tsv": "d20eaaa7774619b59914579dac593e3eddafe7577428280611821e8d135c3972",
+    "stages.tsv": "1db0969e381be30df7d567b86a6ffa9b35649ec5ec3ed4dee1d28c670f7d4fa0"
+  },
+  "ctest_tcmalloc": {
+    "duckdb": 55,
+    "failures": 0
+  },
+  "graph_tcmalloc": {
+    "fixture": "ordered_paths multi-rect",
+    "assertions": "passed",
+    "native_def_sha256": "d3aa69869e02ef00222c2ccc34fe2bdafc94a08f80f95bacbacf9fb237534ce6",
+    "matching_rows": {
+      "BACKLINK": 1785,
+      "VIRTUAL": 2
+    }
+  }
+}

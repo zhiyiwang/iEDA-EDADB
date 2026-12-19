@@ -62,7 +62,7 @@ PY
 ### P0 · 普通字段：从列向量直接取值（保留）
 
 - **原来**：每个字段调用 `DataChunk::GetValue(列, 行)` 构造临时 `duckdb::Value`，再判空、提取 C++ 值。
-- **改动**：[fetchNullableColumn](../../core/include/edadb/backend/duckdb/DbStatement4Duckdb.h#L197) 先判断是否为扁平列，直接检查 NULL；非空且类型匹配时，[readMatchingColumn](../../core/include/edadb/backend/duckdb/DbStatement4Duckdb.h#L238) 按行号访问数组，字符串按长度复制。其他格式或需转换的值走原路径，保留溢出检查。**仍逐行恢复对象，不是整列一次写入 iDB。**
+- **改动**：[fetchNullableColumn](../../core/include/edadb/backend/duckdb/DbStatement4Duckdb.h#L198) 先判断是否为扁平列，直接检查 NULL；非空且类型匹配时，[readMatchingColumn](../../core/include/edadb/backend/duckdb/DbStatement4Duckdb.h#L239) 按行号访问数组，字符串按长度复制。其他格式或需转换的值走原路径，保留溢出检查。**仍逐行恢复对象，不是整列一次写入 iDB。**
 - **依据**：[独立单测计数](results/relational-p0/read-path.tsv)中，`DbOrderedReadAll` 的 102,783 次普通字段读取全部改为直读，但 `fetchValue` 仍调用 47,734 次 `GetValue`。这引出了下一步的键比较优化；单测次数不是设计实测次数。
 
 [完整读取，五台机器各一对](relational-p0.md)：每对在同一台机器读同一个文件，比较原版和 P0。表中时间取中位数，降幅先逐对计算再取中位数。Net 和 Instance 已包含在完整读中。
@@ -290,3 +290,177 @@ taskset -c 2 python3 -B run_net_scan.py "$diag/net-scan" sample "$SQLITE_SAMPLE"
 taskset -c 2 python3 -B run_net_scan.py "$diag/net-scan" full "$root/input/sqlite.db" "$root/input/duckdb.db" "$diag/full.tsv"
 taskset -c 2 python3 -B run_net_layout.py "$diag/net-scan" "$diag/duck-sql" "$SQLITE_SAMPLE" "$DUCK_SAMPLE" "$diag/layout"
 ```
+
+## P17：DuckDB 普通 Net 按写入顺序读
+
+**只改普通 Net 的 8 条查询**。iEDA `b04785d18` / core `f9a08f3` 是修改前基点，不含 P17。两组用同一个含 P17 的 Release 程序，见[源码和二进制指纹](results/relational-read/p17/checks.json)及[五组结果](ispd19-test10-layers.md#p17duckdb-普通-net-按写入顺序读)。其他 14 类根对象不变，不新增整数编号。
+
+| 使用场景 | `IEDA_EDADB_READ_MODE` | `IEDA_EDADB_NET_INSERTION_SCAN` | 普通 Net 读取方式 |
+|---|---|---|---|
+| 原有默认 | 不设置 | 不设置 | Lookup，逐父查询 |
+| P12，通用关系库 | `ordered` | 不设置或 `0` | 按完整键排序，按父组读 |
+| P17，已确认写入顺序的 DuckDB 快照 | `ordered` | `1` | 不做 SQL 排序，按完整父键匹配 |
+
+**前提**：使用一次按父子顺序写完、之后未修改的 DuckDB 快照，且开启 `preserve_insertion_order`。父键不等时子游标停在当前行，等后续父对象；只有全部已启动子游标都读完，adapter 才按 `_order_sd` 交付 Net。位置仍按原下标恢复。不能确认写入顺序时使用 P12；P17 发现未消费的子行会报错，不静默回退。
+
+**代码入口**：[iEDA 选择读法](../../../manager/builder/def_builder/def_read_edadb.cpp#L93) → [DuckDB 选择查询和检查结束状态](../../core/include/edadb/backend/duckdb/DbTableOpSelect4Duckdb.h#L438) → [子游标比较完整父键](../../core/include/edadb/DbChildReadTraversal.h#L100)。只对 DuckDB Ordered 启用；SQLite 或 Lookup 下强制设为 `1` 会报错。
+
+从本目录运行。`DUCK_BUILD` 指向 DuckDB 关系版 Release 构建目录（含 `compile_commands.json`），`DUCK_SAMPLE` 指向前文 1/64 样本。若只测整库，跳过抽样命令。复现历史 P17 时，先在副本中撤销 P21、P22，再撤销 P18、P20。以下命令中的头文件路径需指向相应副本。
+
+```bash
+root="$HOME/edadb-bench/test10-p0-p13-01"
+export LD_LIBRARY_PATH="$root/lib"
+work=$(mktemp -d)
+python3 -B build_sb12_probe.py "$DUCK_BUILD" "$work/duckdb" --release-include ../../core/include
+
+# 可选：只测布线恢复，含 Shadow，未挂接 Pin
+python3 -B build_net_read.py "$DUCK_BUILD" ../../core/include "$work/sample" sample_net_geometry.cpp --libraries "$work/duckdb"
+sed '/^END VIAS$/q' "$root/input/15.t10.def" > "$work/vias.def"
+echo 'END DESIGN' >> "$work/vias.def"
+python3 -B run_net_insertion.py "$work/sample/net_read" "$DUCK_SAMPLE" "$root/input" "$work/geometry" --vias "$work/vias.def"
+
+# 完整设计：两种模式各读五次
+python3 -B run_net_insertion.py "$work/duckdb/iEDA" "$root/input/duckdb.db" "$root/input" "$work/test10" --rounds 5
+```
+
+[脚本](run_net_insertion.py)固定 CPU 2、DuckDB 单线程。每组交替先后，用新进程读取同一副本，不清系统缓存。抽样排除第 0 轮预热；整库直接记录第 1–5 轮。完整读取只计 `edadb_read`，不含前置 LEF、后置 DEF 导出和 `cmp`；RSS 为整个进程峰值。导出与 `native.def` 逐字节相同才登记样本，结束时再校验数据库未变。耗时降幅为同轮 `1 − P17 / P12` 的中位数。
+
+## P18-P20：在 P17 上逐项验证
+
+三项都用 DuckDB 关系表，固定 P17 的 8 条 Net SELECT，不改写入、索引或存储。每项独立与 P17 比，不把单项降幅相加。
+
+| 试验 | 改动及约束 |
+|---|---|
+| [P18](results/relational-read/p18-p20/p18.diff) 子算子复用 | Ordered 读再次访问同一成员时，检查子算子动态类型和表定义地址；匹配就直接用，首次访问或不匹配走原有检查。不缓存行或父对象。 |
+| [P19](results/relational-read/p18-p20/p19.diff) 整数主键取值 | 从非空扁平 UBIGINT 列构造父键，首字段为匹配的 `uint64_t` 时复用已捕获值。仍有 `duckdb::Value`，不是完全消除对象转换。 |
+| [P20](results/relational-read/p18-p20/p20.diff) 父键比较顺序 | 仅 P17 模式先比较直接父键，再逐级向上；首个不等就停止，全部相等才挂接。普通 Ordered 仍按 SQL 排序键从祖先向下比较。 |
+
+**诊断与正式计时分开**。用 `build_sb12_probe.py --net-phases` 构建诊断版，按 P17 的开关执行 `physical_roundtrip.tcl`。读取日志中 `SB_TIME` 记录 Shadow 加载、根排序、挂接及各条 SQL 的 Execute；`SB_SAMPLE` 只在普通 Net 加载期间抽样，分母是该时段全部样本数。Execute 已包含在加载时间内，取块和取列不在 Execute 内。逐次标记有成本，不能将抽样占比换算为能省下的秒数。
+
+**复现**：从本目录运行。用上节的输入和构建目录。在独立的 core 副本中，以 [P17 指纹](results/relational-read/p17/checks.json)匹配的头文件为基点，分别用 `git apply --unidiff-zero` 应用表内补丁。若从组合版回到 P17，在副本中用 `git apply -R --unidiff-zero` 依次撤销 P20、P18；不要在 P17 上撤销 P19。每个版本用自己的 `--release-include` 和 `--libraries` 重编。下例的版本变量指向对应的输出目录（含 `full/iEDA`、`sample/net_read`），`DB_COPY` 是上节 `duckdb.db` 的独立副本。
+
+```bash
+DB_COPY="$work/test10-copy.db"
+cp --reflink=auto --no-clobber "$root/input/duckdb.db" "$DB_COPY"
+python3 -B run_net_candidates.py "$root/input" "$DUCK_SAMPLE" "$work/screen" \
+  p17="$P17/sample/net_read" p18="$P18/sample/net_read" p19="$P19/sample/net_read" \
+  p20="$P20/sample/net_read" --vias "$work/vias.def"
+python3 -B run_net_candidates.py "$root/input" "$DUCK_SAMPLE" "$work/combo" \
+  p17="$P17/sample/net_read" p1820="$BOTH/sample/net_read" --vias "$work/vias.def"
+python3 -B run_net_candidates.py "$root/input" "$DB_COPY" "$work/combined" \
+  p17="$P17/full/iEDA" p1820="$BOTH/full/iEDA" --rounds 5
+python3 -B run_net_candidates.py "$root/input" "$DB_COPY" "$work/individual" \
+  p17="$P17/full/iEDA" p18="$P18/full/iEDA" p20="$P20/full/iEDA" --rounds 1
+```
+
+[对照脚本](run_net_candidates.py)每次用新进程、CPU 2、DuckDB 单线程，同轮交替先后。抽样预热一轮，正式五轮，核对计数和几何摘要；至少 4/5 组更快且配对耗时降幅中位数达到 2% 才进入整库验证。整库只用已关闭快照的独立副本，校验每次导出和运行前后的库指纹。
+
+## P21、P22：减少重复检查
+
+**基线 `p20` 指上节保留版 P17＋P18＋P20**，不是上节的单项 P20。四个版本使用同一份 DuckDB 快照、相同 8 条 Net 查询与相同 adapter。
+
+- [P21](results/relational-read/p21-p22/p21.diff)：原先检查一次列号，取列时再解引用结果块、检查数组下标。现在 [readableColumn](../../core/include/edadb/backend/duckdb/DbStatement4Duckdb.h#L287) 在同一次调用中完成检查并返回列指针。它不跨行保存列信息，区别于 P4。
+- [P22](results/relational-read/p21-p22/p22.diff)：[fetchStep](../../core/include/edadb/backend/duckdb/DbStatement4Duckdb.h#L115) 在当前块内直接前进；只在取得新块时检查查询结果错误。连接和语句失败仍逐行检查，最后一行后继续取块才能确定结束。
+
+**复现**：沿用 P17 的 `root`、`DUCK_BUILD`、`DUCK_SAMPLE`、`LD_LIBRARY_PATH`、`vias.def` 和 P18 的 `DB_COPY`。在本目录执行，`work` 下使用未占用的目录名。只在临时副本还原版本，正式计时不加载采样库。
+
+```bash
+patches="$PWD/results/relational-read/p21-p22"
+for version in p20 p21 p22 both; do
+  dest="$work/$version"
+  mkdir "$dest"
+  cp -a ../../core/include "$dest/"
+  for patch in p21 p22; do
+    if [ "$version" != both ] && [ "$version" != "$patch" ]; then
+      git -C "$dest" apply -R --unidiff-zero "$patches/$patch.diff"
+    fi
+  done
+  python3 -B build_sb12_probe.py "$DUCK_BUILD" "$dest/full" --release-include "$dest/include"
+  python3 -B build_net_read.py "$DUCK_BUILD" "$dest/include" "$dest/sample" sample_net_geometry.cpp --libraries "$dest/full"
+done
+python3 -B run_net_candidates.py "$root/input" "$DUCK_SAMPLE" "$work/screen21" \
+  p20="$work/p20/sample/net_read" p21="$work/p21/sample/net_read" \
+  p22="$work/p22/sample/net_read" both="$work/both/sample/net_read" --vias "$work/vias.def"
+python3 -B run_net_candidates.py "$root/input" "$DB_COPY" "$work/full21" \
+  p20="$work/p20/full/iEDA" both="$work/both/full/iEDA" --rounds 5
+python3 -B run_net_candidates.py "$root/input" "$DB_COPY" "$work/single21" \
+  p20="$work/p20/full/iEDA" p21="$work/p21/full/iEDA" p22="$work/p22/full/iEDA" --rounds 1
+```
+
+**独立诊断**：对 P20 基线和组合版各运行一次下列命令，`bin` 为对应的 iEDA 路径，`dest` 为独立目录。只统计调用栈含 `tcl::CmdEdadbRead::exec()` 的样本；按栈顶符号互斥计数，含未解析样本。诊断与编译或回归有重叠，不参与计时排名。
+
+```bash
+SOURCE="$root/input" MODE=read INPUT="$root/input/15.t10.def" OUTPUT="$dest/out.def" DB="$DB_COPY" \
+  EDADB_BENCH_COMBINED_LEF=1 EDADB_BENCH_DUCKDB_THREADS=1 EDADB_STAGE_TIMING=1 \
+  IEDA_EDADB_READ_MODE=ordered IEDA_EDADB_NET_INSERTION_SCAN=1 \
+  taskset -c 2 env LD_PRELOAD=libprofiler.so.0 CPUPROFILE_FREQUENCY=250 CPUPROFILE="$dest/read.prof" \
+  "$bin" -v -script "$PWD/physical_roundtrip.tcl"
+cmp "$dest/out.def" "$root/input/native.def"
+```
+
+按每个进程的映射表将采样地址还原为模块偏移，用 `addr2line -Cf` 解析。检查项为 DuckDB `unique_ptr::AssertNotNull` 和 `vector<Vector>::AssertIndexInBounds`，分配项为 glibc `_int_malloc` 和 `__GI___libc_malloc`。编译器可能内联合并函数；[采样统计](results/relational-read/p21-p22/profile.json)只用于定位，不是函数独占耗时。
+
+**分配器单独对照**：固定上面的 P20 样本程序和输入，使用下列命令，分别不预加载和仅为本进程预加载 `libtcmalloc_minimal.so.4`。先各预热一轮，正式五组交替先后，取 `NET_GEOMETRY` 的内部计时，核对计数和摘要。P21、P22 的整库对照均用默认 glibc。
+
+```bash
+taskset -c 2 env -u LD_PRELOAD "$work/p20/sample/net_read" "$DUCK_SAMPLE" "$root/input/tech.lef" "$work/vias.def" insertion
+taskset -c 2 env LD_PRELOAD=libtcmalloc_minimal.so.4 "$work/p20/sample/net_read" "$DUCK_SAMPLE" "$root/input/tech.lef" "$work/vias.def" insertion
+```
+
+## P23：进程内存分配器对照
+
+在 P21＋P22 的同一份 Release 程序中分别跑原生 DEF 和 DuckDB。两条路径都测 glibc 和 tcmalloc，避免把 iDB 对象分配的共同收益算成数据库优化。只给测试子进程设置 `LD_PRELOAD`，不改构建、默认配置或系统库。
+
+从本目录执行。沿用上节的 `root`、`work` 和 `DB_COPY`（已关库的 test10 快照副本）。布线抽样沿用上节两条命令，把 `p20/sample` 换成 `both/sample`；[第 0 轮是预热](results/relational-read/p23/geometry.tsv)。
+
+```bash
+export LD_LIBRARY_PATH="$root/lib"
+tc="$(realpath -e /usr/lib/x86_64-linux-gnu/libtcmalloc_minimal.so.4)"
+python3 -B run_test10_allocator.py "$root/input" "$DB_COPY" "$work/both/full/iEDA" "$tc" "$work/full23" --rounds 5
+```
+
+- [脚本](run_test10_allocator.py)先用动态链接器的绑定日志检查 iEDA 的 `malloc` 和 `free` 指向，再关闭调试输出计时。固定 CPU 2，DuckDB 单线程，保留 P17。每组四个新进程串行，轮换引擎和分配器先后，不清系统缓存。
+- [计时](physical_roundtrip.tcl)只取 `def_init` 或 `edadb_read`。每次 `def_save` 后与参考 DEF 逐字节比较；读前读后核对数据库、程序、分配器库和参考文件的 SHA-256。RSS 由 `/usr/bin/time -v` 测整个进程，含导出。
+- 耗时、RSS 分别取中位数；先逐轮算 `1 − tcmalloc/glibc` 和同一分配器下的 `DuckDB/DEF`，再各取中位数。重编时检查 `verified.json` 中的 `p22_binary`，不能把不同程序的测量当成同一个版本。
+- [阶段表](results/relational-read/p23/stages.tsv)用 [stages](summarize_sb12_layers.py#L26) 解析每个 `duckdb.log`，以轮次和分配器关联 `samples.tsv`。Net 和 Instance 都计入 `roots_ns`。旧程序核查单独使用 `$root/bin/sqlite-base` 的 `native` 模式，两种分配器各一次，不参与五轮统计。
+
+只试一次时，在已有的 iEDA 命令前加 `env LD_PRELOAD="$tc"` 即可。移除这个前缀即可恢复默认；不需要重编或重建库。
+
+## P24：分配位置与计时分开验证
+
+**只在副本做试验。** [分块版](results/relational-read/p24/slab.diff)对临时 Segment Shadow 使用单线程对象池，末个对象销毁后释放块；[预留版](results/relational-read/p24/points.diff)只对普通 Net 的 Point，按 Via/Rect 预留 1 个位置、其他线段预留 2 个，不改变实际长度、下标检查或所有权。两项互不叠加，均未进入生产。见[结果](ispd19-test10-layers.md#p24减少-net-临时分配)。
+
+沿用上节环境、`$DUCK_SAMPLE` 和 P21＋P22 的 Release 静态库。从本目录运行，`scratch` 需在工作树外。记录中的 `p23` 是同一套原版源码，具体分配器由所在的结果文件决定。
+
+```bash
+set -e
+scratch=$(mktemp -d)
+export EDADB_BENCH_DUCKDB_THREADS=1
+for stage in p23 slab points; do
+  target="$scratch/$stage"
+  mkdir "$target"
+  cp -a ../../core/include ../../idb "$target/"
+  if [ "$stage" != p23 ]; then
+    git -C "$target" apply --unidiff-zero "$PWD/results/relational-read/p24/$stage.diff"
+  fi
+  for kind in count time; do
+    extra=()
+    if [ "$kind" = count ]; then extra+=(--count-new); fi
+    python3 -B build_net_read.py "$DUCK_BUILD" "$target/include" "$target/$kind" sample_net_geometry.cpp \
+      --adapter "$target/idb" --libraries "$work/both/full" "${extra[@]}"
+  done
+  taskset -c 2 env LD_PRELOAD="$tc" "$target/count/net_read" "$DUCK_SAMPLE" "$root/input/tech.lef" \
+    "$work/vias.def" insertion > "$target/count.log"
+done
+for allocator in tcmalloc glibc; do
+  extra=()
+  if [ "$allocator" = tcmalloc ]; then extra+=(--tcmalloc "$tc"); fi
+  python3 -B run_net_candidates.py "$root/input" "$DUCK_SAMPLE" "$scratch/$allocator" \
+    p23="$scratch/p23/time/net_read" slab="$scratch/slab/time/net_read" points="$scratch/points/time/net_read" \
+    --vias "$work/vias.def" --rounds 5 "${extra[@]}"
+done
+```
+
+- **计数**：[探针](sample_net_geometry.cpp#L16)只在 `--count-new` 版包装当前线程的标量 `operator new`，不统计探针自己的记录操作，不覆盖所有动态库或直接 `malloc`。按 `NET_SITE` 的阶段、调用地址、次数、请求字节汇总，用 `addr2line -Cfe "$target/count/net_read" 0x偏移` 解码本次二进制的调用点。阶段 `load` 含根排序，`restore` 含布线恢复和释放。计数版不参与计时。
+- **计时**：[对照脚本](run_net_candidates.py)固定 CPU 2，轮换两项试验的次序及每对先后。每次核对 Net/Wire/Segment/Point/Via 数量与几何摘要。第 0 轮不参与统计。单独检查六个程序的 `malloc/free` 绑定；所有正式样本保留。
+- **整库定位**：按 P21、P22 的采样命令，用原版 `both/full/iEDA` 分别加载 `libprofiler.so.0` 和 `$tc:libprofiler.so.0`，各一次。只取读取命令下第 15 个 [CHECK_READ_PROFILE](../../../manager/builder/def_builder/def_read_edadb.cpp#L235)（普通 Net）的调用栈，按栈顶计数；`addr2line` 未解析的 iEDA 地址用 `nm -nSC --defined-only` 的符号范围核对。编译器可能内联函数，不同程序需重新确认符号。两份导出均与原生参考 DEF 一致。

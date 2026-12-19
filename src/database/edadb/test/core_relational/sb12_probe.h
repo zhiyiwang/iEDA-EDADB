@@ -9,9 +9,10 @@
 
 namespace sb12 {
 using Clock = std::chrono::steady_clock;
-enum Stage { Outside, Adapter, Core, Statement, Column, Bind, Step, Reset, Flush, Open, Count };
+enum Stage { Outside, Adapter, Core, Statement, Column, Bind, Step, Reset, Flush, Open, Key, Compare, Child, Count };
 inline constexpr const char* names[] = {
-    "outside", "adapter", "core", "statement", "column", "bind", "step", "reset", "flush", "open"
+    "outside", "adapter", "core", "statement", "column", "bind", "step", "reset", "flush", "open",
+    "capture_key", "compare_fk", "child_op"
 };
 alignas(64) inline std::atomic<Stage> active{Outside};
 alignas(64) inline std::atomic<bool> done{false};
@@ -47,8 +48,10 @@ struct Sampler {
     ~Sampler() {
         done.store(true);
         worker.join();
-        for (int index = Adapter; index < Count; ++index)
+        for (int index = Adapter; index < Count; ++index) {
+            if (index >= Key && !calls[index]) continue;
             std::fprintf(stderr, "SB_SAMPLE\t%s\t%lu\t%lu\n", names[index], hits[index], calls[index]);
+        }
     }
 };
 

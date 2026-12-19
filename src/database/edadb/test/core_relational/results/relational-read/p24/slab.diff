@@ -1,0 +1,28 @@
+--- a/idb/shadow/shadow_idb_net.h
++++ b/idb/shadow/shadow_idb_net.h
+@@ -9,0 +10 @@
++#include <boost/pool/pool.hpp>
+@@ -55,0 +57,11 @@
++    struct BlockAllocator {
++        using size_type = std::size_t;
++        using difference_type = std::ptrdiff_t;
++        static char* malloc(size_type size) { return static_cast<char*>(::operator new(size)); }
++        static void free(char* data) { ::operator delete(data); }
++    };
++    static auto& storage() {
++        static boost::pool<BlockAllocator> blocks(sizeof(Shadow), 256, 4096);
++        return blocks;
++    }
++    static inline size_t live_segments = 0;
+@@ -56,0 +69,11 @@
++    static void* operator new(std::size_t size) {
++        if (size != sizeof(Shadow)) throw std::bad_alloc();
++        auto* ptr = storage().malloc();
++        if (!ptr) throw std::bad_alloc();
++        ++live_segments;
++        return ptr;
++    }
++    static void operator delete(void* ptr) noexcept {
++        storage().free(ptr);
++        if (--live_segments == 0) storage().purge_memory();
++    }

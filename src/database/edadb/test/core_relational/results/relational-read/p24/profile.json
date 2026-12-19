@@ -1,0 +1,56 @@
+{
+  "scope": "test10 full DuckDB P21+P22 release, P17 on. Profiling only; not candidate timing.",
+  "profiler": "libprofiler.so.0; CPUPROFILE_FREQUENCY=250; one process per allocator; serial; offline symbolization on other cores may overlap",
+  "filter": "Stacks containing tcl::CmdEdadbRead::exec() and DefReadEdadb::createDbByEdadb(char const*)::{lambda()#15} (Net in this build)",
+  "counts": "Weighted sample counts by top frame; allocator_stack is a partition of allocator, not additional samples",
+  "allocator": "tcmalloc: libtcmalloc_minimal.so.4.5.9; glibc: _int_malloc, __GI___libc_malloc, _int_free, __GI___libc_free only; coverage differs",
+  "top": "After allocator: compareKey, fetchNullableColumn, libduckdb.so, libc.so.6:__mem*, unresolved, other; inlined functions may be attributed to their callers",
+  "allocator_stack_order": [
+    "wire_objects: IdbRegularWire::add_segment, IdbVia::clone, IdbRegularWireSegment::copy_via or set_delta_rect, IdbRegularWireList::add_wire",
+    "other_restore: IdbNet>::restore or IdbNetList::add_net",
+    "child_load: DbChildReadTraversal::read",
+    "duckdb: libduckdb.so",
+    "shadow_destroy: ::~Shadow",
+    "remaining"
+  ],
+  "tcmalloc": {
+    "net": 16469,
+    "top": {
+      "duckdb": 3223,
+      "other": 6232,
+      "allocator": 3094,
+      "fetchNullableColumn": 1284,
+      "libc_memory": 1283,
+      "compareKey": 1295,
+      "unresolved": 58
+    },
+    "allocator_stack": {
+      "child_load": 1883,
+      "remaining": 37,
+      "duckdb": 12,
+      "other_restore": 606,
+      "shadow_destroy": 345,
+      "wire_objects": 211
+    }
+  },
+  "glibc": {
+    "net": 19101,
+    "top": {
+      "duckdb": 3171,
+      "other": 6976,
+      "allocator": 5063,
+      "fetchNullableColumn": 1295,
+      "libc_memory": 1231,
+      "compareKey": 1304,
+      "unresolved": 61
+    },
+    "allocator_stack": {
+      "child_load": 2815,
+      "remaining": 29,
+      "duckdb": 7,
+      "other_restore": 1289,
+      "shadow_destroy": 415,
+      "wire_objects": 508
+    }
+  }
+}

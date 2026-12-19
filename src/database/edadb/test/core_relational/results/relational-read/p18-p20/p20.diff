@@ -1,0 +1,8 @@
+--- a/include/edadb/DbChildReadTraversal.h
++++ b/include/edadb/DbChildReadTraversal.h
+@@ -107,2 +107,3 @@
+-                    for (int i = 0; i < ancestors; ++i) {
+-                        if (!op.dbstmt.compareKey(first_fk + i, (*parent_key)[i], comparison)) {
++                    for (int offset = 0; offset < ancestors; ++offset) {
++                        const int index = insertion_order ? ancestors - offset - 1 : offset;
++                        if (!op.dbstmt.compareKey(first_fk + index, (*parent_key)[index], comparison)) {

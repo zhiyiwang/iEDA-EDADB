@@ -1,0 +1,19 @@
+--- a/include/edadb/backend/duckdb/DbTableOpSelect4Duckdb.h
++++ b/include/edadb/backend/duckdb/DbTableOpSelect4Duckdb.h
+@@ -13,0 +14 @@
++#include <typeinfo>
+@@ -244,2 +245,10 @@
+-        ChildOpT* child_op =
+-            duckdb_op_detail::getOrCreateTypedChildOp<VecStoreType, ChildOpT>(
++        ChildOpT* child_op = nullptr;
++        if (ordered_scan && child_idx < this->getChildCount() && child_idx < this->tableDef->getChildCount()) {
++            auto* cached = this->getChild(child_idx);
++            if (cached && typeid(*cached) == typeid(ChildOpT)
++                && cached->getTableDef() == this->tableDef->getChild(child_idx)) {
++                child_op = static_cast<ChildOpT*>(cached);
++            }
++        }
++        if (!child_op) {
++            child_op = duckdb_op_detail::getOrCreateTypedChildOp<VecStoreType, ChildOpT>(
+@@ -247,0 +257 @@
++        }
