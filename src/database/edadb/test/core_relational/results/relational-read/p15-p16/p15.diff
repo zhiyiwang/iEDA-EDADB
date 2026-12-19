@@ -1,0 +1,50 @@
+diff --git a/shadow/shadow_idb_net.h b/shadow/shadow_idb_net.h
+index 24a4e3ced..cebeab574 100644
+--- a/shadow/shadow_idb_net.h
++++ b/shadow/shadow_idb_net.h
+@@ -63,0 +64,15 @@ public:
++    Shadow(Shadow&& other) noexcept {
++        *this = std::move(other);
++    }
++    Shadow& operator=(Shadow&& other) noexcept {
++        std::swap(primary_key, other.primary_key);
++        std::swap(_vec_idx, other._vec_idx);
++        _layer_name_sd.swap(other._layer_name_sd);
++        std::swap(_is_via_sd, other._is_via_sd);
++        std::swap(_is_rect_sd, other._is_rect_sd);
++        std::swap(_delta_rect_sd, other._delta_rect_sd);
++        _via_ref_list_sd.swap(other._via_ref_list_sd);
++        _virtual_point_index_list_sd.swap(other._virtual_point_index_list_sd);
++        _point_list_sd.swap(other._point_list_sd);
++        return *this;
++    }
+@@ -314,3 +329,2 @@ public:
+-            auto* segment_sd = new Shadow<idb::IdbRegularWireSegment>();
+-            if (!segment_sd->toShadow(segment, &segment_idx)) {
+-                delete segment_sd;
++            if (!_segment_list_sd.emplace_back().toShadow(segment, &segment_idx)) {
++                _segment_list_sd.pop_back();
+@@ -319 +332,0 @@ public:
+-            _segment_list_sd.emplace_back(segment_sd);
+@@ -346,5 +358,0 @@ public:
+-        for (auto segment_sd : _segment_list_sd) {
+-            if (segment_sd == nullptr) {
+-                return false;
+-            }
+-        }
+@@ -352,2 +360,2 @@ public:
+-                  [](const auto* lhs, const auto* rhs) { return lhs->_vec_idx < rhs->_vec_idx; });
+-        for (auto segment_sd : _segment_list_sd) {
++                  [](const auto& left, const auto& right) { return left._vec_idx < right._vec_idx; });
++        for (auto& segment_sd : _segment_list_sd) {
+@@ -355 +363 @@ public:
+-            if (!segment_sd->restore(segment, transfer_points, nullptr, references)) {
++            if (!segment_sd.restore(segment, transfer_points, nullptr, references)) {
+@@ -367,4 +374,0 @@ private:
+-        for (auto& segment : _segment_list_sd) {
+-            delete segment;
+-            segment = nullptr;
+-        }
+@@ -379 +383 @@ public:
+-    std::vector<Shadow<idb::IdbRegularWireSegment>*> _segment_list_sd;
++    std::vector<Shadow<idb::IdbRegularWireSegment>> _segment_list_sd;

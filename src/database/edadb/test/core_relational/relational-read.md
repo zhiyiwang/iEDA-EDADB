@@ -216,3 +216,77 @@ taskset -c 2 python3 run_net_steps.py "$work/sqlite-net.db" "$work/restore.tsv" 
 ```
 
 [测量脚本](run_net_steps.py)检查设计计数和文件摘要，保留第 0 轮预热，正式轮为 1–5。整库沿用上节命令，`--rounds 1`；DuckDB 先 P8 后新版，SQLite 加 `--reverse` 先新版后 P8。
+
+## P15、P16：Net 分配与恢复时机
+
+**整库诊断**：以 iEDA `ed0bb4faa` / core `f9a08f3` 为起点。用 [build_sb12_probe.py](build_sb12_probe.py) 的 `--split-read` 重编两个后端；沿用 test10 的 [Tcl](physical_roundtrip.tcl)。`SOURCE` 为上文的 `input/`；SQLite 直接读取归档，DuckDB 默认以可写模式打开，使用相同 SHA-256 的临时副本。以下对每个后端各执行一次，`engine` 为 `sqlite` 或 `duckdb`，`BUILD` 为匹配的 Release 构建目录，`work` 为新建的绝对路径。
+
+```bash
+python3 build_sb12_probe.py --split-read "$BUILD" "$work/$engine"
+export MODE=read EDADB_BENCH_COMBINED_LEF=1 EDADB_BENCH_DUCKDB_THREADS=1
+export EDADB_STAGE_TIMING=1 IEDA_EDADB_READ_MODE=ordered SOURCE DB
+export INPUT="$SOURCE/15.t10.def" OUTPUT="$work/$engine.def"
+/usr/bin/time -v -o "$work/$engine.time" taskset -c 2 "$work/$engine/iEDA" -v -script physical_roundtrip.tcl > "$work/$engine.log" 2>&1
+cmp "$OUTPUT" "$SOURCE/native.def"
+grep -a 'SB_TIME.*iNetSD' "$work/$engine.log"
+grep -a '^SB_SQL' "$work/$engine.log" | cut -f2- | grep 'FROM "iNetSD' > "$work/$engine.sql"
+g++ -std=c++17 -O3 sb12_db_read.cpp -I"$SDK" -L"$SDK" -Wl,-rpath,"$SDK" -lduckdb -lsqlite3 -o "$work/db-read"
+mode=scalar; if [ "$engine" = duckdb ]; then mode=vector; fi
+taskset -c 2 "$work/db-read" "$engine" "$mode" "$DB" "$work/$engine.sql" 8 92647737
+```
+
+逐表重放时，每条 SQL 单独启动一次 `db-read`，传入只有该语句的文件，末两项改为 `1` 和[该表的实际行数](results/ispd19-test10-layers/sqlite-tables.tsv)。`query_s` 从建连和配置完成算起，含 prepare、执行、取列和摘要；不含开库及关库。不把单条重放之和当作整库耗时。各表摘要按返回顺序计算；只按父键分组的叶子表，组内顺序可以不同。
+
+**布线抽样**：沿用上文 1/64 的 SQLite、DuckDB 样本和 `vias.def`。在临时副本应用 [P15](results/relational-read/p15-p16/p15.diff)，不替换生产头文件。P16 与 P12 用同一程序，只切换恢复时机。以下命令从本目录执行。
+
+```bash
+cp -a ../../idb "$work/idb"
+git -C "$work/idb" apply --unidiff-zero "$PWD/results/relational-read/p15-p16/p15.diff"
+for engine in sqlite duckdb; do
+  BUILD="$SQL_BUILD"; if [ "$engine" = duckdb ]; then BUILD="$DUCK_BUILD"; fi
+  mkdir "$work/$engine-sample"
+  for layout in pointers values; do
+    adapter=../../idb; if [ "$layout" = values ]; then adapter="$work/idb"; fi
+    python3 build_net_read.py "$BUILD" ../../core/include "$work/$engine-sample/$layout" \
+      sample_net_geometry.cpp --adapter "$adapter"
+  done
+done
+taskset -c 2 python3 run_net_geometry.py "$work" "$work/sqlite-net.db" "$DUCK_SAMPLE" "$SOURCE/tech.lef" "$work/vias.def"
+```
+
+[抽样程序](sample_net_geometry.cpp)从创建 Net 读取算子计至布线恢复、根排序和布线 Shadow 释放完成，保留最终 Wire；不含 LEF、Via 定义加载、Pin 挂接、验算及关库。[驱动](run_net_geometry.py)轮换顺序，预热一轮，正式五轮。若底层构建目录来自旧版，需用 `--libraries` 指向以匹配版本重编的四个静态库，不能和旧 adapter 混链。
+
+另在新目录用 `--count-new` 编译，在相同样本上运行 `net_read DB LEF VIA_DEF deferred`（P12、P15）或 `early`（P16）。`NET_NEW` 统计同一计时区间、当前线程可被 GNU ld 包装的标量 `operator new` 调用与累计请求字节；不含动态库内部的分配，也不等于峰值内存。
+
+**交叉验证**：两库、三个版本、六轮计时和独立计数均得到 14,002 条 Net、14,001 条 Wire、468,703 个 Segment、679,431 个 Point、195,517 个 Via，坐标及顺序摘要一致。这里只核对布线样本，不代替完整 DEF 与 Pin 归属验证。
+
+P15 的分配差值可以从输入复算。在本机构建里，Segment Shadow 为 136 B，指针为 8 B。按完整 Wire 父键统计每组的 Segment 数 `n`，本次 libstdc++ 逐个追加时容量从 1 翻倍，直到首次不小于 `n`。把所有组历次申请的容量相加得到 1,311,991 个槽。P15 相对 P12 多申请 `1,311,991 × (136 − 8) − 468,703 × 136 = 104,191,240 B`，与两库[独立计数](results/relational-read/p15-p16/allocations.tsv)完全一致。扩容策略不是 C++ 标准保证。
+
+## Segment 和 Point 读取诊断
+
+[结果与取舍](ispd19-test10-layers.md#segment-和-point为什么慢) · [全量单次](results/relational-read/net-scan/full.tsv) · [抽样五轮](results/relational-read/net-scan/sample.tsv) · [保序对照](results/relational-read/net-scan/layout.tsv)
+
+在 cherry13、CPU 2 上串行重放 P12 捕获的第 5、8 条 Net 查询。Segment 返回 12 列，Point 返回 6 列。沿用同一对完整快照与 1/64 样本；SQLite 3.37.2，DuckDB 1.5.6 单线程。每条查询用新进程，不清系统缓存。
+
+- [计时程序](net_scan.cpp)：从 prepare 到释放查询结果。SQLite 执行 `step`，DuckDB 执行 `Execute(params, false)` 并 `Fetch` 全部块。`cursor` 仅计行，仍包括引擎执行和结果生成；`all` 再逐行取列或按块逐列取值并算摘要。不含开关库、建索引、生成编号、Shadow 与 iDB 恢复。
+- [查询对照](run_net_scan.py)：`ordered` 为原 SQL，`scan` 只去掉 `ORDER BY`，`integer` 仅从排序键删除网名，后两者不能保证父组顺序。`skip_name`、`skip_fk` 只让客户端跳过网名或全部父键，查询投影不变。计划在计时外按后端和 SQL 分别复核；`sorts` 是 SQLite 实际排序次数，DuckDB 记为 −1。
+- [保序对照](run_net_layout.py)：只在临时副本上测试。SQLite 用 `INDEXED BY` 分别固定原索引和覆盖全部投影的索引。DuckDB 按根网名的 C 排序生成 `BIGINT net_rank`，逐名核对序号；同一副本分别按网名或编号排序，后续键和返回列都不变。编号仅对本次快照有效，不是持久化身份。
+- 全量每种一次。抽样第 0 轮预热，第 1–5 轮轮换或交替执行；同轮两表秒数相加，再取中位数。降幅取同轮 `1 − 候选 / 对照` 的中位数。核对行数、非父键摘要 `payload` 和同一取值方式下不依赖行序的 `bag`；`sequence` 反映返回顺序。Point 同父组内未按下标排序，不能要求其原始返回序列相同。
+
+**对照解释**：同样取全字段，去掉全部排序要求后，两表抽样耗时分别下降 13.53%（SQLite）、78.26%（DuckDB），但两库返回次序均变化。只让客户端跳过全部父键则分别下降 18.59%、2.28%，含少算摘要的收益。DuckDB 直接删第一排序键下降 45.54%，但破坏父组顺序；不能把它当成保序编号的 28.81%。
+
+**验算**：计时结束后，按完整父键逐组比较两种读法，检查下标范围、重复和按下标还原的坐标。两库均为 468,703 组、679,431 个点，规范化结果 SHA-256 均为 `c68d7c82e71f47765a0f29c8255d3758ae4d0cac06cd98a37be34da2c4183cca`。DuckDB 导出为 JSON 仅用于这一步，不计入取值。归档时逐库重取执行计划，纠正了相同 SQL 共用缓存造成的 DuckDB 无序查询计划误标，计时、行数和摘要未改。
+
+从本目录执行。先指定 `DUCK_SAMPLE` 和 `SQLITE_SAMPLE`（[按相同网名抽样](#如何复测)），以及含 DuckDB 头文件和库的 `SDK`；所有新文件只写入临时目录。
+
+```bash
+root="$HOME/edadb-bench/test10-p0-p13-01"
+export LD_LIBRARY_PATH="$root/lib"
+diag=$(mktemp -d)
+g++ -std=c++17 -O3 -DNDEBUG -Wall -Wextra -isystem "$SDK" net_scan.cpp \
+  -L"$SDK" -Wl,-rpath,"$SDK" -lduckdb -lsqlite3 -o "$diag/net-scan"
+g++ -std=c++17 -O2 -I"$SDK" ../net_identity/duck_sql.cpp -L"$SDK" -lduckdb -o "$diag/duck-sql"
+taskset -c 2 python3 -B run_net_scan.py "$diag/net-scan" sample "$SQLITE_SAMPLE" "$DUCK_SAMPLE" "$diag/sample.tsv"
+taskset -c 2 python3 -B run_net_scan.py "$diag/net-scan" full "$root/input/sqlite.db" "$root/input/duckdb.db" "$diag/full.tsv"
+taskset -c 2 python3 -B run_net_layout.py "$diag/net-scan" "$diag/duck-sql" "$SQLITE_SAMPLE" "$DUCK_SAMPLE" "$diag/layout"
+```

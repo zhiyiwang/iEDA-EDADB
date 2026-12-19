@@ -1,0 +1,17 @@
+table	engine	mode	open_s	query_s	cpu_s	read_bytes	file_bytes	rows	cells	nulls	string_bytes	digest
+iNetSD	sqlite	scalar	0.000148524	2.24003	2.23993	0	0	895253	8057277	0	7945751	7380120160453892470
+iNetSD__io_pin_name_list_sd___edadb_primitive_vector	sqlite	scalar	0.000122523	0.00373569	0.003737	0	0	3221	9663	0	47925	8432608270894408647
+iNetSD__instance_pin_list_sd_iNetPinRef	sqlite	scalar	0.00011063	4.97711	4.97671	0	0	3954278	15817112	0	80030677	7244152011026151308
+iNetSD__wire_list_sd_iRegWireSD	sqlite	scalar	0.000132529	1.80979	1.8097	0	0	895075	4475375	0	7944259	13064658098360185143
+iNetSD__wire_list_sd_iRegWireSD__segment_list_sd_iRegWireSegSD	sqlite	scalar	0.000130258	46.5323	46.53	0	0	30315719	363788628	131342360	450823342	7482903663560656657
+iNetSD__wire_list_sd_iRegWireSD__segment_list_sd_iRegWireSegSD__via_ref_list_sd_iRegViaRef	sqlite	scalar	0.000121452	14.6113	14.6105	0	0	12617530	75705180	0	216919726	7493435398148089472
+iNetSD__wire_list_sd_iRegWireSD__segment_list_sd_iRegWireSegSD__virtual_point_index_list_sd___edadb_primitive_vector	sqlite	scalar	0.000130411	0.000761492	0.000764	0	0	0	0	0	0	18012498930296354714
+iNetSD__wire_list_sd_iRegWireSD__segment_list_sd_iRegWireSegSD__point_list_sd_iCoordSD	sqlite	scalar	0.000105484	44.0361	44.0337	0	0	43966661	263799966	0	390017816	14121201162068238583
+iNetSD	duckdb	vector	0.0450336	0.493542	0.493502	0	0	895253	8057277	0	7945751	7380120160453892470
+iNetSD__io_pin_name_list_sd___edadb_primitive_vector	duckdb	vector	0.0449424	0.00402052	0.004023	0	0	3221	9663	0	47925	8432608270894408647
+iNetSD__instance_pin_list_sd_iNetPinRef	duckdb	vector	0.0439831	2.42791	2.42774	0	0	3954278	15817112	0	80030677	10580353959940283998
+iNetSD__wire_list_sd_iRegWireSD	duckdb	vector	0.0446655	0.449781	0.449728	0	0	895075	4475375	0	7944259	13064658098360185143
+iNetSD__wire_list_sd_iRegWireSD__segment_list_sd_iRegWireSegSD	duckdb	vector	0.0441765	28.6642	28.6618	0	0	30315719	363788628	131342360	450823342	7482903663560656657
+iNetSD__wire_list_sd_iRegWireSD__segment_list_sd_iRegWireSegSD__via_ref_list_sd_iRegViaRef	duckdb	vector	0.044722	9.58049	9.57957	0	0	12617530	75705180	0	216919726	7493435398148089472
+iNetSD__wire_list_sd_iRegWireSD__segment_list_sd_iRegWireSegSD__virtual_point_index_list_sd___edadb_primitive_vector	duckdb	vector	0.0448778	0.00159251	0.001595	0	0	0	0	0	0	18012498930296354714
+iNetSD__wire_list_sd_iRegWireSD__segment_list_sd_iRegWireSegSD__point_list_sd_iCoordSD	duckdb	vector	0.043816	30.8936	30.891	0	0	43966661	263799966	0	390017816	1765657374396893773
