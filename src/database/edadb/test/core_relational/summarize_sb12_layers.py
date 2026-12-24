@@ -16,7 +16,7 @@ OUTPUT = csv.writer(sys.stdout, delimiter="\t", lineterminator="\n")
 
 
 def records(path):
-    pattern = "^(EDADB_STAGE|EDADB_DETAIL|ELAPSED_US|SB_SAMPLE|SB_ROWS|ROUND_COMPLETE)|SB_TIME"
+    pattern = "^(EDADB_STAGE|EDADB_DETAIL|ELAPSED_US|SB_SAMPLE|SB_DIRECT|SB_ROWS|ROUND_COMPLETE)|SB_TIME"
     lines = subprocess.check_output(["grep", "-aE", pattern, path], env={"LC_ALL": "C"}).decode().splitlines()
     if lines.count("ROUND_COMPLETE") != 1 or "Exit status: 0" not in path.with_suffix(".time").read_text():
         raise ValueError(f"incomplete run: {path}")

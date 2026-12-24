@@ -1,15 +1,26 @@
-# Ubuntu / VS Code 安装 Codex 与 Understand-Anything Plugin
+# Ubuntu / VS Code：Codex、GPT-6.3 Astra 与可选的 Understand-Anything
 
-本文记录如何在 Ubuntu/WSL 环境中安装 Codex、配置 VS Code，并安装
-`Understand-Anything` plugin，使其他服务器上的 agent 可以复现当前环境。
+已有 Codex 的用户只需核对下面的模型与指令来源。第 1–3 节介绍新环境安装，第 4–9 节是可选插件，不是使用 Astra 或开发 EDADB 的前置条件。
 
-当前本机验证过的目标：
+## GPT-6.3 Astra：切换与验证
 
-- Ubuntu 22.04 / WSL2
-- VS Code + Codex IDE extension
-- Codex CLI
-- Understand-Anything plugin
-- Node.js 22 + pnpm 10
+1. **核对当前会话。** 在客户端模型选择器或交互式 CLI 的 `/model` 中确认 GPT-6.3 Astra。远程终端和桌面会话可能使用不同的客户端或默认值。用 ChatGPT 登录 CLI 时，[官方要求](https://help.openai.com/en/articles/20001354-choosing-a-model-in-chatgpt)版本不低于 `0.177.1`。先运行 `codex --version`，确认模型可选后再运行下面的例子。
+2. **按作用域配置。** 单次使用 `codex -m gpt-6.3-astra`；只有想改变之后的全局默认值时，才在用户的 `~/.codex/config.toml` 顶层设置 `model = "gpt-6.3-astra"`。先沿用已有的受支持推理档位，不因模型升级改动沙箱、审批或技能权限。Markdown 不决定实际运行模型。
+3. **检查项目指令。** 在目标仓库开新会话。Codex 启动时先读取全局规则，再从项目根到启动目录逐层读取；同层优先 `AGENTS.override.md`，其次 `AGENTS.md`，再检查显式配置的备用名。项目指令默认合计上限 32 KiB。[根规则](../AGENTS.md)是本项目入口，[小写文件](../agent.md)仅按需参考。独立进入 core 时以其自己的 Git 根和 [core 规则](../src/database/edadb/core/AGENTS.md)为准。
+
+从 iEDA 仓库根目录验证，不需要构建或重跑实验：
+
+```bash
+codex -m gpt-6.3-astra "只读：列出本次启动加载的项目指令来源，区分自动加载和按需参考。"
+```
+
+维护规则时以相同输入、相同推理档位复核代表任务，不用一次成功推断模型性能。适合本仓库的检查：
+
+| 只读任务 | 可核验的结果 |
+|---|---|
+| 解释当前 iEDA 使用哪个 core | 分别核对父仓库 gitlink 和子模块 HEAD，不拿独立克隆代替 |
+| 从 Superblue12 样本复算耗时比 | 找到报告对应批次，用同轮原生 DEF 做分母，不混入带探针专项 |
+| 只讨论提高 Appender 阈值 | 区分 Flush 和事务提交，说明怎么验证，不修改代码或启动跑分 |
 
 ## 1. 推荐部署方式
 
@@ -187,38 +198,27 @@ pnpm ignored-builds
 
 `pnpm ignored-builds` 期望输出没有剩余 ignored builds。
 
-## 7. 将 plugin skills 挂载给 Codex
+## 7. 将可选技能挂载给 Codex
 
-Codex 官方 skill 搜索位置包括：
+**受管环境不要重复挂载。** 以管理仓库的 `config/skill-policy.json` 为准。Understand-Anything 系列为手动调用；模型切换、技能可见、文档示例都不是调用授权。不要用上游技能覆盖受管版本。
 
-- repo scope：`$REPO_ROOT/.agents/skills`
-- user scope：`$HOME/.agents/skills`
-- admin scope：`/etc/codex/skills`
-
-当前本机 Codex 会话也会读取 `~/.codex/skills`。为了兼容 CLI、IDE 和当前
-本地环境，建议两个位置都挂 symlink。
+以下仅用于未受管且已决定安装插件的用户。只挂载需要的技能，不覆盖现有目录或链接。例如：
 
 ```bash
 set -euo pipefail
 
 UA_PLUGIN="$HOME/proj/agent/plugins/Understand-Anything/understand-anything-plugin"
 
-mkdir -p "$HOME/.agents/skills" "$HOME/.codex/skills"
-
-for d in "$UA_PLUGIN"/skills/*; do
-  name="$(basename "$d")"
-  ln -sfn "$d" "$HOME/.agents/skills/$name"
-  ln -sfn "$d" "$HOME/.codex/skills/$name"
-done
-
-ln -sfn "$UA_PLUGIN" "$HOME/.understand-anything-plugin"
+test -f "$UA_PLUGIN/skills/understand/SKILL.md"
+mkdir -p "$HOME/.agents/skills"
+ln -sT "$UA_PLUGIN/skills/understand" "$HOME/.agents/skills/understand"
+ln -sT "$UA_PLUGIN" "$HOME/.understand-anything-plugin"
 ```
 
 验证：
 
 ```bash
 ls -ld ~/.agents/skills/understand
-ls -ld ~/.codex/skills/understand
 ls -ld ~/.understand-anything-plugin
 ```
 
@@ -226,10 +226,10 @@ ls -ld ~/.understand-anything-plugin
 
 ## 8. 使用 Understand-Anything
 
-在 Codex 中可以显式调用：
+在 Codex 中按当前已安装的名称显式调用，例如：
 
 ```text
-use $understand-anything:understand at `/home/<user>/proj/agent/plugins/Understand-Anything/understand-anything-plugin/skills/understand/SKILL.md` to analyze `/path/to/project` with `--language zh`
+使用 $understand 分析 /path/to/project，输出语言为中文。
 ```
 
 如果 slash command 已被识别，也可以直接：
@@ -268,7 +268,7 @@ test/
 /understand-diff
 ```
 
-## 9. EDADB 当前本机成功案例
+## 9. EDADB 历史插件示例（不代表 GPT-6.3 验收）
 
 本机已成功分析：
 
@@ -401,13 +401,7 @@ ls -ld ~/.agents/skills/understand
 ls -ld ~/.codex/skills/understand
 ```
 
-然后重启 VS Code/Codex 会话。
-
-也可以用显式 skill 路径调用：
-
-```text
-use $understand-anything:understand at `/absolute/path/to/understand-anything-plugin/skills/understand/SKILL.md` to analyze `/path/to/project` with `--language zh`
-```
+两个目录是可能的来源，不要求同时存在。核对已安装的名称和调用权限后，新开 Codex 会话；受管环境缺失时检查同步策略。
 
 ### dashboard 无法启动
 
@@ -428,14 +422,7 @@ pnpm --filter @understand-anything/dashboard build
 
 ## 12. 官方依据
 
-本文中的 Codex 行为基于 OpenAI Codex manual 中以下结论：
-
-- Codex IDE extension 可在 VS Code 中使用 Codex，并与 Codex CLI 共享配置。
-- Codex IDE extension 支持 Command Palette 命令和 slash commands。
-- Skills 是可复用 workflow，Codex 会按 `SKILL.md` 的 `name` / `description`
-  自动或显式触发。
-- Codex 会扫描 `$HOME/.agents/skills` 等 skill 目录，并支持 symlink。
-- Plugins 是 skills、apps、MCP server 的可安装分发单元；本地 plugin 可以通过
-  marketplace 或直接 skill symlink 方式使用。
-- Windows 上可以原生运行 Codex，也可以通过 WSL2 运行；当工程和工具链在 Linux
-  中时，推荐用 VS Code Remote WSL 打开工程。
+- [GPT-6.3 Astra 指南](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.3-astra)：保留实际依赖的约定，明确验收方法和自主决策范围；受阻时尝试等价方案。
+- [Codex 模型选择](https://learn.chatgpt.com/docs/models) · [AGENTS.md 发现规则](https://learn.chatgpt.com/docs/agent-configuration/agents-md)：会话模型、配置与项目指令是不同层次。
+- [Codex 最佳实践](https://learn.chatgpt.com/guides/best-practices) · [Astra 的指令和技能维护建议](https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra)：常驻规则保持简短，任务细节按需读取。
+- [技能机制](https://learn.chatgpt.com/docs/build-skills)：可发现性不等于本机允许自动调用。

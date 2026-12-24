@@ -2,11 +2,13 @@
 
 **基线**：`milestone/ieda-ispd19-test10-results-v1`。沿用 Superblue12 v3 的 iEDA 生产代码和 EDADB `95e5083`；向量取值仅用于独立诊断，未用于完整读。
 
-## 数据集与原生 iEDA 对照
+## 1 数据集与原生 iEDA 对照
 
-[ISPD 2019 test10](https://www.ispd.cc/contests/19/) 是一个 **32 nm 四核设计**，包含 16 个存储块，使用 9 层金属布线。本次选用竞赛冠军 Dr. CU 提交的 `15.t10.def`，这是初始详细布线结果，不是未布线的竞赛输入，也不是已通过 DRC 签核的设计。
+**结论：** test10 有 99.98% 的普通网带布线，可测量 SB12 布局数据未覆盖的普通网布线读写成本。
 
-**与 [Superblue12](superblue12-layers.md) 的主要区别是普通信号网带有实际布线。** SB12 的 `floorplan.def` 没有普通网布线；test10 的 895,253 条普通网中，895,075 条带布线（99.98%），平均每条已布线网有约 34 个 Segment。因此本次能测到恢复和保存线段、坐标点、过孔引用的成本。
+[ISPD 2019 test10](https://www.ispd.cc/contests/19/) 是一个 **32 nm 四核设计**，包含 16 个存储块，使用 9 层金属布线。本次选用竞赛冠军 Dr. CU 提交的 `15.t10.def`，这是初始详细布线结果，不是未布线的竞赛输入，也不是已通过 DRC 签核的设计。[与 SB12 对照：设计阶段、布线覆盖率和嵌套深度](datasets.md)
+
+与 [Superblue12](superblue12-layers.md) 不同，test10 的 895,253 条普通网中，895,075 条带布线，平均每条已布线网有约 34 个 Segment。
 
 | 设计特征 | [实际文件统计](results/ispd19-test10-layers/def-counts.txt) |
 |---|---|
@@ -15,9 +17,11 @@
 | 普通网 | 30,315,719 个 Segment，含 4,047,247 个矩形（RECT）；12,617,530 个过孔引用 |
 | 特殊网 | 2 条，合计 4,008 个 Segment |
 
-### 一条网在关系库中如何存储？
+### 1.1 一条网在关系库中如何存储？
 
-一条普通 Net 可以有多条 Wire；每条 Wire 包含多个 Segment；每个 Segment 再关联 Point 和 ViaRef。以[首轮 SQLite 库的 41 张表](results/ispd19-test10-layers/sqlite-tables.tsv)为例，**普通网的布线子表占全库行数的 93.83%、字段值数的 94.50%**。
+**结论：** 普通网的布线子表占 SQLite 全库行数的 93.83%、字段值数的 94.50%。
+
+一条普通 Net 可以有多条 Wire；每条 Wire 包含多个 Segment；每个 Segment 再关联 Point 和 ViaRef。下表统计[首轮 SQLite 库的 41 张表](results/ispd19-test10-layers/sqlite-tables.tsv)。
 
 | 普通 Net 的布线子表 | 行数 | 每行列数 | 字段值数（含外键和 NULL） |
 |---|---:|---:|---:|
@@ -29,9 +33,13 @@
 | **布线子表合计** | **87,794,985** | — | **707,769,149** |
 | 全库（含上述子表） | 93,571,082 | — | 748,963,061 |
 
-### 完整设计与原生 DEF 对照
+<a id="sec-1-2" name="sec-1-2"></a>
 
-**五台机器各跑一组完整对照，五组均为原生 DEF 最快、SQLite 其次、DuckDB 第三。** 表内为[五组中位数](results/ispd19-test10-layers/paired/stages.tsv)。读／文本、写／文本分别以同机原生 `def_init`、`def_save` 为分母，越小越快。
+### 1.2 完整设计与原生 DEF 对照
+
+**结论：** 五台机器的完整读写排名一致：原生 DEF 最快，SQLite 其次，DuckDB 最慢。
+
+表内为[完整命令 M1](timing-methods.md#m1) 的[五组中位数](results/ispd19-test10-layers/paired/stages.tsv)。读／文本、写／文本分别以同机原生 `def_init`、`def_save` 为分母，越小越快。
 
 | 实现 | 完整读 | 读／文本 | 完整写 | 写／文本 | 输出文件 | 读／写进程峰值 RSS |
 |---|---:|---:|---:|---:|---:|---:|
@@ -41,40 +49,54 @@
 
 按同机比值，DuckDB 比 SQLite **读慢 8.43%、写慢 46.88%**。读差距主要在普通 Net 恢复；写差距分布在对象写入和事务提交。五组文本写入范围 24.55–33.45 s，耗时比受分母波动影响。
 
-## 计时方法
+### 1.3 计时方法
 
-- **配置**：[cherry05、09、10、11、12](results/ispd19-test10-layers/paired/hosts.tsv)，Xeon E5-2650 v3，约 126 GiB 内存，本地 ext4。沿用 [SB12 Release](superblue12.md) 和 core `95e5083`，不改 PK/FK、事务或同步配置。各机先跑原生 DEF，09、11 先测 DuckDB，其余先测 SQLite，每机串行。不是在同一台机器重复五次。
-- **边界**：[Tcl](physical_roundtrip.tcl#L1) 记录完整命令，[C++ 计时器](../../idb/edadb_stage_timing.h#L15)记录阶段耗时。LEF 预先加载。写新库后用新进程重读，不清系统缓存。RSS 覆盖整个进程，包含准备和校验。
+**结论：** 五台机器导出的 20 份 DEF 逐字节一致。
+
+沿用[统一计时方法 M1–M8](timing-methods.md)。以下是 test10 的运行配置与统计口径，示例文档中的 SB12 耗时不参与计算。
+
+- **配置**：[cherry05、09、10、11、12](results/ispd19-test10-layers/paired/hosts.tsv)，Xeon E5-2650 v3，约 126 GiB 内存，本地 ext4。沿用 [SB12 Release](superblue12.md#superblue12-本批实验配置) 和 core `95e5083`，不改 PK/FK、事务或同步配置。各机先跑原生 DEF，09、11 先测 DuckDB，其余先测 SQLite，每机串行。不是在同一台机器重复五次。
+- **边界**：[M1](timing-methods.md#m1) 用 Tcl 计完整命令，[M2](timing-methods.md#m2) 用 C++ 计各阶段。LEF 预先加载。写新库后用新进程重读，不清系统缓存。RSS 覆盖整个进程，包含准备和校验。
 - **统计**：阶段占比 = 阶段耗时 ÷ 同次同后端完整读或写耗时。时间、差值、比值、占比各自逐机计算再取中位数，因此中位数不能直接相加或相除。独立探针不计入主对照，cherry13 的[前期单轮](results/ispd19-test10-layers/round1.tsv)和本次分发数据时的复核也不并入。
-- **校验**：[30 个进程均正常退出](results/ispd19-test10-layers/paired/checks.tsv)。每台的原生导出、原生重读导出、SQLite 和 DuckDB 重开导出均逐字节一致，20 份 DEF 的 SHA-256 相同。[竞赛原件与原生输出](results/ispd19-test10-layers/def-counts.txt)排版不同，实例、网络和布线计数一致。
+- **校验**：[30 个进程均正常退出](results/ispd19-test10-layers/paired/checks.tsv)。每台对比原生导出、原生重读导出、SQLite 和 DuckDB 重开导出的 SHA-256。[竞赛原件与原生输出](results/ispd19-test10-layers/def-counts.txt)排版不同，实例、网络和布线计数一致。
 
-## 读取
+<a id="sec-2" name="sec-2"></a>
+
+## 2 读取
+
+**结论：** 查询和恢复 15 类对象占两库完整读取时间的 96% 以上。
 
 原生 `def_init` 读取布线 DEF 用时 **111.36 s**。数据库在新进程中执行 `edadb_read`，包括 iEDA 后处理，不计验证用的 DEF 导出。
 
-| 执行顺序 | SQLite Ordered | DuckDB Ordered，1 线程 |
+| 读取阶段 [M2](timing-methods.md#m2) | SQLite Ordered | DuckDB Ordered，1 线程 |
 |---|---:|---:|
 | 1. 开库、配置、注册表映射 | 0.35 ms（<0.01%） | 48.53 ms（0.02%） |
 | **2. 查询、填充 Shadow、恢复 15 类 iDB 对象** | **221.04 s（96.37%）** | **239.59 s（96.58%）** |
 | 3. iEDA 其余工作，含 buildNet、buildBus、log | 8.33 s（3.63%） | 8.45 s（3.40%） |
-| **完整读** | **229.37 s（100%）** | **247.99 s（100%）** |
+| **完整读** [M1](timing-methods.md#m1) | **229.37 s（100%）** | **247.99 s（100%）** |
 
-### 第 2 步：哪些对象恢复最慢？
+<a id="sec-2-1" name="sec-2-1"></a>
 
-| 读取对象（含子表） | SQLite | DuckDB |
+### 2.1 按对象拆分读取时间
+
+**结论：** 普通 Net 恢复占 DuckDB 与 SQLite 完整读取耗时差额的 93.54%。
+
+| 读取对象（含子表） [M2](timing-methods.md#m2) | SQLite | DuckDB |
 |---|---:|---:|
 | **普通 Net** | **203.72 s（88.87%）** | **221.73 s（89.40%）** |
 | Instance | 15.01 s（6.58%） | 15.92 s（6.41%） |
 | 其余 13 类合计 | 1.98 s（0.86%） | 2.01 s（0.81%） |
 
-**读性能分析：差距集中在普通 Net，而不是开库。**
-
 - **对比文本**：SQLite、DuckDB 分别多用 **117.35 s、136.63 s**。若只改普通 Net，要追平文本，Net 恢复耗时分别需降低 **57.6%、61.6%**（读差额 ÷ 本库 Net 耗时）。
 - **两库对比**：DuckDB 多用 **19.28 s**，其中[普通 Net 恢复](../../../manager/builder/def_builder/def_read_edadb.cpp#L851)多用 **18.04 s（占差额 93.54%）**。这个时间包含查询、取值、父子匹配和 iDB 对象组装。
 
-### 第 2 步：先恢复 Shadow，还是挂接到 iDB 更耗时？
+<a id="sec-2-2" name="sec-2-2"></a>
 
-在 cherry04、07、08 上，使用[同一对数据库快照](results/ispd19-test10-layers/paired/db.sha256)，[分别计时](build_sb12_probe.py#L47)普通 Net 的三个阶段。括号以[各机同后端完整读](results/ispd19-test10-layers/paired/idb-read.tsv)为分母，再取中位数，不与主对照相加。
+### 2.2 普通 Net 恢复
+
+**结论：** 读取并填充普通 Net 的 Shadow 占两库完整读取时间的约 78%，而根对象排序只占 0.04%。
+
+在 cherry04、07、08 上，使用[同一对数据库快照](results/ispd19-test10-layers/paired/db.sha256)，按 [M3](timing-methods.md#m3) 分别计时普通 Net 的三个阶段。括号以[各机同后端完整读](results/ispd19-test10-layers/paired/idb-read.tsv)为分母，再取中位数，不与主对照相加。
 
 | 普通 Net 的恢复顺序 | SQLite | DuckDB |
 |---|---:|---:|
@@ -83,46 +105,56 @@
 | 从 Shadow 创建 iDB 对象、挂接引脚和布线 | 24.41 s（10.65%） | 28.11 s（11.19%） |
 | 本组完整读，含其余对象和后处理 | 229.24 s | 248.54 s |
 
-**根对象排序不是瓶颈。** 三组同机差值中位数：DuckDB 完整读多 20.75 s，其中普通 Net 填充 Shadow 多 15.49 s，组装多 3.69 s。这里的根排序不含数据库的 `ORDER BY`。
+三组同机差值中位数：DuckDB 完整读多 20.75 s，其中普通 Net 填充 Shadow 多 15.49 s，组装多 3.69 s。这里的根排序不含数据库的 `ORDER BY`。
 
 [额外样本](results/ispd19-test10-layers/paired/read-checks.tsv)：cherry06 两次读取的 GNU time 文件系统输入计数均超过 140 万，另三台为 8–120。该机 SQLite / DuckDB 读为 584.60 / 303.35 s，DEF 校验通过，但[后续顺序读文件](results/ispd19-test10-layers/paired/cherry06-db-read.tsv)仍有物理读盘，缓存条件不同，单列保留，不计入上述三组。
 
-### 第 2 步：查询、取值与组装分别花多久？
+<a id="sec-2-3" name="sec-2-3"></a>
 
-cherry14 上[独立诊断](results/ispd19-test10-layers/paired/diagnostic.tsv)，SQLite、DuckDB 完整读分别为 **260.26 s、257.36 s**。覆盖全部对象，不与上表相加。[探针](build_sb12_probe.py#L84)直接计时 DuckDB 的 `Execute`、`Fetch`，其余按采样比例估计。探针有额外开销，不用这组数据判断两库快慢。
+### 2.3 读取操作拆分
+
+**结论：** 单次诊断中，SQLite 读操作里最耗时的是 `step`，DuckDB 则是取列和父键比较。
+
+cherry14 上[独立诊断](results/ispd19-test10-layers/paired/diagnostic.tsv)，SQLite、DuckDB 完整读分别为 **260.26 s、257.36 s**。覆盖全部对象，不与上表相加。DuckDB 的 `Execute`、`Fetch` 逐次计时 [M7](timing-methods.md#m7)，其余按采样比例估计 [M6](timing-methods.md#m6)。探针有额外开销，不用这组数据判断两库快慢。
 
 | 读取操作 | SQLite | DuckDB |
 |---|---:|---:|
 | 执行并取回结果（SQLite `step`；DuckDB `Execute + Fetch`） | **97.30 s（37.39%）** | 54.37 s（21.13%） |
-| 取列接口，DuckDB 还包含父键比较 | 27.28 s（10.48%） | **99.62 s（38.71%）** |
+| 取列 `Column`，DuckDB 还包含父键比较 | [27.28 s](results/ispd19-test10-layers/paired/diagnostic.tsv#L142)（10.48%） | **[99.62 s](results/ispd19-test10-layers/paired/diagnostic.tsv#L20)（38.71%）** |
 | EDADB core 遍历等 | 79.02 s（30.36%） | 43.81 s（17.02%） |
 | iEDA adapter 排序、组装等 | 47.54 s（18.27%） | 50.01 s（19.43%） |
-
-**为什么只执行 36 条 SELECT，读取仍然很慢？**
 
 - **查询少，行数没少。** Point、Segment 各查一次，但合计有 7,428 万行，占全库行数的 **79.39%**。DuckDB 的 36 次 `Execute` 共 50.37 s，其中这两条查询用 **41.17 s（81.74%）**；取回所有结果块另用 4.00 s。
 - **拿到结果块，还没得到 iDB 对象。** DuckDB 仍要[逐格取值、判空、转换类型和比较父键](../../core/include/edadb/backend/duckdb/DbStatement4Duckdb.h#L148)，因此不能把取列项全算作 `GetValue`。两库的探针覆盖范围不同，以下用相同字段和摘要单独验证取值成本。
 
-### 只测数据库读取，不生成 Shadow
+<a id="sec-2-4" name="sec-2-4"></a>
 
-在同三台机器上，分别重放 [SQLite](results/ispd19-test10-layers/paired/sqlite.sql) 和 [DuckDB](results/ispd19-test10-layers/paired/duckdb.sql) 的 36 条查询。每行是一个独立实验，不相加。括号内为[本项时间](results/ispd19-test10-layers/paired/db-read.tsv) ÷ 同机同后端的完整诊断读，逐机计算后取中位数。读取进程的 `read_bytes` 均为 0，反映热缓存，不是物理磁盘带宽。
+### 2.4 不生成 Shadow 的数据库读取
 
-| [读取到哪一步停止](sb12_db_read.cpp#L117) | SQLite | DuckDB |
+**结论：** 独立重放 SQL 时，DuckDB 按行取值略快于 SQLite，按列取值相对自身按行取值的加速比为 2.19×。
+
+在 cherry04、07、08 上，按 [M4](timing-methods.md#m4) 分别重放 [SQLite](results/ispd19-test10-layers/paired/sqlite.sql) 和 [DuckDB](results/ispd19-test10-layers/paired/duckdb.sql) 的 36 条查询。每行是一个独立实验，不相加。括号内为[本项时间](results/ispd19-test10-layers/paired/db-read.tsv) ÷ [同机同后端的完整诊断读](results/ispd19-test10-layers/paired/idb-read.tsv)，逐机计算后取中位数。读取进程的 `read_bytes` 均为 0，反映热缓存，不是物理磁盘带宽。
+
+| [读取到哪一步停止](sb12_db_read.cpp#L278) | [SQLite](sb12_db_read.cpp#L171) | [DuckDB](sb12_db_read.cpp#L142) |
 |---|---:|---:|
 | 仅将数据库文件顺序读入缓冲区，不执行 SQL | 1.07 s（0.47%） | 0.65 s（0.26%） |
 | 执行查询，取完所有行或结果块，不取字段（`step` / `Fetch`） | 84.03 s（37.00%） | 51.81 s（20.87%） |
 | **按行**取出、校验全部字段（`sqlite3_column_*` / `GetValue`） | **124.695 s（54.54%）** | **121.31 s（48.81%）** |
 | **按列**读取每个结果块的类型化数组并校验 | 未测 | **55.57 s（22.36%）** |
 
-**DuckDB 在纯查询取值时并不比 SQLite 慢，恢复完整对象时才落后。** 以同机「取值校验 − 只取行或块」除以字段数，SQLite 按行、DuckDB 按行、DuckDB 按列分别增加 **54.3、93.1、5.2 ns/值**。DuckDB 取完结果块较快，但逐格取值抵消了大部分优势。按列取值的同机加速比中位数为 **2.19×**（各机按行时间 ÷ 按列时间）；这里不做父子匹配和对象组装。
+以同机「取值校验 − 只取行或块」除以字段数，SQLite 按行、DuckDB 按行、DuckDB 按列分别增加 **54.3、93.1、5.2 ns/值**。DuckDB 取完结果块较快，但逐格取值抵消了大部分优势。加速比按各机 DuckDB 按行时间 ÷ 按列时间取中位数，不含父子匹配和对象组装。
 
 **SQLite 排序。** 在同一快照用 SQLite 3.37.2 [检查查询计划](results/ispd19-test10-layers/paired/sqlite-plan.tsv)：Segment 按主键索引扫描；Point、ViaRef 用父键索引后，仍需临时 B 树完成组内排序。未单独计时排序。
 
 **DuckDB 执行 SQL。** cherry15 用 1 线程[重放实际 36 条 SELECT](results/ispd19-test10-layers/paired/queries.tsv)，返回 93,571,096 行、748,963,075 个值。比写入多 14 行：额外取 12 个 Via 和 2 个 SpecialNet 的名字以恢复交付顺序。[逐条查询延迟](results/ispd19-test10-layers/paired/operators.tsv)去重后合计 **50.78 s**；其中 Segment 19.68 s、Point 21.66 s，两者占 **81.40%**。这是独立重放，不计入整库读的阶段加总。
 
-### DuckDB：换遍历顺序，还是换取值接口？
+<a id="sec-2-5" name="sec-2-5"></a>
 
-在 cherry15 对[同一批 DataChunk](sb12_chunk/check.cpp#L138)轮换四种读法，只计字段提取与校验，不计 SQL、Fetch、Shadow 和 iDB 组装。[三轮](results/ispd19-test10-layers/paired/chunk-read.txt)每轮 45,707 个结果块，均为平坦向量，四种读法的字段摘要一致。
+### 2.5 DuckDB 块内取值对照
+
+**结论：** DuckDB 块内取值时，保持逐行遍历、改用列向量的加速比为 10.19×，只改遍历顺序为 1.10×。
+
+在 cherry15 按 [M5](timing-methods.md#m5) 对[同一批 DataChunk](sb12_chunk/check.cpp#L197) 轮换四种读法，只计字段提取与校验，不计 SQL、Fetch、Shadow 和 iDB 组装。[三轮](results/ispd19-test10-layers/paired/chunk-read.txt)每轮 45,707 个结果块，均为平坦向量，四种读法的字段摘要一致。
 
 | 取值接口 | 遍历顺序 | 取值中位数 | 每值均摊 | 相对逐行标量加速 |
 |---|---|---:|---:|---:|
@@ -131,39 +163,47 @@ cherry14 上[独立诊断](results/ispd19-test10-layers/paired/diagnostic.tsv)�
 | 直接读取列向量 | 逐行 | 7.07 s | 9.44 ns | 10.19× |
 | 直接读取列向量 | 逐列 | **3.92 s** | **5.23 ns** | **18.41×** |
 
-**主要差别来自取值接口。** 保持逐行遍历，仅将逐格构造 `Value` 换为按列取得类型化数组、按行检查有效位，取值校验就快了 10.19×。只换循环顺序仍调用 `GetValue`，仅快 1.10×。加速比逐轮计算后取中位数，**不是完整 `edadb_read` 的加速比**。
+加速比逐轮计算后取中位数，**不是完整 `edadb_read` 的加速比**。
 
-## 写入
+<a id="sec-3" name="sec-3"></a>
+
+## 3 写入
+
+**结论：** 两库最耗时的阶段都是写对象，但提交占 DuckDB 与 SQLite 完整写入耗时差额的 58.10%。
 
 原生 `def_save` 写出 DEF 用时 **28.42 s**，没有追加显式 `fsync`。数据库 `edadb_write` 从[开新库、建表](../../idb/edadb_idb_init.cpp#L143)计至[提交设计事务](../../../manager/builder/def_builder/def_write_edadb.cpp#L140)并返回。不计准备 iDB 的 DEF 导入和进程退出时关库。两者比较的是命令耗时，不是同等持久性下的磁盘吞吐量。
 
-| 执行顺序 | SQLite | DuckDB Appender v2，1 线程 |
+| 写入阶段 [M2](timing-methods.md#m2) | SQLite | DuckDB Appender v2，1 线程 |
 |---|---:|---:|
 | 1. 开库与配置 | 0.20 ms（<0.01%） | 69.77 ms（0.01%） |
 | 2. 建表、创建约束并提交 | 89.46 ms（0.02%） | 66.82 ms（0.01%） |
 | 3. 开始设计事务 | 0.012 ms（<0.01%） | 0.176 ms（<0.01%） |
 | **4. 15 类对象转换、写入和尾批刷新** | **494.13 s（95.50%）** | **590.74 s（77.99%）** |
 | **5. 提交设计事务** | **23.31 s（4.48%）** | **167.52 s（22.00%）** |
-| **完整写** | **518.23 s（100%）** | **760.21 s（100%）** |
-
-**写性能分析：相对文本，主要慢在写对象；两库之间，提交贡献了更大的差额。**
+| **完整写** [M1](timing-methods.md#m1) | **518.23 s（100%）** | **760.21 s（100%）** |
 
 - **对比文本**：只看第 4 步，不计开库、建表和最终提交，SQLite、DuckDB 仍分别是完整 `def_save` 的 **17.21×、20.98×**。仅缩短提交时间无法追平文本。
 - **两库对比**：五台均为 DuckDB 较慢。逐机相减再取中位数，完整写多 **239.09 s**，其中对象写入多 **96.61 s（占差额 41.89%）**、提交多 **143.33 s（58.10%）**。DuckDB 的文件更小，但写入并不更快。
 
-### 第 4 步：哪些对象写入最慢？
+<a id="sec-3-1" name="sec-3-1"></a>
 
-| 写入对象（含子表） | SQLite | DuckDB |
+### 3.1 按对象拆分写入时间
+
+**结论：** DuckDB 比 SQLite 写普通 Net 多用 97.41 s，写 Instance 反而少用 0.85 s。
+
+| 写入对象（含子表） [M2](timing-methods.md#m2) | SQLite | DuckDB |
 |---|---:|---:|
 | **普通 Net** | **489.99 s（94.70%）** | **587.40 s（77.55%）** |
 | Instance | 4.12 s（0.79%） | 3.25 s（0.43%） |
 | 其余 13 类合计 | 75.83 ms（0.01%） | 113.70 ms（0.02%） |
 
-DuckDB 写普通 Net 多用 **97.41 s**，写 Instance 反而少用 **0.85 s**。第 4 步的差距主要来自布线网络，不是所有对象都更慢。
+<a id="sec-3-2" name="sec-3-2"></a>
 
-### 第 4 步：从 iDB 对象到数据库，时间花在哪里？
+### 3.2 写入操作拆分
 
-[cherry14 独立诊断](results/ispd19-test10-layers/paired/diagnostic.tsv)完整写：SQLite **650.32 s**，DuckDB **900.80 s**。按操作拆分第 4 步，不与按对象计时相加。非空 `Flush` 直接计时，其余按采样比例估计。
+**结论：** 单次诊断中，SQLite 的 `step` 占完整写入时间的 78.28%，DuckDB 的非空 `Flush` 占 67.85%。
+
+[cherry14 独立诊断](results/ispd19-test10-layers/paired/diagnostic.tsv)完整写：SQLite **650.32 s**，DuckDB **900.80 s**。按操作拆分第 4 步，不与按对象计时相加。非空 `Flush` 直接计时 [M7](timing-methods.md#m7)，其余按采样比例估计 [M6](timing-methods.md#m6)。
 
 | 写入操作 | SQLite | DuckDB |
 |---|---:|---:|
@@ -175,7 +215,7 @@ DuckDB 写普通 Net 多用 **97.41 s**，写 Instance 反而少用 **0.85 s**�
 
 两库均写入 93,571,082 行、748,963,061 个值。字段传入分摊 **59.4 / 67.7 ns 每值**（SQLite / DuckDB）。SQLite 执行 93,571,082 次 `step`，均摊 **5.44 µs/行**；DuckDB 非空刷新 272,102 次，均摊 **6.53 µs/行**。调用次数减少并不代表插入、维护索引与检查约束的工作消失。
 
-**为什么 Appender 已批写，仍有 27 万次非空刷新？** [Appender v2](../../core/include/edadb/backend/duckdb/DbAppendBatch.h#L59) 的 2,048 行是同组所有表的合计，不是每表各攒 2,048 行。达到阈值或整组结束时，EDADB 按父表到子表的顺序逐表调用 `Flush`，一次触发可能产生多次非空刷新。它把行交给 DuckDB，不是提交事务。
+**为什么 Appender 已批写，仍有 27 万次非空刷新？** [Appender v2](../../core/include/edadb/backend/duckdb/DbAppendBatch.h#L81) 的 2,048 行是同组所有表的合计，不是每表各攒 2,048 行。达到阈值或整组结束时，EDADB 按父表到子表的顺序[逐表调用 `Flush`](../../core/include/edadb/backend/duckdb/DbAppendBatch.h#L59)，一次触发可能产生多次非空刷新。它把行交给 DuckDB，不是提交事务。
 
 | 普通网相关表 | 非空刷新次数 | 平均行数／次 | 刷新总耗时 | 分摊耗时／行 |
 |---|---:|---:|---:|---:|
@@ -187,11 +227,15 @@ DuckDB 写普通 Net 多用 **97.41 s**，写 Instance 反而少用 **0.85 s**�
 
 按相同 PK/FK 映射的[各表行数](results/ispd19-test10-layers/sqlite-tables.tsv)和 [DuckDB 非空刷新计时](results/ispd19-test10-layers/paired/diagnostic.tsv)计算。**Point 和 Segment 占非空刷新耗时的 65.18%；Net 和 Wire 平均每次只写约 20 行，每行分摊开销更高。** 各表的列和约束不同，不能据此推算增大批次的收益。45,071 次空刷新合计仅 11.83 ms。
 
-### 第 5 步：提交时间都花在磁盘同步上吗？
+<a id="sec-3-3" name="sec-3-3"></a>
 
-**DuckDB 不是。** 同次诊断中，非空刷新与设计 `COMMIT` 共占完整写的 **88.60%**。其中提交用时 **186.95 s（20.75%）**，全写进程 5 次 `fsync` 合计 22.05 s，即使全部发生在提交期间，也最多解释提交耗时的 **11.80%**。SQLite 提交 28.73 s，全进程同步 28.92 s，二者计时范围不同。没有单独测量编码和索引维护，不能确定其各自占比。
+### 3.3 提交与文件同步
 
-## 复现
+**结论：** 即使把整个写进程的同步时间都算在提交内，也只能解释 DuckDB 提交耗时的 11.80%。
+
+在 cherry14 的单次诊断中，非空刷新与设计 `COMMIT` 共占完整写的 **88.60%**。其中提交用时 **186.95 s（20.75%）**，按 [M8](timing-methods.md#m8) 跟踪[整个写进程的 5 次同步](results/ispd19-test10-layers/paired/diagnostic.tsv#L123)合计 22.05 s。SQLite 提交 28.73 s，[全进程同步](results/ispd19-test10-layers/paired/diagnostic.tsv#L175) 28.92 s，二者计时范围不同。没有单独测量编码和索引维护，不能确定其各自占比。
+
+## 4 复现
 
 - 五台正式节点的临时目录均为 `/tmp/test10-pairs.HMlOXEU8-fleet`。输入在 `input/`；原生输出 `input/1/native.def`，数据库 `input/1/sqlite.db`、`input/1/duckdb.db`，重开导出 `input/1/{sqlite,duckdb}.def`。归档不含大文件，见[运行文件指纹](results/ispd19-test10-layers/paired/manifest.sha256)。
 - [Tcl](physical_roundtrip.tcl#L8) 通过 `tech_lef_init` 一次加载合并 LEF，读到 18 层和 71 个单元 master，不再单独加载 `cells.lef`。iEDA 提示未处理 `LEF58_CORNERSPACING`；本实验验证设计读写，不验证工艺规则完整性。

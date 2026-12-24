@@ -1,6 +1,17 @@
 # Superblue12：原生 DEF、SQLite 与 DuckDB 读写对比
 
-## 本次汇报：Superblue12 最新五轮
+## TODO: 20261214
+1. 分析各部分的性能开销：a. db backend 的真实的执行时间 和 adapter 的时间：这两部分的开销和占比。
+2. duckdb 内部执行sql的时间分析？
+3. duckdb interface bin转化为text or bin？
+4. write 过程具体操作的每一步骤的时间消耗？
+5. 读的性能和磁盘的带宽有差异：有些和假设不一致的地方
+6. 再找一个 instance + size 相近的数据集进行测试
+7. 进一步加速的方式：1. 多线程？2. tbd
+
+## Superblue12 五轮基线（历史批次 20261210）
+
+此页保留原始实验和加载方式。**对照原程序与消融版，请看[同轮复测 §2.7](superblue12-layers.md#sec-2-7)**。这里的程序未绑核，不能把下表和另一批消融计时直接相减。
 
 **原生 DEF 五轮读写均最快，SQLite 次之，DuckDB 第三。** 测试使用真实的 Superblue12 布局设计，输入 DEF 为 **155.14 MB**，含 1,287,037 个实例、1,293,413 条普通网。两种数据库均使用 PK/FK 关系表。
 

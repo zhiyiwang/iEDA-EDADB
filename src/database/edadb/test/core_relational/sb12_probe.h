@@ -17,7 +17,7 @@ alignas(64) inline std::atomic<Stage> active{Outside};
 alignas(64) inline std::atomic<bool> done{false};
 alignas(64) inline uint64_t hits[Count]{};
 alignas(64) inline uint64_t calls[Count]{};
-
+#ifndef SB12_DIRECT
 struct Scope {
     Stage previous;
     explicit Scope(Stage next) : previous(active.load(std::memory_order_relaxed)) {
@@ -62,4 +62,37 @@ struct Timer {
         std::fprintf(stderr, "SB_TIME\t%s\t%ld\t%s\n", label, static_cast<long>(elapsed), detail);
     }
 };
+#else
+inline Clock::duration exclusive[Count]{};
+
+struct Scope {
+    static inline Scope* current = nullptr;
+    Scope* parent = current;
+    Stage stage;
+    Clock::duration children{};
+    Clock::time_point start;
+
+    explicit Scope(Stage next) : stage(next) {
+        current = this;
+        ++calls[stage];
+        start = Clock::now();
+    }
+
+    ~Scope() {
+        const auto elapsed = Clock::now() - start;
+        exclusive[stage] += elapsed - children;
+        if (parent) parent->children += elapsed;
+        current = parent;
+    }
+};
+
+struct DirectReport {
+    ~DirectReport() {
+        for (int index = Adapter; index < Count; ++index) {
+            const auto ns = std::chrono::duration_cast<std::chrono::nanoseconds>(exclusive[index]).count();
+            std::fprintf(stderr, "SB_DIRECT\t%s\t%ld\t%lu\n", names[index], static_cast<long>(ns), calls[index]);
+        }
+    }
+};
+#endif
 }

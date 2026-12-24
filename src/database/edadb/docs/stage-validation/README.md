@@ -109,13 +109,14 @@ Fixtures are small for causal isolation, not as substitutes for real designs. Ea
 
 ### Bug-Proof Protocol
 
-Before changing production code, the validation uses the grilling workflow:
+For a suspected stage regression, establish the failure boundary from evidence.
+The checks below do not require a particular agent skill:
 
 1. Establish whether native controls are stable under the same input, configuration, threads, and revision.
 2. Require native and EDADB pre-tool state to match before attributing any post-tool difference to the adapter.
 3. Locate the first divergent consumer or derived state, then reduce it to a legal minimal fixture when possible.
 4. Trace the full object lifecycle and derive the expected count/value change from source instead of guessing from the final DEF.
-5. Commit only a complete local adapter fix with a failing-before/passing-after oracle. Native
+5. Verify a local adapter fix with a failing-before/passing-after oracle. Native
    iEDA defects remain documented/reproducible boundaries and are fixed upstream, not here.
 
 ## Historical Sky130 Diagnostic Results
