@@ -1,4 +1,4 @@
-"""Run original SB12 round trips and all read stops on each freshly written database."""
+"""Run original round trips and all read stops on each freshly written database."""
 import argparse
 import csv
 import os
@@ -9,6 +9,7 @@ import tempfile
 from time import strftime
 from types import SimpleNamespace
 
+from paired_dataset import INPUT_FILES, INPUTS, INSTANCES, IO, NATIVE, NETS, TEST10, VIAS
 from run_sb12_methods import ENGINES, HERE, digest
 from run_sb12_replay import QUERY_HASH, STEPS, replay
 from run_sb12_stops import queries, run_rounds
@@ -45,7 +46,7 @@ def export_original(args, number, folder, expected):
                     subprocess.run(["grep", "-aE", "^(EDADB_STAGE|EDADB_DETAIL|ELAPSED_US|ROUND_COMPLETE)", path],
                                    stdout=compact, env={"LC_ALL": "C"})
     counts = dict(line.split() for line in (target / "native.counts").read_text().splitlines())
-    if counts != {"COMPONENTS": "1287037", "NETS": "1293413", "PINS": "5908", "SPECIALNETS": "2", "VIAS": "297"}:
+    if counts != {"COMPONENTS": str(INSTANCES), "NETS": str(NETS), "PINS": str(IO), "SPECIALNETS": "2", "VIAS": str(VIAS)}:
         raise ValueError(counts)
     for route in ("native", "reopened", *ENGINES):
         exported = digest(folder / (route + ".def"))
@@ -66,9 +67,16 @@ def export_original(args, number, folder, expected):
                      if row[0] == "ELAPSED_US" and row[1].startswith("def_")}
             binary = args.original / "sqlite/iEDA"
             output = folder / (route + ".def")
+        resources = {}
+        if TEST10:
+            for mode in ("read", "write"):
+                label = f"{route}-{mode}" if route in ENGINES else "native" if route == "native" else "reopen"
+                peak, = [int(line.split()[-1]) for line in (target / f"{label}.time").read_text().splitlines()
+                         if "Maximum resident set size (kbytes)" in line]
+                resources[mode + "_rss_kib"] = peak
         append(args.out / "original.tsv", round=number, route=route, read_ns=times["read"],
                write_ns=times["write"], bytes=output.stat().st_size, output_sha256=digest(output),
-               binary_sha256=digest(binary), def_sha256=exported)
+               binary_sha256=digest(binary), def_sha256=exported, **resources)
         print(strftime("%T"), number, route, "read/write (s)", times["read"]/1e9, times["write"]/1e9, flush=True)
 
 
@@ -95,11 +103,14 @@ def replay_round(args, index):
 
 def fresh_rounds(args, expected, reader):
     for index in range(5):
-        if shutil.disk_usage(args.out).free < 3 * 1024**3:
-            raise RuntimeError("need 3 GiB free for one temporary SB12 round")
+        required = 48 if TEST10 else 3
+        if shutil.disk_usage(args.out).free < required * 1024**3:
+            raise RuntimeError(f"need {required} GiB free for one temporary round")
         with tempfile.TemporaryDirectory(dir=args.out) as scratch:
             args.databases = Path(scratch) / "design"
             export_original(args, index + 1, args.databases, expected)
+            for route in ("native", "reopened", *ENGINES):
+                (args.databases / (route + ".def")).unlink()
             paths = [args.databases / (engine + ".db") for engine in ENGINES]
             before = {path: digest(path) for path in paths}
             replay_round(args, index)
@@ -128,19 +139,17 @@ def main():
         path.write_text("\n".join(queries(engine)) + "\n")
         if digest(path) != QUERY_HASH[engine]:
             raise ValueError(f"SQL mismatch: {engine}")
-    manifest = HERE / "results/sb12-layers/read-inputs.sha256"
-    known = {Path(name).name: value for value, name in (line.split() for line in manifest.read_text().splitlines())}
-    files = [args.source / name for name in ("tech.lef", "cells.lef", "floorplan.def")]
+    files = [args.source / name for name in INPUT_FILES]
     files.extend(args.original / engine / "iEDA" for engine in ENGINES)
     files.extend(args.replay / name for name in ("base", "perf"))
     hashes = {path: digest(path) for path in files}
-    if any(hashes[path] != known[path.name] for path in files[:3]):
+    if any(hashes[path] != INPUTS[path.name] for path in files[:len(INPUT_FILES)]):
         raise ValueError("unexpected LEF/DEF")
     for path, value in hashes.items():
         print(value, path, flush=True)
     reader = SimpleNamespace(source=args.source, builds=args.builds, cpu=args.cpu,
                              out=args.out / "run", stop_mode="perf", rn_rounds=None)
-    run_rounds(reader, known["native.def"], fresh_rounds(args, known["native.def"], reader))
+    run_rounds(reader, NATIVE, fresh_rounds(args, NATIVE, reader))
     if any(digest(path) != value for path, value in hashes.items()):
         raise ValueError("input or executable changed during run")
 

@@ -1,0 +1,138 @@
+2026-12-24T20:36:14+08:00
+cherry13
+iEDA cad270f63d40602e35fc3078eb543e51a67ab105
+EDADB 073deb71e24834ea0bcdba8febd7ec00f71117f4
+LSAssigner acb8e662dc886c24e64ea49a3dde0562becdb770
+g++-10 (Ubuntu 10.5.0-1ubuntu1~22.04.3) 10.5.0
+Copyright (C) 2020 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+Python 3.10.12
+CPU(s):                                  40
+Model name:                              Intel(R) Xeon(R) CPU E5-2650 v3 @ 2.30GHz
+pid 3250283's current affinity list: 2
+TARGET SOURCE    FSTYPE
+/      /dev/sdb3 ext4
+Release; CPU 2; Ordered; EDADB_STAGE_TIMING=1; EDADB_BENCH_DUCKDB_THREADS=1; R/N perf; D perf + independent checks
+Work /home/zhiyiwang/edadb-bench/test10-m9-20261224
+Source /tmp/ispd19-test10.7R7aLqC0
+	linux-vdso.so.1 (0x00007fff7cf68000)
+	libcurl.so.4 => /lib/x86_64-linux-gnu/libcurl.so.4 (0x00007fdd04865000)
+	libgomp.so.1 => /lib/x86_64-linux-gnu/libgomp.so.1 (0x00007fdd0481b000)
+	libsqlite3.so.0 => /lib/x86_64-linux-gnu/libsqlite3.so.0 (0x00007fdd046ce000)
+	libtbb.so.12 => /lib/x86_64-linux-gnu/libtbb.so.12 (0x00007fdd0467e000)
+	libunwind.so.8 => /lib/x86_64-linux-gnu/libunwind.so.8 (0x00007fdd04663000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007fdd0457a000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007fdd04351000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007fdd069a8000)
+	libnghttp2.so.14 => /lib/x86_64-linux-gnu/libnghttp2.so.14 (0x00007fdd04327000)
+	libidn2.so.0 => /lib/x86_64-linux-gnu/libidn2.so.0 (0x00007fdd04306000)
+	librtmp.so.1 => /lib/x86_64-linux-gnu/librtmp.so.1 (0x00007fdd042e7000)
+	libssh.so.4 => /lib/x86_64-linux-gnu/libssh.so.4 (0x00007fdd04279000)
+	libpsl.so.5 => /lib/x86_64-linux-gnu/libpsl.so.5 (0x00007fdd04263000)
+	libssl.so.3 => /lib/x86_64-linux-gnu/libssl.so.3 (0x00007fdd041be000)
+	libcrypto.so.3 => /lib/x86_64-linux-gnu/libcrypto.so.3 (0x00007fdd03d79000)
+	libgssapi_krb5.so.2 => /lib/x86_64-linux-gnu/libgssapi_krb5.so.2 (0x00007fdd03d25000)
+	libldap-2.5.so.0 => /lib/x86_64-linux-gnu/libldap-2.5.so.0 (0x00007fdd03cc6000)
+	liblber-2.5.so.0 => /lib/x86_64-linux-gnu/liblber-2.5.so.0 (0x00007fdd03cb5000)
+	libzstd.so.1 => /lib/x86_64-linux-gnu/libzstd.so.1 (0x00007fdd03be4000)
+	libbrotlidec.so.1 => /lib/x86_64-linux-gnu/libbrotlidec.so.1 (0x00007fdd03bd6000)
+	libz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x00007fdd03bba000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007fdd0398d000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007fdd0396d000)
+	liblzma.so.5 => /lib/x86_64-linux-gnu/liblzma.so.5 (0x00007fdd03940000)
+	libunistring.so.2 => /lib/x86_64-linux-gnu/libunistring.so.2 (0x00007fdd03796000)
+	libgnutls.so.30 => /lib/x86_64-linux-gnu/libgnutls.so.30 (0x00007fdd035a9000)
+	libhogweed.so.6 => /lib/x86_64-linux-gnu/libhogweed.so.6 (0x00007fdd03561000)
+	libnettle.so.8 => /lib/x86_64-linux-gnu/libnettle.so.8 (0x00007fdd0351b000)
+	libgmp.so.10 => /lib/x86_64-linux-gnu/libgmp.so.10 (0x00007fdd03499000)
+	libkrb5.so.3 => /lib/x86_64-linux-gnu/libkrb5.so.3 (0x00007fdd033cd000)
+	libk5crypto.so.3 => /lib/x86_64-linux-gnu/libk5crypto.so.3 (0x00007fdd0339e000)
+	libcom_err.so.2 => /lib/x86_64-linux-gnu/libcom_err.so.2 (0x00007fdd03398000)
+	libkrb5support.so.0 => /lib/x86_64-linux-gnu/libkrb5support.so.0 (0x00007fdd0338a000)
+	libsasl2.so.2 => /lib/x86_64-linux-gnu/libsasl2.so.2 (0x00007fdd0336f000)
+	libbrotlicommon.so.1 => /lib/x86_64-linux-gnu/libbrotlicommon.so.1 (0x00007fdd0334a000)
+	libp11-kit.so.0 => /lib/x86_64-linux-gnu/libp11-kit.so.0 (0x00007fdd0320f000)
+	libtasn1.so.6 => /lib/x86_64-linux-gnu/libtasn1.so.6 (0x00007fdd031f7000)
+	libkeyutils.so.1 => /lib/x86_64-linux-gnu/libkeyutils.so.1 (0x00007fdd031f0000)
+	libresolv.so.2 => /lib/x86_64-linux-gnu/libresolv.so.2 (0x00007fdd031dd000)
+	libffi.so.8 => /lib/x86_64-linux-gnu/libffi.so.8 (0x00007fdd031ce000)
+	linux-vdso.so.1 (0x00007ffd5043c000)
+	libcurl.so.4 => /lib/x86_64-linux-gnu/libcurl.so.4 (0x00007f5d02b31000)
+	libgomp.so.1 => /lib/x86_64-linux-gnu/libgomp.so.1 (0x00007f5d02ae7000)
+	libduckdb.so => /home/zhiyiwang/cs/db/duckdb/sources/v1.5.6/libduckdb.so (0x00007f5cfeffe000)
+	libtbb.so.12 => /lib/x86_64-linux-gnu/libtbb.so.12 (0x00007f5cfefae000)
+	libunwind.so.8 => /lib/x86_64-linux-gnu/libunwind.so.8 (0x00007f5cfef93000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f5cfeeaa000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f5cfec81000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007f5d04c73000)
+	libnghttp2.so.14 => /lib/x86_64-linux-gnu/libnghttp2.so.14 (0x00007f5cfec57000)
+	libidn2.so.0 => /lib/x86_64-linux-gnu/libidn2.so.0 (0x00007f5cfec36000)
+	librtmp.so.1 => /lib/x86_64-linux-gnu/librtmp.so.1 (0x00007f5cfec17000)
+	libssh.so.4 => /lib/x86_64-linux-gnu/libssh.so.4 (0x00007f5cfeba9000)
+	libpsl.so.5 => /lib/x86_64-linux-gnu/libpsl.so.5 (0x00007f5cfeb93000)
+	libssl.so.3 => /lib/x86_64-linux-gnu/libssl.so.3 (0x00007f5cfeaee000)
+	libcrypto.so.3 => /lib/x86_64-linux-gnu/libcrypto.so.3 (0x00007f5cfe6a9000)
+	libgssapi_krb5.so.2 => /lib/x86_64-linux-gnu/libgssapi_krb5.so.2 (0x00007f5cfe655000)
+	libldap-2.5.so.0 => /lib/x86_64-linux-gnu/libldap-2.5.so.0 (0x00007f5cfe5f6000)
+	liblber-2.5.so.0 => /lib/x86_64-linux-gnu/liblber-2.5.so.0 (0x00007f5cfe5e5000)
+	libzstd.so.1 => /lib/x86_64-linux-gnu/libzstd.so.1 (0x00007f5cfe514000)
+	libbrotlidec.so.1 => /lib/x86_64-linux-gnu/libbrotlidec.so.1 (0x00007f5cfe506000)
+	libz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x00007f5cfe4ea000)
+	libdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x00007f5cfe4e5000)
+	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x00007f5cfe4e0000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007f5cfe2b3000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007f5cfe291000)
+	liblzma.so.5 => /lib/x86_64-linux-gnu/liblzma.so.5 (0x00007f5cfe266000)
+	libunistring.so.2 => /lib/x86_64-linux-gnu/libunistring.so.2 (0x00007f5cfe0bc000)
+	libgnutls.so.30 => /lib/x86_64-linux-gnu/libgnutls.so.30 (0x00007f5cfdecf000)
+	libhogweed.so.6 => /lib/x86_64-linux-gnu/libhogweed.so.6 (0x00007f5cfde87000)
+	libnettle.so.8 => /lib/x86_64-linux-gnu/libnettle.so.8 (0x00007f5cfde3f000)
+	libgmp.so.10 => /lib/x86_64-linux-gnu/libgmp.so.10 (0x00007f5cfddbd000)
+	libkrb5.so.3 => /lib/x86_64-linux-gnu/libkrb5.so.3 (0x00007f5cfdcf3000)
+	libk5crypto.so.3 => /lib/x86_64-linux-gnu/libk5crypto.so.3 (0x00007f5cfdcc4000)
+	libcom_err.so.2 => /lib/x86_64-linux-gnu/libcom_err.so.2 (0x00007f5cfdcbe000)
+	libkrb5support.so.0 => /lib/x86_64-linux-gnu/libkrb5support.so.0 (0x00007f5cfdcae000)
+	libsasl2.so.2 => /lib/x86_64-linux-gnu/libsasl2.so.2 (0x00007f5cfdc93000)
+	libbrotlicommon.so.1 => /lib/x86_64-linux-gnu/libbrotlicommon.so.1 (0x00007f5cfdc70000)
+	libp11-kit.so.0 => /lib/x86_64-linux-gnu/libp11-kit.so.0 (0x00007f5cfdb35000)
+	libtasn1.so.6 => /lib/x86_64-linux-gnu/libtasn1.so.6 (0x00007f5cfdb1d000)
+	libkeyutils.so.1 => /lib/x86_64-linux-gnu/libkeyutils.so.1 (0x00007f5cfdb14000)
+	libresolv.so.2 => /lib/x86_64-linux-gnu/libresolv.so.2 (0x00007f5cfdb01000)
+	libffi.so.8 => /lib/x86_64-linux-gnu/libffi.so.8 (0x00007f5cfdaf4000)
+2a5df0db471b7b824e9052fadbe11ee64ea1ecfc549a43df0e8941b90e607de4  /tmp/ispd19-test10.7R7aLqC0/tech.lef
+55fa7f30709861b8fc10b9a30af1fedd8b969878ffcc2d191559a8e7cac341c6  /tmp/ispd19-test10.7R7aLqC0/15.t10.def
+5110331647a2ec48752c4a27064235fdca8a7d8c201e9a8202752a7202b2be01  /home/zhiyiwang/cs/db/duckdb/sources/v1.5.6/duckdb.hpp
+3f4962cdd266eab2b479a5b5a4a6d063d279b2954ae814ed00385d553b747633  /home/zhiyiwang/cs/db/duckdb/sources/v1.5.6/libduckdb.so
+e6953d1a95b6a2e178658eca9952de478187291733e0676e7bd3ebb4f180f92e  original/duckdb/iEDA
+ea882a521c58b1d998a12ad3554883c6646901cf9b6698ee1a424fd7ee7d0d84  original/sqlite/iEDA
+dfab66bb55f82c899c4cce8f651b76173a02bf1d38d43ef46763b16063c520b3  builds/duckdb-baseline/iEDA
+859167696b761489a616ba8f556e7b9e3d4f6b513a276b696e9c820ade7f0ed9  builds/duckdb-inst0/iEDA
+c0baec69b6678791726272651d5d60b2b11292ff6d5ca71b06ff20fb763b4239  builds/duckdb-net0/iEDA
+b5537a82bd5bbb4a51046e143590c317629ed71ca5bfa155c7df1d2bad861db0  builds/duckdb-pin0/iEDA
+c752085824cf5a6f88b32054eedf0869d07232c3dc1eae5e52fdc61c1acd5d7c  builds/duckdb-pin1/iEDA
+823279c4c63c8adef4aed5ee87cf7688470db6169bccc24337c28010c750a060  builds/duckdb-stages-vector/iEDA
+847d1180a828c103be5ce7a8808574aaeb688947f5caf44b55ea2008cad4a1c1  builds/duckdb-stages/iEDA
+14ddbb6b52d792bf341fa869c8444a282d244eaefbca304aaf5de36431e501cc  builds/sqlite-baseline/iEDA
+0eece9706f063f1f2f314efdce5835d14c955d79affdee7e5702b5857f7793ac  builds/sqlite-inst0/iEDA
+384ca143089f06583fad5f74bda2c5426be4f162f9cd2e7e4721cf4d832d97a6  builds/sqlite-net0/iEDA
+d9b2cbb4968eb888eca7d067943ee7947521f7c32336d9ad001c3094528b3df1  builds/sqlite-pin0/iEDA
+adee4ce2c7defe585a2e8cc065721a0459ed26519050e574ba8e3cd8fcf3d3be  builds/sqlite-pin1/iEDA
+969772eb8431621dd7c71f6dc117f2a24cac09ec77808f32142a97196804a6df  builds/sqlite-stages/iEDA
+37304524ffe078372a7f82ba9ca40604be019352e4bf83c995e73fbd56f7506e  replay/base
+7ec5bb38ff7e9a8094c14e6808e54abc767b594e27a6d96c23afb411a2986e6d  replay/perf
+15b2b4e60b849151f6ec0822e33154745063cbc353633414c1e6c2db3292da63  driver/build_sb12_clean.sh
+e6fed4cacd0321dbab002391ecc009d692038d868aa5178073a36e3d065f21f5  driver/build_sb12_probe.py
+60aede5de5536135dd2459b19861e793cc91754fce9214cc68f2345be6f1f2d6  driver/paired_dataset.py
+1a49903264e576021611234178e5bcb7d33ece6eb88d65b77dea536fca8fd725  driver/paired_heartbeat.py
+d650a59c8d085561dad2c57360d76414263a671b7b649ab0f3796898928170f4  driver/physical_roundtrip.sh
+aebb1130048ded0be43ae49e4812d235ff3ddbba5846931fcb04d5c8818e623b  driver/report_sb12_clean.py
+db4d10278c84a191d7cffc1a6fb8b2253eefa305f14e2252839d5ecf121c3a28  driver/run_sb12_ablation.py
+a03236fce774f5a83a9f83f55ecccca065bccd157a95e8907802c0b89d6557dc  driver/run_sb12_clean.sh
+f878ca0bd2d1cb69c9720bdcdbcae8b713ff2e523c3b3548232e2fbce3d646bc  driver/run_sb12_paired.py
+6b033bf9888ccff70ef3f229a61940534956a6ebb88fb2d0a83cc780c616b8a1  driver/run_sb12_replay.py
+84e9be460dc91a27d053276d1b1b1aa44173e661bc30f4e8d64b801687dc4888  driver/run_sb12_stops.py
+f0b7f8501d2daa9b13c6e3bfb62939ac38ab190700378a49bceac3bd152527b1  driver/sb12_stops.h
+832dc4aa8d1f9b90c8c79eeb44d63107bde046e5476dac6d1435b4e49bf598af  driver/summarize_sb12_stops.py
+2026-12-25T08:05:43+08:00

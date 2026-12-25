@@ -26,7 +26,10 @@ def check_inputs(source, databases):
 def run_read(args, engine, method, binary, expected, directory, stop=None):
     env = {key: value for key, value in os.environ.items()
            if not key.startswith(("IEDA_", "EDADB_", "NET_WRITE_")) and key != "LD_PRELOAD"}
-    env.update(SOURCE=str(args.source), INPUT=str(args.source / "floorplan.def"),
+    from paired_dataset import INPUT_FILES, TEST10
+    if TEST10:
+        env["EDADB_BENCH_COMBINED_LEF"] = "1"
+    env.update(SOURCE=str(args.source), INPUT=str(args.source / INPUT_FILES[-1]),
                DB=str(args.databases / (engine + ".db")), MODE="read", EDADB_STAGE_TIMING="1",
                IEDA_EDADB_READ_MODE="ordered", EDADB_BENCH_DUCKDB_THREADS="1")
     directory.mkdir()

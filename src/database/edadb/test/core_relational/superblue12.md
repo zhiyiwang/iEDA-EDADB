@@ -30,7 +30,7 @@
 | **汇报用的五轮计时数据**（已入 Git） | `/home/zhiyiwang/cs/arch/eda/iEDA-EDADB/src/database/edadb/test/core_relational/superblue12-five-rounds-20261210.tsv` |
 | 原始设计，依次加载 `tech.lef` → `cells.lef` → `floorplan.def` | `/home/zhiyiwang/cs/arch/eda/data/mgc_superblue12/` |
 | 服务器上的同一份计时数据 | `/tmp/sb12-paired-20261210.xYKcoKyA/samples.tsv` |
-| 第 1 轮输出文件和日志（其余轮次把 `1/` 换成 `2/` 至 `5/`） | `/tmp/sb12-paired-20261210.xYKcoKyA/1/` |
+| 历史日志（第 1 至 5 轮） | `/tmp/sb12-paired-20261210.xYKcoKyA/{1..5}/`；生成的数据库和 DEF 已清理，五轮计时表已与仓库副本逐字节核对。 |
 
 **复算主表用带 `-20261210` 的 TSV**，共 5 轮 × 3 种实现 = 15 条记录。`read_us`、`write_us` 单位是微秒，`design_commit_ns` 单位是纳秒，已包含在数据库写入耗时中。不带该后缀的文件是上批数据；`20261210` 是批次标识，不是运行日期。
 

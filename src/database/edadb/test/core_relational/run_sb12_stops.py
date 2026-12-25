@@ -1,4 +1,4 @@
-"""Paired SB12 read rounds. One fresh iEDA process per stop."""
+"""Paired read rounds. One fresh iEDA process per stop."""
 import argparse
 import csv
 from hashlib import sha256
@@ -8,7 +8,8 @@ from time import strftime
 from build_sb12_probe import STOPS
 from run_sb12_ablation import check_inputs, run_read
 from run_sb12_methods import ENGINES, HERE, digest
-from run_sb12_replay import QUERY_HASH
+from paired_dataset import (INSTANCE_SQL, INSTANCES, IO, NETS, QUERY_HASH, REFS, ROUTES,
+                            ROUTE_FIELDS, SQL_DIR, TEST10)
 from summarize_sb12_layers import records
 
 CASES = ("inst0", "inst1", "inst2", "inst3", "net0", "pin0", "pin1", "net1", "net2",
@@ -19,7 +20,9 @@ LABELS = ("stage", "rows", "digest", "refs", "io", "pin_digest", "ordered", "loa
 
 
 def queries(engine):
-    root = HERE / "results/sb12-layers"
+    if TEST10:
+        return (SQL_DIR / f"{engine}.sql").read_text().splitlines()
+    root = SQL_DIR
     if engine == "sqlite":
         return (root / "m9/1-sqlite.sql").read_text().splitlines()
     return [line.split("\t", 2)[2] for line in (root / "queries.tsv").read_text().splitlines()]
@@ -71,11 +74,11 @@ def parse(log, engine, case, stop_mode="perf"):
     if case == "baseline":
         expected = []
     elif instance_only:
-        expected = expected[:13]
+        expected = expected[:INSTANCE_SQL]
     if sql != expected:
         raise ValueError(f"iEDA/replay SQL mismatch: {log}, got {len(sql)} instead of {len(expected)}")
     vector = [list(map(int, part[1:])) for part in markers if part[0] == "M9_NETVECTOR"]
-    if vector != ([[4767082] * 3] if case == "vector" else []):
+    if vector != ([[REFS] * 3] if case == "vector" else []):
         raise ValueError(f"unexpected vector counts: {log}, {vector}")
     post = {part[1]: int(part[2]) for part in markers if part[0] == "M9_POST"}
     if list(post) != (["buildNet", "buildBus", "log"] if case in ("r5", "vector") else []):
@@ -88,6 +91,11 @@ def parse(log, engine, case, stop_mode="perf"):
                   sql_count=len(sql) if sql else "-", sql_sha256=query_hash(sql) if sql else "-",
                   vector_cells=sum(vector[0]) if vector else 0)
     result.update({name + "_ns": post.get(name, 0) for name in ("buildNet", "buildBus", "log")})
+    if TEST10:
+        routes = [tuple(map(int, part[1:])) for part in markers if part[0] == "M9_ROUTE"]
+        if routes != ([] if instance_only or case == "baseline" else [ROUTES]):
+            raise ValueError(f"incorrect Wire/Segment/ViaRef/virtual/Point counts: {log}, {routes}")
+        result.update(zip(ROUTE_FIELDS, routes[0] if routes else ["-"] * len(ROUTES), strict=True))
     families = {}
     for label in [part for part in markers if part[0] == "M9_STOP"]:
         family = label[1]
@@ -96,9 +104,9 @@ def parse(log, engine, case, stop_mode="perf"):
         values = dict(zip(LABELS, map(int, label[2:-1]), strict=True))
         instance = family == "Instance"
         stage = family_stage(family, case)
-        if family in families or values["stage"] != stage or values["rows"] != (1287037 if instance else 1293413):
+        if family in families or values["stage"] != stage or values["rows"] != (INSTANCES if instance else NETS):
             raise ValueError(f"wrong family or stop: {log}, {label}")
-        if (values["refs"], values["io"]) != ((0, 0) if instance else (4767082, 5908)):
+        if (values["refs"], values["io"]) != ((0, 0) if instance else (REFS, IO)):
             raise ValueError(f"wrong child cardinality: {log}, {label}")
         check_digests(values, family, case, stop_mode)
         if (values["ordered"], values["sort_ns"] > 0, values["restore_ns"] > 0) != (

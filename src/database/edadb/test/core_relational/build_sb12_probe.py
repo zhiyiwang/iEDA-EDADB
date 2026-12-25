@@ -2,6 +2,7 @@
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import json
+import os
 from pathlib import Path
 import re
 import shlex
@@ -228,7 +229,7 @@ def build(build_dir, out, split_read=False, method=None, ablation=None, stop_mod
     args = shlex.split((cwd / "CMakeFiles/iEDA.dir/link.txt").read_text())
     if not LIBS.keys() <= {Path(arg).name for arg in args}:
         raise ValueError("expected static EDADB and builder libraries")
-    args = [str(out / Path(arg).name) if Path(arg).name in LIBS else arg.replace("-flto=auto", "-flto=8") for arg in args]
+    args = [str(out / Path(arg).name) if Path(arg).name in LIBS else arg for arg in args]
     args[args.index("-o") + 1] = str(out / "iEDA")
     with (out / "link.log").open("w") as log:
         subprocess.run(args, cwd=cwd, stdout=log, stderr=subprocess.STDOUT, check=True)
@@ -361,6 +362,9 @@ STOPS = ("inst0", "net0", "pin0", "pin1", "stages", "stages-vector")
 
 def instrument_stops(out, variant):
     shutil.copyfile(HERE / "sb12_stops.h", out / "sb12_stops.h")
+    routed = os.environ.get("M9_DESIGN") == "test10"
+    if routed:
+        change(out / "sb12_stops.h", "bool routed = false;", "bool routed = true;")
     headers = out / "include/edadb"
     for backend, header, sql, site in (
         ("sqlite", "DbStatement4Sqlite.h", "sql", "return sqlite3_prepare_v2(db, sql.c_str(), -1, &(stmt), 0);"),
@@ -376,10 +380,34 @@ def instrument_stops(out, variant):
         skip = ("if constexpr (Op == DbOperation::READ_ALL && std::is_same_v<ObjT, sb12_stops::Instance>) return;"
                 if variant == "inst0" else
                 "if constexpr (!(Op == DbOperation::READ_ALL && std::is_same_v<ObjT, sb12_stops::Net>))")
+        if routed and variant == "net0":
+            skip = """if constexpr (!((Op == DbOperation::READ_ALL && std::is_same_v<ObjT, sb12_stops::Net>) ||
+              (Op == DbOperation::QUERY_BY_FK && (std::is_same_v<ObjT, sb12_stops::Wire> ||
+               std::is_same_v<ObjT, sb12_stops::Segment>))))"""
         change(traverser, scalars, skip + "\n        " + scalars)
     child = headers / "DbChildReadTraversal.h"
     fetch = "op.template fetchVectorRow<Trait>(&fetched, parents, positions)"
     ref_mode = {"net0": 0, "pin0": 0, "pin1": 1}.get(variant, 2)
+    route_step = ""
+    if routed:
+        descend = """typename Trait::VecCppType parent{};
+                            return op.readFetchedObject(&parent, parents);""" if variant == "net0" else ""
+        route_step = """
+                        } else if constexpr (std::is_same_v<typename Trait::VecCppType, sb12_stops::Wire>) {
+                            ++sb12_stops::wires;
+                            """ + descend + """
+                        } else return -1;
+                    } else if constexpr (std::is_same_v<Stack, TypeStack<sb12_stops::Net, sb12_stops::Wire>>) {
+                            ++sb12_stops::segments;
+                            """ + descend + """
+                    } else if constexpr (std::is_same_v<Stack, TypeStack<sb12_stops::Net, sb12_stops::Wire, sb12_stops::Segment>>) {
+                        using Child = typename Trait::VecCppType;
+                        if constexpr (std::is_same_v<Child, idb::edadb_adapter::RegularWireViaRef>) ++sb12_stops::vias;
+                        else if constexpr (std::is_same_v<Child, uint64_t>) ++sb12_stops::virtual_points;
+                        else ++sb12_stops::points;
+                        """ + ("return 0;" if variant == "net0" else "")
+    else:
+        route_step = "} else return -1;"
     change(child, "if (" + fetch + " < 0)", """
                 auto readMatchedRow = [&]() -> int {
                     if constexpr (std::is_same_v<Stack, TypeStack<sb12_stops::Net>>) {
@@ -399,7 +427,7 @@ def instrument_stops(out, variant):
                         } else if constexpr (std::is_same_v<typename Trait::VecCppType, std::string>) {
                             ++sb12_stops::io;
                             """ + ("return 0;" if variant == "net0" else "") + """
-                        } else return -1;
+                        """ + route_step + """
                     }
                     return """ + fetch + """;
                 };

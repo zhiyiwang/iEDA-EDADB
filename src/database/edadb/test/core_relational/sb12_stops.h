@@ -15,7 +15,9 @@
 namespace idb {
 class IdbInstance;
 class IdbNet;
-namespace edadb_adapter { class NetPinRef; }
+class IdbRegularWire;
+class IdbRegularWireSegment;
+namespace edadb_adapter { class NetPinRef; class RegularWireViaRef; }
 }
 
 namespace edadb { template <typename T> class Shadow; }
@@ -25,6 +27,8 @@ namespace sb12_stops {
 using Clock = std::chrono::steady_clock;
 using Instance = edadb::Shadow<idb::IdbInstance>;
 using Net = edadb::Shadow<idb::IdbNet>;
+using Wire = edadb::Shadow<idb::IdbRegularWire>;
+using Segment = edadb::Shadow<idb::IdbRegularWireSegment>;
 
 inline long long ns(Clock::duration duration)
 {
@@ -41,6 +45,8 @@ inline bool stopAtInstance() { return mode().substr(0, 4) == "inst"; }
 
 inline size_t refs = 0;
 inline size_t io = 0;
+inline size_t wires = 0, segments = 0, vias = 0, virtual_points = 0, points = 0;
+inline constexpr bool routed = false;
 inline size_t pin_digest = 0;
 inline constexpr bool verify_fields = SB12_VERIFY_FIELDS;
 
@@ -84,7 +90,7 @@ struct FamilySample {
         } else if constexpr (Stop == 1) {
             keepDecoded(row);
         }
-        if constexpr (!instance) return row._wire_list_sd.empty();
+        if constexpr (!instance && !routed) return row._wire_list_sd.empty();
         return true;
     }
 
@@ -97,6 +103,8 @@ struct FamilySample {
                      instance ? "Instance" : "Net", Stop, count, digest, refs, io, pin_digest,
                      int(ordered), ns(loaded - start), ns(sorted - loaded), ns(end - sorted),
                      verify_fields ? "verify" : "perf");
+        if constexpr (!instance && routed)
+            std::fprintf(stderr, "\nM9_ROUTE\t%zu\t%zu\t%zu\t%zu\t%zu\n", wires, segments, vias, virtual_points, points);
         return (Stop < 3 || ordered) && (Stop < 2 || rows.size() == count);
     }
 };

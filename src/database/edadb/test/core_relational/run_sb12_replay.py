@@ -1,4 +1,4 @@
-"""Replay the same 34 Ordered SELECTs, varying field consumption or Column probes."""
+"""Replay the same Ordered SELECTs, varying field consumption or Column probes."""
 import argparse
 import csv
 import os
@@ -9,13 +9,9 @@ from time import strftime
 from run_sb12_ablation import check_inputs
 from run_sb12_methods import ENGINES, HERE, digest
 
-QUERY_HASH = {
-    "sqlite": "150db7af7fa0d3b3d56ade0ed071ee05317611fd22c0452457eecc5399d774d1",
-    "duckdb": "9abf4c4c0d1de4d7bcce851b31adacb5285de7ba19c6ad58f149f8bb9ab1c964",
-}
+from paired_dataset import CELLS, DIGEST, NULLS, QUERY_HASH, ROW_COUNT, ROWS, STRING_BYTES
+
 STEPS = ("prepare", "cursor", "nulls", "borrowed", "scalar", "m6", "m7")
-ROWS = [int(line.split("\t")[1]) for line in
-        (HERE / "results/sb12-layers/queries.tsv").read_text().splitlines()]
 
 
 def replay(args, engine, variant, *, field_hash=True):
@@ -23,7 +19,7 @@ def replay(args, engine, variant, *, field_hash=True):
     binary = args.builds / (variant if probe else "base" if field_hash else "perf")
     mode = "scalar" if probe else variant
     command = ["taskset", "-c", args.cpu, binary, engine, mode,
-               args.databases / f"{engine}.db", args.sql / f"1-{engine}.sql"]
+               args.databases / f"{engine}.db", args.sql / f"1-{engine}.sql", str(len(ROWS)), str(ROW_COUNT)]
     run = subprocess.run(command, env=dict(os.environ, SB12_QUERY_TIMING="1"), text=True, capture_output=True)
     if run.returncode:
         raise RuntimeError(f"{command}: {run.stderr}")
@@ -31,18 +27,18 @@ def replay(args, engine, variant, *, field_hash=True):
     if file_bytes != "0":
         raise ValueError("expected SQL replay, not sequential file read")
     rows, cells, nulls, strings, checksum = map(int, counts)
-    expected = (0, 0) if mode == "prepare" else (7485660, 56551710)
+    expected = (0, 0) if mode == "prepare" else (ROW_COUNT, CELLS)
     if (name, stage) != (engine, mode) or (rows, cells) != expected:
         raise ValueError(run.stdout)
-    if mode not in ("prepare", "cursor") and nulls != 10548966:
+    if mode not in ("prepare", "cursor") and nulls != NULLS:
         raise ValueError("wrong NULL count: " + run.stdout)
     if not field_hash and checksum != 14695981039346656037:
         raise ValueError("performance replay unexpectedly hashed values")
-    if mode in ("scalar", "borrowed", "vector") and (strings != 116418636 or field_hash and checksum != 4619646822927761380):
+    if mode in ("scalar", "borrowed", "vector") and (strings != STRING_BYTES or field_hash and checksum != DIGEST):
         raise ValueError("wrong value digest: " + run.stdout)
     lines = [line.split("\t") for line in run.stderr.splitlines()]
     queries = [(int(index), int(elapsed), int(count)) for tag, index, elapsed, count in lines if tag == "SQL_NS"]
-    if [(index, count) for index, _, count in queries] != list(enumerate(ROWS if rows else [0] * 34, 1)):
+    if [(index, count) for index, _, count in queries] != list(enumerate(ROWS if rows else [0] * len(ROWS), 1)):
         raise ValueError(f"{variant}: query sequence or cardinality mismatch")
     values = {op: (int(value), int(calls)) for tag, op, value, calls in lines if tag.startswith("SB_")}
     column, calls = values.get("column", (0, 0))

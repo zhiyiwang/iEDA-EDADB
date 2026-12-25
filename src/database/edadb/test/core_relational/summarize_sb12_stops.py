@@ -1,4 +1,4 @@
-"""Validate SB12 read receipts and reduce same-round contrasts; do not combine D and R times."""
+"""Validate read receipts and reduce same-round contrasts; do not combine D and R times."""
 import argparse
 import csv
 from pathlib import Path
@@ -6,7 +6,9 @@ from statistics import median
 import sys
 
 from run_sb12_stops import CASES, ENGINES, FULL, HERE, check_digests, executable, family_stage, queries, query_hash
-from run_sb12_replay import QUERY_HASH, ROWS, STEPS
+from run_sb12_replay import STEPS
+from paired_dataset import (CELLS, DIGEST, INSTANCE_SQL, INSTANCES, IO, NATIVE, NETS, NULLS, PIN_SQL,
+                            QUERY_HASH, REFS, ROUTES, ROUTE_FIELDS, ROW_COUNT, ROWS, STRING_BYTES, TEST10)
 
 
 def indexed(folder, name, keys):
@@ -54,7 +56,7 @@ def summarize(root, replay, rn_rounds=None):
     if not rn_rounds:
         database = indexed(replay, "db.tsv", ("backend", "round", "variant"))
         statements = indexed(replay, "sql.tsv", ("backend", "round", "variant", "query"))
-        if (len(database), len(statements)) != (55, 1870):
+        if (len(database), len(statements)) != (55, 55 * len(ROWS)):
             raise ValueError("incomplete SQL replay")
     paired = not rn_rounds and any("field_mode" in row for row in database.values())
     if paired:
@@ -72,8 +74,7 @@ def summarize(root, replay, rn_rounds=None):
         raise ValueError("mixed or invalid M9 R/N modes")
     stop_mode = modes.pop()
     tagged = "stop_mode" in next(iter(families.values()))
-    manifest = HERE / "results/sb12-layers/read-inputs.sha256"
-    native, = [line.split()[0] for line in manifest.read_text().splitlines() if line.endswith("/native.def")]
+    native = NATIVE
     writer = csv.writer(sys.stdout, delimiter="\t", lineterminator="\n")
     writer.writerow(["backend", "scope", "case", "median_s", "previous", "median_delta_s",
                      "median_delta_pct", "min_delta_s", "max_delta_s", "slower_rounds", "direct_s"]
@@ -124,7 +125,7 @@ def summarize(root, replay, rn_rounds=None):
     for engine in ENGINES:
         extra = ("vector",) if engine == "duckdb" and not rn_rounds else ()
         sql = queries(engine)
-        if len(sql) != 34 or query_hash(sql) != QUERY_HASH[engine]:
+        if len(sql) != len(ROWS) or query_hash(sql) != QUERY_HASH[engine]:
             raise ValueError("SQL manifest changed")
         for number in rounds:
             for case in CASES + extra:
@@ -135,14 +136,14 @@ def summarize(root, replay, rn_rounds=None):
                     raise ValueError(f"binary changed: {key}")
                 if row["def_sha256"] != (native if case in FULL else "-"):
                     raise ValueError(f"DEF mismatch: {key}")
-                if int(row["vector_cells"]) != (4767082 * 3 if case == "vector" else 0):
+                if int(row["vector_cells"]) != (REFS * 3 if case == "vector" else 0):
                     raise ValueError(f"invalid vector count: {key}")
                 post_times = [int(row[field + "_ns"]) for field in ("buildNet", "buildBus", "log")]
                 if any(value <= 0 if case in ("r5", "vector") else value != 0 for value in post_times):
                     raise ValueError(f"wrong postprocessing: {key}")
                 if case == "baseline":
                     continue
-                expected = sql[:13] if case.startswith("inst") else sql
+                expected = sql[:INSTANCE_SQL] if case.startswith("inst") else sql
                 if (int(row["sql_count"]), row["sql_sha256"]) != (len(expected), query_hash(expected)):
                     raise ValueError(f"invalid Ordered SQL: {key}")
                 for family in (("Instance",) if case.startswith("inst") else ("Instance", "Net")):
@@ -153,8 +154,10 @@ def summarize(root, replay, rn_rounds=None):
                             int(part["restore_ns"]) > 0) != (stage, int(stage >= 3), stage >= 3, stage == 4):
                         raise ValueError(f"wrong stop: {key} {family}")
                     counts = tuple(int(part[field]) for field in ("rows", "refs", "io"))
-                    if counts != ((1287037, 0, 0) if instance else (1293413, 4767082, 5908)):
+                    if counts != ((INSTANCES, 0, 0) if instance else (NETS, REFS, IO)):
                         raise ValueError(f"wrong counts: {key}")
+                    if TEST10 and not instance and tuple(int(row[name]) for name in ROUTE_FIELDS) != ROUTES:
+                        raise ValueError(f"wrong route counts: {key}")
                     check_digests(part, family, case, stop_mode)
                     for field in ("digest", "pin_digest"):
                         value = part[field]
@@ -169,21 +172,21 @@ def summarize(root, replay, rn_rounds=None):
             for variant in STEPS[:5] + extra:
                 key = engine, number, variant
                 result = database[key]
-                counts = [int(statements[(*key, str(query))]["rows"]) for query in range(1, 35)]
-                if counts != ([0] * 34 if variant == "prepare" else ROWS) or sum(counts) != int(result["rows"]):
+                counts = [int(statements[(*key, str(query))]["rows"]) for query in range(1, len(ROWS) + 1)]
+                if counts != ([0] * len(ROWS) if variant == "prepare" else ROWS) or sum(counts) != int(result["rows"]):
                     raise ValueError(f"wrong replay rows: {key}")
                 if paired and (result["field_mode"] != "perf" or result["digest"] != "-"):
                     raise ValueError(f"unexpected D performance mode: {key}")
                 if variant in ("scalar", "borrowed", "vector"):
                     control = checked[key] if paired else result
-                    if control["digest"] != "4619646822927761380" or control.get("field_mode", "verify") != "verify":
+                    if control["digest"] != str(DIGEST) or control.get("field_mode", "verify") != "verify":
                         raise ValueError(f"different replay digest: {key}")
                     for part in (control, result):
                         limits = ("rows", "cells", "nulls", "string_bytes")
-                        if tuple(int(part[name]) for name in limits) != (7485660, 56551710, 10548966, 116418636):
+                        if tuple(int(part[name]) for name in limits) != (ROW_COUNT, CELLS, NULLS, STRING_BYTES):
                             raise ValueError(f"different replay counts: {key}")
 
-        for query in (() if rn_rounds else (None, "13", "33")):
+        for query in (() if rn_rounds else (None, str(INSTANCE_SQL), str(PIN_SQL))):
             results = {}
             for variant in STEPS[:5] + extra:
                 if query:

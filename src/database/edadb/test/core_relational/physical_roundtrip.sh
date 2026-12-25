@@ -18,10 +18,17 @@ if [[ -n ${NESTED_BIN:-} ]]; then
 fi
 mkdir "${1:?new output directory}"
 cd "$1"
-export INPUT="$SOURCE/floorplan.def" IEDA_EDADB_READ_MODE=ordered EDADB_STAGE_TIMING=1 EDADB_BENCH_DUCKDB_THREADS=1
-sha256sum "$sqlite" "$duckdb" "$SOURCE"/{tech.lef,cells.lef,floorplan.def} > inputs.sha256
+export IEDA_EDADB_READ_MODE=ordered EDADB_STAGE_TIMING=1 EDADB_BENCH_DUCKDB_THREADS=1
+if [[ ${M9_DESIGN:-sb12} == test10 ]]; then
+    export INPUT="$SOURCE/15.t10.def" EDADB_BENCH_COMBINED_LEF=1
+    sha256sum "$sqlite" "$duckdb" "$SOURCE/tech.lef" "$INPUT" > inputs.sha256
+else
+    export INPUT="$SOURCE/floorplan.def"
+    sha256sum "$sqlite" "$duckdb" "$SOURCE"/{tech.lef,cells.lef,floorplan.def} > inputs.sha256
+fi
 run() {
     local label=$1 binary=$2
+    if [[ ${M9_DESIGN:-sb12} == test10 ]]; then printf '%s original: %s\n' "$(date -Is)" "$label"; fi
     MODE=$3 /usr/bin/time -v -o "$label.time" "$binary" -v -script "$driver" >"$label.log" 2>&1
     grep -qx ROUND_COMPLETE "$label.log"
 }
