@@ -349,7 +349,7 @@ R5 的差异主要出在 [`buildNet()`](../../../manager/builder/buildNet.cpp#L4
 
 **`ToUnifiedFormat()` 需要复制整列吗？** 对本例的平坦标量列，通常只建立数据指针、下标映射和有效位视图；常量列可复用同一值，部分非平坦列需要展开。不能对任意列都按物理下标 `row` 直读。见 [DuckDB 向量格式](https://duckdb.org/docs/1.5/internals/vector)和 [v1.5.6 实现](https://github.com/duckdb/duckdb/blob/v1.5.6/src/common/types/vector.cpp#L1140-L1173)。
 
-后两行的程序和字段范围不同，**没有单独测出建立视图的代价**。要测它，应在同一批平坦列上固定遍历顺序、判空和字符串复制，只切换统一视图与直接访问。[现有三列试验](build_sb12_probe.py#L337)遇到非平坦列会报错；通用实现应在这种情况下使用统一视图。
+**另批 [DuckDB 取数对照](sb12_streaming/README.md)**：固定 34 条查询和字符串复制方式，直接读平坦列比统一视图慢 0.94%，五轮都没有提速。改为流式获取结果后耗时降低 10.20%，但在同一连接上打开子查询会中断尚未读完的父查询。这是独立 SQL 重放，不替换 §2.5 的五轮数据。
 
 ### 3. DuckDB 读取 VARCHAR 列时，返回的是字符串还是指针？
 
@@ -357,6 +357,8 @@ R5 的差异主要出在 [`buildNet()`](../../../manager/builder/buildNet.cpp#L4
 
 - **只在当前块内比较**：判空后可用 `std::string_view(value.GetData(), value.GetSize())` 借用字节，不依赖末尾有 `\0`。底层缓冲区释放或复用后不能再用这个视图。
 - **保存到 Shadow**：[当前三列直读版](build_sb12_probe.py#L349)调用 [`GetString()`](https://github.com/duckdb/duckdb/blob/v1.5.6/src/include/duckdb/common/types/string_type.hpp#L109-L111) 复制出拥有自身数据的字符串。网名、实例名等可能要跨块保留，所以列直读不等于字符串零复制。
+
+[独立流式重放](sb12_streaming/README.md)中，只在当前块内借用字符串，耗时从 3.923 s 降至 3.632 s（六轮配对降幅 **7.39%**）。这个实验不保留字符串，不代表完整 `edadb_read` 也能节省 7.39%。
 
 ### 4. DuckDB 的 Flush 为什么慢？内存和磁盘布局是否相同？
 

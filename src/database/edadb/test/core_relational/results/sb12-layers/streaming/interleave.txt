@@ -1,0 +1,3 @@
+materialized first_block=2048 child_rows=5908 total_parents=1293413
+stream first_block=2048 child_rows=5908 error={"exception_type":"Invalid Input","exception_message":"Attempting to execute an unsuccessful or closed pending query result"} total_parents=2048
+scan_allow first_block=2048 child_rows=5908 total_parents=1293413
